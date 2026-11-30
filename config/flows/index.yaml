@@ -1,31 +1,31 @@
 flows:
   - type: playground
-    id: RECON_buyer_initiated
-    usecase: RSF
-    tags:
-      - WORKBENCH
-      - REPORTABLE
-    description: "Reconciliation through recon and on_recon: the collector sends recon, the receiver responds with on_recon expressing disagreement (recon_accord false) with the difference per unsettled settlement, the collector sends recon again agreeing to the counterparty values, and the receiver responds with on_recon agreeing (recon_accord true)."
-    config:
-      $ref: ./RSF/RECON_buyer_initiated.yaml
-  - type: playground
-    id: RECON_reconciled
+    id: Settlement_Full_Paid
     usecase: RSF
     tags:
       - WORKBENCH
       - REPORTABLE
     description: "Reconciliation of a fully paid settlement: the collector sends recon with all settlements SETTLED, and the receiver responds with on_recon agreeing (recon_accord true by default) with no difference in amount."
     config:
-      $ref: ./RSF/RECON_reconciled.yaml
+      $ref: ./RSF/Settlement_Full_Paid.yaml
   - type: playground
-    id: ERROR_on_recon
+    id: Settlement_Underpaid_Or_Overpaid
+    usecase: RSF
+    tags:
+      - WORKBENCH
+      - REPORTABLE
+    description: "Reconciliation through recon and on_recon: the collector sends recon, the receiver responds with on_recon expressing disagreement (recon_accord false) with the difference per unsettled settlement, the collector sends recon again agreeing to the counterparty values, and the receiver responds with on_recon agreeing (recon_accord true)."
+    config:
+      $ref: ./RSF/Settlement_Underpaid_Or_Overpaid.yaml
+  - type: playground
+    id: Settlement_Order_Mismatch
     usecase: RSF
     tags:
       - WORKBENCH
       - REPORTABLE
     description: "Reconciliation where the receiver cannot match the order: the collector sends recon and the receiver responds with on_recon carrying error 70030 (Invalid Order Id)."
     config:
-      $ref: ./RSF/ERROR_on_recon.yaml
+      $ref: ./RSF/Settlement_Order_Mismatch.yaml
   # - type: playground
   #   id: RECON_seller_initiated
   #   usecase: RSF
