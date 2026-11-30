@@ -136,8 +136,8 @@ _TESTS_:
         - _NAME_: REQUIRED_RECON_SETTLEMENT_PAYMENT_ID
           attr: $.message.orders[*].settlements[*].payment_id
           _RETURN_: attr are present
-        - _NAME_: REQUIRED_RECON_SETTLEMENT_STATUS
-          attr: $.message.orders[*].settlements[*].status
+        - _NAME_: REQUIRED_RECON_SETTLEMENT_RECEIVER_STATUS
+          attr: $.message.orders[*].settlements[*].receiver_status
           _RETURN_: attr are present
         - _NAME_: REQUIRED_RECON_SETTLEMENT_AMOUNT_CURRENCY
           attr: $.message.orders[*].settlements[*].amount.currency
@@ -162,8 +162,8 @@ _TESTS_:
             - "INR"
           _CONTINUE_: "!(attr are present)"
           _RETURN_: attr all in enumList
-        - _NAME_: VALID_RECON_SETTLEMENT_STATUS
-          attr: $.message.orders[*].settlements[*].status
+        - _NAME_: VALID_RECON_SETTLEMENT_RECEIVER_STATUS
+          attr: $.message.orders[*].settlements[*].receiver_status
           enumList:
             - "PENDING"
             - "SETTLED"
@@ -202,6 +202,20 @@ _TESTS_:
           _RETURN_: attr all in enumList
         - _NAME_: VALID_RECON_SETTLEMENT_DELAY_AMOUNT_CURRENCY
           attr: $.message.orders[*].settlements[*].delay_amount.currency
+          enumList:
+            - "INR"
+          _CONTINUE_: "!(attr are present)"
+          _RETURN_: attr all in enumList
+        - _NAME_: VALID_RECON_SETTLEMENT_ADJUSTMENT_REF_TYPE
+          attr: $.message.orders[*].settlements[*].adjustment_amount[*].ref_type
+          enumList:
+            - "ORDER"
+            - "SETTLEMENT"
+            - "PENALTY"
+          _CONTINUE_: "!(attr are present)"
+          _RETURN_: attr all in enumList
+        - _NAME_: VALID_RECON_SETTLEMENT_ADJUSTMENT_CURRENCY
+          attr: $.message.orders[*].settlements[*].adjustment_amount[*].currency
           enumList:
             - "INR"
           _CONTINUE_: "!(attr are present)"
@@ -262,14 +276,20 @@ _TESTS_:
             - ^-?\d+(\.\d{1,2})?$
           _CONTINUE_: "!(attr are present)"
           _RETURN_: attr follow regex reg
+        - _NAME_: REGEX_RECON_SETTLEMENT_ADJUSTMENT_VALUE
+          attr: $.message.orders[*].settlements[*].adjustment_amount[*].value
+          reg:
+            - ^-?\d+(\.\d{1,2})?$
+          _CONTINUE_: "!(attr are present)"
+          _RETURN_: attr follow regex reg
     - _NAME_: RECON_SETTLED_REFERENCE
-      settledStatus: $.message.orders[*].settlements[*].status
+      settledStatus: $.message.orders[*].settlements[*].receiver_status
       settledValue:
         - "SETTLED"
       _CONTINUE_: "!(settledStatus any in settledValue)"
       _RETURN_:
         - _NAME_: REQUIRED_RECON_SETTLEMENT_REF_NO_FOR_SETTLED
-          attr: $.message.orders[*].settlements[?(@.status=='SETTLED')].settlement_ref_no
+          attr: $.message.orders[*].settlements[?(@.receiver_status=='SETTLED')].settlement_ref_no
           _RETURN_: attr are present
     - _NAME_: RECON_ORDER_UNIQUE
       _RETURN_:
@@ -320,8 +340,11 @@ _TESTS_:
             - _NAME_: REQUIRED_ON_RECON_SETTLEMENT_PAYMENT_ID
               attr: $.message.orders[*].settlements[*].payment_id
               _RETURN_: attr are present
-            - _NAME_: REQUIRED_ON_RECON_SETTLEMENT_STATUS
-              attr: $.message.orders[*].settlements[*].status
+            - _NAME_: REQUIRED_ON_RECON_SETTLEMENT_COLLECTOR_STATUS
+              attr: $.message.orders[*].settlements[*].collector_status
+              _RETURN_: attr are present
+            - _NAME_: REQUIRED_ON_RECON_SETTLEMENT_RECEIVER_STATUS
+              attr: $.message.orders[*].settlements[*].receiver_status
               _RETURN_: attr are present
             - _NAME_: REQUIRED_ON_RECON_SETTLEMENT_AMOUNT_CURRENCY
               attr: $.message.orders[*].settlements[*].amount.currency
@@ -346,8 +369,16 @@ _TESTS_:
                 - "INR"
               _CONTINUE_: "!(attr are present)"
               _RETURN_: attr all in enumList
-            - _NAME_: VALID_ON_RECON_SETTLEMENT_STATUS
-              attr: $.message.orders[*].settlements[*].status
+            - _NAME_: VALID_ON_RECON_SETTLEMENT_COLLECTOR_STATUS
+              attr: $.message.orders[*].settlements[*].collector_status
+              enumList:
+                - "PENDING"
+                - "SETTLED"
+                - "TO_BE_INITIATED"
+              _CONTINUE_: "!(attr are present)"
+              _RETURN_: attr all in enumList
+            - _NAME_: VALID_ON_RECON_SETTLEMENT_RECEIVER_STATUS
+              attr: $.message.orders[*].settlements[*].receiver_status
               enumList:
                 - "PENDING"
                 - "SETTLED"
@@ -386,6 +417,20 @@ _TESTS_:
               _RETURN_: attr all in enumList
             - _NAME_: VALID_ON_RECON_SETTLEMENT_DELAY_AMOUNT_CURRENCY
               attr: $.message.orders[*].settlements[*].delay_amount.currency
+              enumList:
+                - "INR"
+              _CONTINUE_: "!(attr are present)"
+              _RETURN_: attr all in enumList
+            - _NAME_: VALID_ON_RECON_SETTLEMENT_ADJUSTMENT_REF_TYPE
+              attr: $.message.orders[*].settlements[*].adjustment_amount[*].ref_type
+              enumList:
+                - "ORDER"
+                - "SETTLEMENT"
+                - "PENALTY"
+              _CONTINUE_: "!(attr are present)"
+              _RETURN_: attr all in enumList
+            - _NAME_: VALID_ON_RECON_SETTLEMENT_ADJUSTMENT_CURRENCY
+              attr: $.message.orders[*].settlements[*].adjustment_amount[*].currency
               enumList:
                 - "INR"
               _CONTINUE_: "!(attr are present)"
@@ -482,14 +527,26 @@ _TESTS_:
                 - ^-?\d+(\.\d{1,2})?$
               _CONTINUE_: "!(attr are present)"
               _RETURN_: attr follow regex reg
+            - _NAME_: REGEX_ON_RECON_SETTLEMENT_ADJUSTMENT_VALUE
+              attr: $.message.orders[*].settlements[*].adjustment_amount[*].value
+              reg:
+                - ^-?\d+(\.\d{1,2})?$
+              _CONTINUE_: "!(attr are present)"
+              _RETURN_: attr follow regex reg
+            - _NAME_: REGEX_ON_RECON_SETTLEMENT_ADJUSTMENT_DIFF_VALUE
+              attr: $.message.orders[*].settlements[*].adjustment_amount[*].diff_value
+              reg:
+                - ^-?\d+(\.\d{1,2})?$
+              _CONTINUE_: "!(attr are present)"
+              _RETURN_: attr follow regex reg
         - _NAME_: ON_RECON_SETTLED_REFERENCE
-          settledStatus: $.message.orders[*].settlements[*].status
+          settledStatus: $.message.orders[*].settlements[*].receiver_status
           settledValue:
             - "SETTLED"
           _CONTINUE_: "!(settledStatus any in settledValue)"
           _RETURN_:
             - _NAME_: REQUIRED_ON_RECON_SETTLEMENT_REF_NO_FOR_SETTLED
-              attr: $.message.orders[*].settlements[?(@.status=='SETTLED')].settlement_ref_no
+              attr: $.message.orders[*].settlements[?(@.receiver_status=='SETTLED')].settlement_ref_no
               _RETURN_: attr are present
         - _NAME_: ON_RECON_ORDER_UNIQUE
           _RETURN_:
