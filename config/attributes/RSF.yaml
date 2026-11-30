@@ -259,25 +259,33 @@ attribute_set:
               info: Payment ID the settlement belongs to
               owner: BAP
               type: string
-          status:
+          receiver_status:
             _description:
               required: refer to validations.yaml
               usage: PENDING
-              info: 'Status of the settlement: TO_BE_INITIATED, SETTLED or PENDING'
+              info: 'Settlement status as per the receiver: TO_BE_INITIATED, SETTLED or PENDING (replaces the settlement status)'
               owner: BAP
               type: string
+          remarks:
+            short_desc:
+              _description:
+                required: refer to validations.yaml
+                usage: Order adjustment
+                info: Short remarks on the settlement
+                owner: BAP
+                type: string
+            long_desc:
+              _description:
+                required: refer to validations.yaml
+                usage: INR 50.00 adjusted against order order-1234
+                info: Detailed remarks on the settlement
+                owner: BAP
+                type: string
           due_date:
             _description:
               required: refer to validations.yaml
               usage: '2024-05-08'
               info: Due date of the settlement in the next settlement cycle; sent in on_recon when recon_accord is true
-              owner: BAP
-              type: string
-          type:
-            _description:
-              required: refer to validations.yaml
-              usage: ''
-              info: Type of the settlement
               owner: BAP
               type: string
           amount:
@@ -374,9 +382,38 @@ attribute_set:
             _description:
               required: refer to validations.yaml
               usage: utr-1234
-              info: Settlement reference number (UTR); sent for a SETTLED settlement
+              info: Settlement reference number (UTR); sent when receiver_status is SETTLED
               owner: BAP
               type: string
+          adjustment_amount:
+            ref_id:
+              _description:
+                required: refer to validations.yaml
+                usage: order-1234
+                info: 'ID of the referenced order or settlement; required when ref_type is ORDER or SETTLEMENT, optional when ref_type is PENALTY'
+                owner: BAP
+                type: string
+            ref_type:
+              _description:
+                required: refer to validations.yaml
+                usage: ORDER
+                info: 'Type of the reference the adjustment relates to: ORDER, SETTLEMENT or PENALTY'
+                owner: BAP
+                type: string
+            currency:
+              _description:
+                required: refer to validations.yaml
+                usage: INR
+                info: Currency of the adjustment
+                owner: BAP
+                type: string
+            value:
+              _description:
+                required: refer to validations.yaml
+                usage: '50.00'
+                info: Value of the adjustment
+                owner: BAP
+                type: string
           updated_at:
             _description:
               required: refer to validations.yaml
@@ -649,25 +686,40 @@ attribute_set:
               info: Payment ID the settlement belongs to
               owner: BPP
               type: string
-          status:
+          collector_status:
             _description:
               required: refer to validations.yaml
               usage: PENDING
-              info: 'Status of the settlement: TO_BE_INITIATED, SETTLED or PENDING'
+              info: 'Settlement status as per the collector: TO_BE_INITIATED, SETTLED or PENDING; defaults to the receiver_status sent in recon'
               owner: BPP
               type: string
+          receiver_status:
+            _description:
+              required: refer to validations.yaml
+              usage: PENDING
+              info: 'Settlement status as per the receiver: TO_BE_INITIATED, SETTLED or PENDING (replaces the settlement status)'
+              owner: BPP
+              type: string
+          remarks:
+            short_desc:
+              _description:
+                required: refer to validations.yaml
+                usage: Order adjustment
+                info: Short remarks on the settlement
+                owner: BPP
+                type: string
+            long_desc:
+              _description:
+                required: refer to validations.yaml
+                usage: INR 50.00 adjusted against order order-1234
+                info: Detailed remarks on the settlement
+                owner: BPP
+                type: string
           due_date:
             _description:
               required: refer to validations.yaml
               usage: '2024-05-08'
               info: Due date of the settlement in the next settlement cycle; sent in on_recon when recon_accord is true
-              owner: BPP
-              type: string
-          type:
-            _description:
-              required: refer to validations.yaml
-              usage: ''
-              info: Type of the settlement
               owner: BPP
               type: string
           amount:
@@ -806,9 +858,45 @@ attribute_set:
             _description:
               required: refer to validations.yaml
               usage: utr-1234
-              info: Settlement reference number (UTR); sent for a SETTLED settlement
+              info: Settlement reference number (UTR); sent when receiver_status is SETTLED
               owner: BPP
               type: string
+          adjustment_amount:
+            ref_id:
+              _description:
+                required: refer to validations.yaml
+                usage: order-1234
+                info: 'ID of the referenced order or settlement; required when ref_type is ORDER or SETTLEMENT, optional when ref_type is PENALTY'
+                owner: BPP
+                type: string
+            ref_type:
+              _description:
+                required: refer to validations.yaml
+                usage: ORDER
+                info: 'Type of the reference the adjustment relates to: ORDER, SETTLEMENT or PENALTY'
+                owner: BPP
+                type: string
+            currency:
+              _description:
+                required: refer to validations.yaml
+                usage: INR
+                info: Currency of the adjustment
+                owner: BPP
+                type: string
+            value:
+              _description:
+                required: refer to validations.yaml
+                usage: '50.00'
+                info: Value of the adjustment
+                owner: BPP
+                type: string
+            diff_value:
+              _description:
+                required: refer to validations.yaml
+                usage: '10.00'
+                info: 'Difference between the adjustment value sent in recon and the value held by the receiver; sent only when recon_accord is false and never for a SETTLED settlement'
+                owner: BPP
+                type: string
           updated_at:
             _description:
               required: refer to validations.yaml
