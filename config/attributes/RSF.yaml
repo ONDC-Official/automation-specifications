@@ -259,11 +259,18 @@ attribute_set:
               info: Payment ID the settlement belongs to
               owner: BAP
               type: string
+          collector_status:
+            _description:
+              required: refer to validations.yaml
+              usage: PENDING
+              info: 'Settlement status as per the collector: TO_BE_INITIATED, SETTLED or PENDING. recon carries exactly one of collector_status / receiver_status'
+              owner: BAP
+              type: string
           receiver_status:
             _description:
               required: refer to validations.yaml
               usage: PENDING
-              info: 'Settlement status as per the receiver: TO_BE_INITIATED, SETTLED or PENDING (replaces the settlement status)'
+              info: 'Settlement status as per the receiver: TO_BE_INITIATED, SETTLED or PENDING. recon carries exactly one of collector_status / receiver_status'
               owner: BAP
               type: string
           remarks:
@@ -382,7 +389,7 @@ attribute_set:
             _description:
               required: refer to validations.yaml
               usage: utr-1234
-              info: Settlement reference number (UTR); sent when receiver_status is SETTLED
+              info: Settlement reference number (UTR); sent when the settlement status is SETTLED
               owner: BAP
               type: string
           adjustment_amount:
@@ -690,7 +697,7 @@ attribute_set:
             _description:
               required: refer to validations.yaml
               usage: PENDING
-              info: 'Settlement status as per the collector: TO_BE_INITIATED, SETTLED or PENDING; defaults to the receiver_status sent in recon'
+              info: 'Settlement status as per the collector: TO_BE_INITIATED, SETTLED or PENDING; defaults to the status sent in recon'
               owner: BPP
               type: string
           receiver_status:
@@ -858,7 +865,7 @@ attribute_set:
             _description:
               required: refer to validations.yaml
               usage: utr-1234
-              info: Settlement reference number (UTR); sent when receiver_status is SETTLED
+              info: Settlement reference number (UTR); sent when collector_status or receiver_status is SETTLED
               owner: BPP
               type: string
           adjustment_amount:
