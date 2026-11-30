@@ -1,193 +1,65 @@
-# Retail Appliances (ONDC:RET15 1.2.5)
-
-> **Buy home appliances from any seller, through any app.** ONDC lets one buyer app show catalogs from many appliance sellers, and lets one seller reach buyers on every buyer app, all through a single open protocol.
-
-## At a Glance
-
-| | |
-|---|---|
-| **Domain** | `ONDC:RET15` (Retail Appliances) |
-| **Version** | `1.2.5` |
-| **What is sold** | Washing machines, refrigerators, air conditioners, and kitchen appliances such as mixer grinders and air fryers |
-| **Use case** | `APPLIANCES` |
-| **Delivery model** | Seller-managed delivery, within the city or across cities |
-| **Payment** | Prepaid, collected by the buyer app (`payment.type` `ON-ORDER`, `collected_by` `BAP`); collected by the seller app (Flow 2); purchase finance such as EMI (Flow 3) |
-| **Fulfillment types offered** | `Delivery` (seller delivers) |
-| **Flows in this spec** | 19 (17 mandatory): ordering, delivery, cancellation, RTO, returns, replacement, catalog sync and grievances |
-| **Grievances** | IGM 1.0.0 and IGM 2.0.0 |
-
-**Why appliances are different:** appliances are large, heavy and high-value. Catalogs carry brand, model, capacity, energy rating and warranty. Delivery often needs special handling, buyers often pay in instalments, and returns and replacements need a quality check of the product before they are accepted.
-
-**Who is responsible for what:** the seller owns its catalog, prices, stock, packing, delivery and after-sales service. ONDC standardizes the messages used to discover products, place orders, track delivery, and handle cancellations, returns and grievances.
-
-### What's New in 1.2.5
-
-Compared with version 1.2.0, this version adds:
-
-| Area | What it adds |
-|---|---|
-| **Payments and commercials** | Payment collected by the seller app, purchase finance (EMI). |
-| **Products and sellers** | Custom text input on items. |
-| **Reverse flows** | Replacement with reverse QC, forced cancellation, seller cancellation with RTO. |
-| **Catalog** | Catalog rejection by the buyer app. |
+# Retail Appliances
 
 ---
 
-## Who Is Involved
+## Overview
 
-![Who is involved in a RET15 order: buyer, buyer app, Gateway, seller app, appliance seller and logistics provider](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-participants.svg)
+Retail Appliances covers washing machines, refrigerators, air conditioners, and kitchen appliances such as mixer grinders and air fryers. A buyer browses sellers in a buyer app, builds a cart and places the order, and the seller packs the order and delivers it.
 
-| Participant | Role in RET15 |
-|---|---|
-| **Buyer App (BAP)** | Where the buyer searches, builds a cart, pays, tracks the order and raises complaints. It usually collects the payment and settles with the seller later. |
-| **Seller App (BPP)** | Represents appliance retailers, brand stores and authorised dealers. It publishes the catalog, checks stock and serviceability, prices and confirms the order, manages packing and delivery, and handles cancellations, RTO, returns and replacements. |
-| **Logistics Provider** | Picks up from the store and delivers to the buyer. Arranged by the seller app. |
-| **Gateway** | Forwards a buyer app's `/search` to every seller app serving that city for `ONDC:RET15`. |
+Buying appliances online isn't new. What ONDC changes is how buyers and sellers reach each other. Today a seller typically lists separately on each platform it wants to sell through, and a buyer sees only the sellers that platform has signed up. On ONDC, one buyer app shows catalogs from many sellers, such as appliance retailers, brand stores and authorised dealers, and one seller reaches buyers on every buyer app, through a single open protocol. The seller still owns its catalog, prices, stock, packing, delivery and after-sales service; ONDC standardizes the messages used to discover products, place orders, track delivery, and handle cancellations, returns and grievances.
 
-### How the Two Apps Talk
+Appliances are different from other retail categories because appliances are large, heavy and high-value. Catalogs carry brand, model, capacity, energy rating and warranty. Delivery often needs special handling, buyers often pay in instalments, and returns and replacements need a quality check of the product before they are accepted.
 
-Every call is **asynchronous**. The sender gets only an acknowledgement on the same HTTP call. The real answer comes later as a separate call in the other direction, named `on_<action>`.
+Payment is prepaid and collected by the buyer app, which settles with the seller later. The seller manages delivery, within the city or across cities.
 
-- An **ACK** only means the message passed schema and signature checks. It is not a business "yes".
-- A **business failure**, such as an out-of-stock item, comes back inside the callback as an `error` object (for example `40002` in Flow 6).
+Compared with version 1.2.0, version 1.2.5 adds:
 
-| Concept | What it means in RET15 |
-|---|---|
-| `context.domain` | Always `ONDC:RET15`. `context.core_version` is `1.2.5`. |
-| `context.transaction_id` | One ID for one cart's whole journey, from `/select` through delivery, cancellation, return and grievance. |
-| `context.message_id` | Pairs a request with its callback: `/select` with M2 is answered by `/on_select` with M2. |
-| **Solicited and unsolicited** | A solicited callback answers a request. An unsolicited one is pushed by the seller app on its own, for example `/on_status` when the order is packed, or `/on_search` when a price changes. |
-| **Order and fulfillment** | The order has one `state`. Each **fulfillment** inside it has its own `state` and `type`: `Delivery` for the forward shipment, `Cancel` for items the seller cancelled, `RTO` for a failed delivery going back, `Return` for items the buyer returned. |
-| **Quote and breakup** | `quote.price` is the order total. `quote.breakup` has one line per item plus `delivery`, `packing`, `tax`, `discount` and `misc` lines (`@ondc/org/title_type`). |
-| **Quote trail** | When a cancel, RTO or return lowers the order value, the seller app records the change as a quote trail. The buyer app works out the refund from it. |
+- **Payments and commercials**: Payment collected by the seller app, purchase finance (EMI).
+- **Products and sellers**: Custom text input on items.
+- **Reverse flows**: Replacement with reverse QC, forced cancellation, seller cancellation with RTO.
+- **Catalog**: Catalog rejection by the buyer app.
 
----
+This guide explains the Retail Appliances use case and end-to-end order journey from a business and product perspective, before covering the corresponding technical specifications and API flows. Network interactions in this guide reference the ONDC:RET15 domain, version 1.2.5 (use case `APPLIANCES`).
 
-## Order Lifecycle
+## Participants
 
-A appliances order goes through two phases. In **pre-order** the two apps agree on the cart, price and terms; nothing is committed. The **order** starts at `/confirm`, once the payment terms are fixed. From then on the order has an ID and a state, and every change is a message on the same `transaction_id`.
+| Participant | What This Means |
+|-------------|-----------------|
+| Buyer | The person ordering through a buyer app. |
+| Buyer App (BAP) | Where the buyer searches, builds a cart, pays, tracks the order and raises complaints. It usually collects the payment and settles with the seller later. |
+| Seller App (BPP) | Represents appliance retailers, brand stores and authorised dealers. It publishes the catalog, checks stock and serviceability, prices and confirms the order, manages packing and delivery, and handles cancellations, RTO, returns and replacements. |
+| Logistics Provider | Picks up from the store and delivers to the buyer. Arranged by the seller app. |
+| Gateway | Forwards a buyer app's `/search` to every seller app serving that city for `ONDC:RET15`. |
 
-![RET15 order lifecycle: Discover, Select, Init, Confirm, Fulfil, then After the order and Settle](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-order-lifecycle.svg)
+## The User Journey
 
-| Phase | Buyer app sends | Seller app answers | What is decided in RET15 |
-|---|---|---|---|
-| Discover | `/search` (through the Gateway) | `/on_search` | Which sellers serve the buyer, with their items, prices and stock |
-| Select | `/select` | `/on_select` | Stock and serviceability for the cart; item prices, delivery and packing charges, taxes; delivery time (`@ondc/org/TAT`) |
-| Init | `/init` | `/on_init` | Delivery address and billing; final quote; payment, cancellation, return and settlement terms |
-| Confirm | `/confirm` | `/on_confirm` | Payment `PAID`; the order is `Created`, its delivery fulfillment is `Pending` |
-| Fulfil | `/track` | `/on_status` (unsolicited), `/on_track` | Accepted, packed, agent assigned, picked up, out for delivery, delivered |
-| After order | `/cancel`, `/update`, `/issue` | `/on_cancel`, `/on_update`, `/on_issue` | Cancellation, part-cancellation, RTO, returns, replacements, refunds, complaints |
-| Settle | — (off-network) | — | Whoever collected the payment settles with the other side as agreed in `/on_init`, less the agreed buyer app fee and taxes such as TCS or TDS |
+The Retail Appliances journey takes a buyer from finding a seller to receiving the order. In the pre-order stages the two apps agree on the cart, price and terms, and nothing is committed. The order starts at confirmation, once the payment terms are fixed; from then on it has an ID and a state, and every change is a message on the same `transaction_id`. The journey consists of the following stages:
 
-If the buyer changes the delivery address, or `/on_init` comes back with a smaller cart, the buyer app must send `/select` again.
+```mermaid
+flowchart TB
+    subgraph PRE["Pre-order: cart, price and terms agreed"]
+        direction LR
+        D["1. Discover<br/>/search, /on_search"]
+        S["2. Select<br/>/select, /on_select"]
+        I["3. Init<br/>/init, /on_init"]
+        D --> S --> I
+    end
+    subgraph ORD["Order: confirmed, with an order ID"]
+        direction LR
+        C["4. Confirm<br/>/confirm, /on_confirm"]
+        F["5. Fulfil<br/>/on_status, /track, /on_track"]
+        C --> F
+    end
+    PRE --> ORD
+    ORD --> A["After the order<br/>/cancel, /update, /issue<br/>cancel, RTO, return, replacement, refund, complaint"]
+    ORD --> P["Settle, off-network<br/>the collecting app settles<br/>as agreed in /on_init"]
+```
 
-### Order States
+Every call is asynchronous. The sender receives only an acknowledgement on the same HTTP call, and the real answer comes later as a separate `on_<action>` call in the other direction. An ACK only means the message passed schema and signature checks; a business failure, such as an out-of-stock item, comes back inside the callback as an `error` object.
 
-The order `state` is what the buyer sees. It follows the state of the order's fulfillments.
+### 1. Product Discovery
 
-![Order states: Created, Accepted, In-progress, Completed, with Cancelled and returns](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-order-states.svg)
-
-| Order state | Meaning |
-|---|---|
-| `Created` | `/on_confirm` sent. The seller app has the order; the seller hasn't accepted it yet. |
-| `Accepted` | The seller accepted the order. Cancellation terms from `/on_init` apply from here. |
-| `In-progress` | The order is being packed, picked up or delivered. |
-| `Completed` | The order is delivered. Only returns can change it now. |
-| `Cancelled` | The whole order is cancelled: by the buyer before shipping, or because delivery failed (RTO). |
-
-### Delivery Fulfillment States
-
-The seller app reports every step of the delivery fulfillment in an unsolicited `/on_status`, one message per change. The seller arranges delivery through its own fleet or a logistics provider, within the city or across cities.
-
-![Delivery fulfillment states from Pending to Order-delivered, with cancel and RTO branches](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-fulfillment-states.svg)
-
-| Fulfillment state | When it is set | Order state | Sent in |
-|---|---|---|---|
-| `Pending` | As soon as the order is confirmed | `Created`, then `Accepted` | `/on_confirm`, `/on_status` |
-| `Packed` | Items packed and ready for pickup | `In-progress` | `/on_status` |
-| `Agent-assigned` | Delivery agent assigned; name and phone shared | `In-progress` | `/on_status` |
-| `Order-picked-up` | Agent collected the order from the store | `In-progress` | `/on_status` |
-| `Out-for-delivery` | Agent on the way to the buyer | `In-progress` | `/on_status` |
-| `Order-delivered` | Handed over, with the delivery time | `Completed` | `/on_status` |
-| `Cancelled` | Fulfillment cancelled, or RTO started | `Cancelled` | `/on_cancel` |
-
-### Lifecycle Rules for RET15 Implementations
-
-1. **Terminal states are frozen.** Nothing changes a `Cancelled` order. A `Completed` order changes only through returns and replacements.
-2. **One message per change.** Every status change is an unsolicited `/on_status`. Every change to order details (part-cancel, return) is an `/on_update`. Changes are never batched.
-3. **`/on_update` and `/on_status` carry the full picture:** every item and fulfillment with its current state, the quote and breakup, the quote trail and the settlement trail.
-4. **The order value never goes up after confirmation.** It only goes down, and only by reducing an item's quantity.
-5. **Cancellation fees follow the terms in `/on_init`,** which are set per fulfillment state and reason code.
-6. **Refunds are settled with `/update`.** After a part-cancel, RTO or return, the buyer app sends `/update` with the settlement details for the refund (Flows 8 and 10).
-
----
-
-## Scenarios: Where the Order Branches
-
-These are the points in a RET15 order where more than one outcome is possible, with the flow that tests each path. The green **refund trigger** badge marks the point: the seller app sends the updated quote there, and the buyer app works out the refund from the quote trail.
-
-### 1. Select: Is Everything in Stock?
-
-Large appliances are stocked in small numbers, so the seller app re-checks every item at `/select`.
-
-![Select scenario: all in stock goes to /init; out of stock returns error 40002 and the buyer fixes the cart](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-scenario-select.svg)
-
-Flow 6 stops at the error. Flow 5 goes on: the buyer fixes the cart, selects again and completes the order.
-
-### 2. Cancellation: Who Cancels, and When
-
-![Cancellation: buyer cancels, seller part-cancels, delivery fails (RTO), or forced cancellation](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-scenario-cancellation.svg)
-
-A forced cancellation (Flow 9) is for an order that is already out for delivery. The buyer app first sends `/cancel` with the `force` param set to `no`, which the seller can refuse within `ttl_response`. It then sends `/cancel` again with `force` set to `yes`, and the seller app must cancel the order.
-
-### 3. Return to Origin (RTO): Delivery Failed
-
-RTO starts when the buyer refuses the order or can't be reached at the address.
-
-![RTO: delivery fails, /on_cancel with reason 013, refund settlement, RTO-Delivered](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-scenario-rto.svg)
-
-If the items are not taken back to the store, the RTO fulfillment ends in `RTO-Disposed` instead of `RTO-Delivered`.
-
-### 4. Return: After Delivery
-
-A buyer can return a delivered item within its return window from the catalog (`@ondc/org/return_window`), for the full order or part of it. The buyer app sends `/update` with the item, quantity and reason. The seller app creates a new **Return** fulfillment and reports each step in an unsolicited `/on_update`.
-
-![Return states: Return_Initiated, Return_Approved, Return_Picked, Return_Delivered, or Liquidated](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-scenario-return.svg)
-
-The order stays `Completed` throughout. The refund is triggered at `Return_Picked` (pickup) or `Liquidated` (no pickup).
-
-**Replacement (Flow 11).** The buyer asks for a replacement of a damaged or wrong item. The seller approves it, a reverse quality check (QC) is done at pickup, the item goes back to the seller, and a replacement is packed and delivered.
-
-### 5. Variations on the Standard Order
-
-RET15 1.2.5 adds flows that change one part of the standard order: how it is paid for, how it is delivered, or what goes in the cart.
-
-![Variations on the RET15 order: payment, delivery and cart options, each with its flow](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-order-variants.svg)
-
-| Variation | What changes | Flow |
-|---|---|---|
-| Seller app collects | Instead of the buyer app collecting payment, the seller app (SNP) collects it. The seller shares the payment terms at `/on_init` and can send an unsolicited `/on_init` with the payable amount; the buyer app then confirms the order. | 2 |
-| Purchase finance | The buyer buys using a purchase finance option such as EMI. The finance and offer terms are carried in `/init` and `/on_init` and fixed at `/confirm`, after which the order is fulfilled as usual. | 3 |
-| Custom text | For items that support it, the buyer enters custom text (for example a name to print or engrave) during `/select`. The seller includes the customisation in the quote and fulfills the customised item. | 4 |
-
-### 6. Complaints (IGM)
-
-A buyer can raise a complaint about a delivered order, for example a damaged unit, a missing part or a product that doesn't work. It runs on its own `/issue` and `/on_issue` messages, on the same order.
-
-![IGM complaint flow with info request, rejection, escalation and outcomes](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-scenario-igm.svg)
-
-| Version | How it works in RET15 |
-|---|---|
-| **IGM 1.0.0** | The buyer opens an issue, the seller acknowledges it and sends the resolution through `/on_issue_status`, and the buyer closes it (Flow 16). |
-| **IGM 2.0.0** | Adds information requests, resolution acceptance or rejection, and escalation. An accepted resolution can start a replacement or a return on the order through `/on_update` (Flows 17, 18 and 19). |
-
----
-
-## The Appliances Catalog
-
-### What the Catalog Contains
-
-Each seller app's `/on_search` can include:
+The buyer looks for sellers that serve their location and browses their catalogs. Each catalog can carry:
 
 - Seller name, location and serviceable area
 - Products with images, brand, model and specifications such as capacity and energy rating
@@ -196,38 +68,192 @@ Each seller app's `/on_search` can include:
 - Warranty, return and replacement terms
 - Statutory details such as manufacturer and country of origin
 
-If a catalog has errors, such as a price above MRP, the buyer app sends `/catalog_rejection` with each error's type, code and path (Flow 15).
+Network interaction:
 
-### Keeping Catalogs Fresh
+| API | Description |
+|-----|-------------|
+| `/search` | The buyer app queries the network for sellers in the buyer's city, through the Gateway. |
+| `/on_search` | Each seller app returns its catalog, showing which sellers serve the buyer, with their items, prices and stock. |
 
-Sellers don't need to resend the whole catalog for every change.
+Sellers don't need to resend the whole catalog for every change. They can push changes as they happen, or the buyer app can pull only the items changed after a given time (see Additional Scenarios).
 
-![Catalog sync: push with unsolicited /on_search, or pull with /search for changed items](https://raw.githubusercontent.com/ONDC-Official/automation-specifications/draft-RET15-1.2.5/config/docs/assets/ret15-catalog-sync.svg)
+### 2. Cart Selection and Quote
 
----
+The buyer adds items to the cart. Large appliances are stocked in small numbers, so the seller app re-checks every item at `/select`.
 
-## Flow Summary
+Network interaction:
 
-17 of the 19 flows are mandatory. The API Walkthrough shows the step-by-step calls for each one.
+| API | Description |
+|-----|-------------|
+| `/select` | The buyer app sends the cart: items, quantities and the delivery location. |
+| `/on_select` | The seller app confirms stock and serviceability and returns the quote: item prices, delivery and packing charges, taxes, delivery time (`@ondc/org/TAT`). |
 
-| # | Flow | Group | Status | What it covers |
-|---|---|---|---|---|
-| 1 | Delivery Flow | Ordering | Mandatory | The standard order: the buyer selects items, gets a quote, pays online, and receives the order through seller-managed delivery |
-| 2 | SNP Collecting Payment Flow | Payment | Mandatory | The seller app, instead of the buyer app, collects the payment |
-| 3 | Purchase Finance Flow | Payment | Mandatory | The buyer pays using a purchase finance (EMI or credit) option |
-| 4 | Customization Input Text Flow | Ordering | Mandatory | The buyer adds custom text to an item (for example a name to print or engrave) while selecting it, and the seller prices and fulfills the customised item |
-| 5 | Out of Stock Flow | Ordering | Mandatory | An item turns out to be out of stock when the buyer selects it |
-| 6 | Out of Stock Flow (Error Code) | Ordering | Mandatory | The seller rejects the selection straight away because an item is out of stock |
-| 7 | Buyer Cancellation Flow | After the order | Mandatory | The buyer cancels a confirmed order before it is shipped |
-| 8 | Seller Cancellation Flow | After the order | Mandatory | The seller cancels part of the order after confirmation, and later the remaining order is cancelled as Return to Origin (RTO) when delivery fails |
-| 9 | Forced Cancellation Flow | After the order | Mandatory | The order is already out for delivery when the buyer wants to cancel |
-| 10 | Return Flow | After the order | Mandatory | After delivery, the buyer returns an item |
-| 11 | Replacement Flow | After the order | Optional | After delivery, the buyer asks for a replacement |
-| 12 | Discovery Flow – Full Catalog | Catalog | Mandatory | The buyer app searches a city and the seller returns its full catalog |
-| 13 | Discovery Flow – Incremental Catalog (Push) | Catalog | Mandatory | After the first search, the seller pushes catalog changes as they happen, without resending the whole catalog |
-| 14 | Discovery Flow – Incremental Catalog Refresh (Pull) | Catalog | Optional | The buyer app asks the seller for only the items that changed after a given time |
-| 15 | Catalog Rejection Flow | Catalog | Mandatory | The buyer app finds errors in a seller's catalog and rejects it, telling the seller what is wrong |
-| 16 | Delivery Flow with IGM 1.0.0 | Grievances | Mandatory | A delivered order followed by a complaint handled under IGM 1.0.0 |
-| 17 | Delivery Flow with IGM 2.0.0 – No Action | Grievances | Mandatory | A complaint under IGM 2.0.0 that the seller resolves with an explanation and no further action, which the buyer accepts |
-| 18 | Delivery Flow with IGM 2.0.0 – Rejection and Escalation | Grievances | Mandatory | The buyer rejects the seller's resolution and escalates the complaint |
-| 19 | Delivery Flow with IGM 2.0.0 | Grievances | Mandatory | A complaint under IGM 2.0.0 where the seller asks for more information, proposes a replacement, and the buyer accepts |
+The quote total is `quote.price`; `quote.breakup` has one line per item plus `delivery`, `packing`, `tax`, `discount` and `misc` lines (`@ondc/org/title_type`).
+
+### 3. Checkout
+
+The buyer enters the delivery address and billing details, and the two apps agree on the final terms of the order.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/init` | The buyer app sends the delivery address and billing details. |
+| `/on_init` | The seller app returns the final quote and the payment, cancellation, return and settlement terms. |
+
+If the buyer changes the delivery address, or `/on_init` comes back with a smaller cart, the buyer app must send `/select` again.
+
+### 4. Payment and Order Confirmation
+
+The buyer pays online in the buyer app (`payment.type` `ON-ORDER`, `collected_by` `BAP`), and the buyer app places the order with the seller.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/confirm` | The buyer app places the order with the payment marked `PAID`. |
+| `/on_confirm` | The seller app confirms the order. The order is `Created`, its delivery fulfillment is `Pending`. |
+
+### 5. Fulfilment and Tracking
+
+The seller accepts the order, packs it and hands it to a delivery agent, who delivers it to the buyer. The seller app reports each step as it happens, one message per change, and the buyer can ask for live tracking. The seller arranges delivery through its own fleet or a logistics provider, within the city or across cities.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/on_status` (unsolicited) | The seller app reports each change: accepted, packed, agent assigned, picked up, out for delivery and delivered. |
+| `/track` | The buyer app asks for live tracking of the order. |
+| `/on_track` | The seller app returns the tracking details. |
+
+### 6. Settlement
+
+Settlement happens off the network. Whoever collected the payment settles with the other side as agreed in `/on_init`, less the agreed buyer app fee and taxes such as TCS or TDS. Refunds from cancellations, RTO and returns reduce the amount settled.
+
+## Additional Scenarios
+
+When a cancellation, RTO or return lowers the order value, the seller app records the change as a quote trail, and the buyer app works out the refund from it. After a part-cancellation, RTO or return, the buyer app sends `/update` with the settlement details for the refund.
+
+### 1. Out of Stock at Selection
+
+If an item in the cart is no longer available, the seller app rejects the selection and the buyer fixes the cart before continuing.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/select` | The buyer app sends the cart. |
+| `/on_select` | The seller app returns error `40002` with the items that are out of stock. The buyer app updates the cart and sends `/select` again. |
+
+This is tested two ways: in one, the order stops at the error; in the other, the buyer fixes the cart, selects again and completes the order.
+
+### 2. Buyer Cancellation
+
+The buyer can cancel a confirmed order before it is shipped. Cancellation fees follow the terms agreed in `/on_init`, which are set per fulfillment state and reason code.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/cancel` | The buyer app cancels the order with a reason code. |
+| `/on_cancel` | The seller app confirms the cancellation. The order is `Cancelled`. |
+
+A forced cancellation is for an order that is already out for delivery. The buyer app first sends `/cancel` with the `force` param set to `no`, which the seller can refuse within `ttl_response`. It then sends `/cancel` again with `force` set to `yes`, and the seller app must cancel the order.
+
+### 3. Seller Part-Cancellation
+
+If the seller can't supply some items after the order is confirmed, the seller app cancels just those items. A `Cancel` fulfillment is added for them, the quote is reduced and the rest of the order continues.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/on_update` (unsolicited) | The seller app sends the reduced order: the cancelled items, the updated quote and the quote trail. |
+| `/update` | The buyer app sends the settlement details for the refund. |
+| `/on_update` | The seller app confirms the updated settlement. |
+
+### 4. Return to Origin (RTO)
+
+RTO starts when the buyer refuses the order or can't be reached at the address. The order goes back to the seller and the buyer is refunded.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/on_cancel` (unsolicited) | The seller app cancels the order with reason code `013` and adds an `RTO` fulfillment. |
+| `/update` | The buyer app sends the settlement details for the refund. |
+| `/on_update` | The seller app confirms the settlement. |
+| `/on_status` (unsolicited) | The seller app reports the RTO fulfillment: `RTO-Initiated`, then `RTO-Delivered` when the items reach the seller, or `RTO-Disposed` if they are not taken back. |
+
+### 5. Returns After Delivery
+
+A buyer can return a delivered item within its return window from the catalog (`@ondc/org/return_window`), for the full order or part of it. The order stays `Completed` throughout.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/update` | The buyer app requests the return with the item, quantity and reason. |
+| `/on_update` | The seller app adds a `Return` fulfillment. |
+| `/on_update` (unsolicited) | The seller app reports each step of the return: `Return_Initiated`, `Return_Approved`, `Return_Picked` and `Return_Delivered`, or `Liquidated` when the item is not picked up. The refund is triggered at `Return_Picked` or `Liquidated`. |
+| `/update` | The buyer app sends the settlement details for the refund. |
+
+**Replacement.** The buyer asks for a replacement of a damaged or wrong item. The seller approves it, a reverse quality check (QC) is done at pickup, the item goes back to the seller, and a replacement is packed and delivered.
+
+### 6. Variations on the Standard Order
+
+Version 1.2.5 adds flows that change one part of the standard order: how it is paid for, how it is delivered, or what goes in the cart.
+
+| Variation | What changes |
+|-----------|--------------|
+| Seller app collects | Instead of the buyer app collecting payment, the seller app (SNP) collects it. The seller shares the payment terms at `/on_init` and can send an unsolicited `/on_init` with the payable amount; the buyer app then confirms the order. |
+| Purchase finance | The buyer buys using a purchase finance option such as EMI. The finance and offer terms are carried in `/init` and `/on_init` and fixed at `/confirm`, after which the order is fulfilled as usual. |
+| Custom text | For items that support it, the buyer enters custom text (for example a name to print or engrave) during `/select`. The seller includes the customisation in the quote and fulfills the customised item. |
+
+### 7. Catalog Updates and Rejection
+
+Catalogs are kept fresh without resending them in full, and a buyer app can reject a catalog that has errors.
+
+Network interaction:
+
+| API | Description |
+|-----|-------------|
+| `/on_search` (unsolicited) | The seller app pushes catalog changes, such as a new price or an item going out of stock, as they happen. |
+| `/search` | The buyer app pulls only the items changed after a given time. |
+| `/on_search` | The seller app returns the changed items. |
+| `/catalog_rejection` | The buyer app rejects a catalog with errors, such as a price above MRP, listing each error's type, code and path. |
+
+## Order States
+
+The order state is what the buyer sees. It follows the state of the order's fulfillments.
+
+| # | Order State | Description |
+|---|-------------|-------------|
+| 1 | Created | `/on_confirm` sent. The seller app has the order; the seller hasn't accepted it yet. |
+| 2 | Accepted | The seller accepted the order. Cancellation terms from `/on_init` apply from here. |
+| 3 | In-progress | The order is being packed, picked up or delivered. |
+| 4 | Completed | The order is delivered. Only returns can change it now. |
+| 5 | Cancelled | The whole order is cancelled: by the buyer before shipping, or because delivery failed (RTO). Nothing changes a cancelled order. |
+
+## Delivery Fulfillment States
+
+| # | Fulfillment State | Description |
+|---|-------------------|-------------|
+| 1 | Pending | As soon as the order is confirmed. The order is `Created`, then `Accepted`. |
+| 2 | Packed | Items packed and ready for pickup. The order is `In-progress`. |
+| 3 | Agent-assigned | Delivery agent assigned; name and phone shared. The order is `In-progress`. |
+| 4 | Order-picked-up | Agent collected the order from the store. The order is `In-progress`. |
+| 5 | Out-for-delivery | Agent on the way to the buyer. The order is `In-progress`. |
+| 6 | Order-delivered | Handed over, with the delivery time. The order is `Completed`. |
+| 7 | Cancelled | Fulfillment cancelled, or RTO started. The order is `Cancelled`. |
+
+> **Design Note**: Every status change is its own unsolicited `/on_status`, and every change to order details (part-cancellation, return) its own `/on_update`; changes are never batched. Each of these messages carries the full picture: every item and fulfillment with its current state, the quote and breakup, the quote trail and the settlement trail. The order value never goes up after confirmation; it only goes down, and only by reducing an item's quantity.
+
+## Issue and Grievance Management
+
+A buyer can raise a complaint about a delivered order, for example a damaged unit, a missing part or a product that doesn't work. Complaints run on their own `/issue` and `/on_issue` messages, linked to the same order.
+
+RET15 supports two versions of IGM:
+
+- **IGM 1.0.0**: the buyer opens an issue, the seller acknowledges it and sends the resolution through `/on_issue_status`, and the buyer closes it.
+- **IGM 2.0.0**: adds information requests, resolution acceptance or rejection, and escalation. An accepted resolution can start a replacement or a return on the order through `/on_update`.
