@@ -146,17 +146,35 @@ The ride provider keeps the consumer app updated, and the rider can follow the v
 | RIDE_CANCELLED | Ride cancelled |
 
 ```mermaid
-flowchart TB
-    A["RIDE_CONFIRMED<br/>Booking confirmed, no driver yet"] --> B["RIDE_ASSIGNED<br/>Driver and vehicle assigned"]
-    B --> C["RIDE_ENROUTE_PICKUP<br/>Driver on the way"]
-    C --> D["RIDE_ARRIVED_PICKUP<br/>Driver at pickup point"]
-    D --> E["RIDE_STARTED<br/>Rider shared OTP, ride begins"]
-    E --> F["RIDE_ENDED<br/>Rider dropped at destination"]
+%%{init: {"flowchart": {"curve": "step", "nodeSpacing": 40, "rankSpacing": 50, "padding": 14}}}%%
+flowchart LR
+    A("<b>1. RIDE_CONFIRMED</b><br/>Booking confirmed")
+    B("<b>2. RIDE_ASSIGNED</b><br/>Driver assigned")
+    C("<b>3. RIDE_ENROUTE_PICKUP</b><br/>Driver on the way (optional)")
+    D("<b>4. RIDE_ARRIVED_PICKUP</b><br/>Driver at pickup (optional)")
+    E("<b>5. RIDE_STARTED</b><br/>OTP shared, ride begins")
+    F("<b>RIDE_ENDED</b><br/>Dropped at destination")
+    X("<b>RIDE_CANCELLED</b><br/>Ride cancelled")
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    A -.-> X
+    B -.-> X
+    C -.-> X
+    D -.-> X
     B -. "self-pickup" .-> E
-    A -. "driver not found" .-> X["RIDE_CANCELLED<br/>Ride cancelled"]
-    B -. "rider or driver cancels" .-> X
-    C -. "rider or driver cancels" .-> X
-    D -. "rider or driver cancels" .-> X
+    classDef main fill:#ffffff,stroke:#64748b,stroke-width:2px,color:#1e293b
+    classDef done fill:#e6f4ec,stroke:#2f855a,stroke-width:2px,color:#1e293b
+    classDef soft fill:#f1f5f9,stroke:#64748b,stroke-width:2px,stroke-dasharray:4 3,color:#1e293b
+    classDef cancel fill:#fbeaea,stroke:#c0504d,stroke-width:2px,color:#1e293b
+    class A,B,C,D,E main
+    class F done
+    class X cancel
+    linkStyle 0,1,2,3,4 stroke:#64748b,stroke-width:2px
+    linkStyle 5,6,7,8 stroke:#c0504d,stroke-width:1.5px
+    linkStyle 9 stroke:#64748b,stroke-width:1.5px
 ```
 
 The solid arrows are the normal ride. Dotted arrows are the exceptions: the self-pickup shortcut and the points where a ride can be cancelled. The "on the way" and "arrived" states are optional.
