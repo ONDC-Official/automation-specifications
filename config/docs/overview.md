@@ -1,187 +1,167 @@
-# ONDC:RETeB2B 1.2.5 — Overview
+# DigiDukaan (ONDC:RETeB2B 1.2.5)
 
-DigiDukaan(ONDC:RETeB2B) aims to digitize small retailers, including Kirana stores and neighbourhood businesses, helping them increase revenue, improve efficiency, and compete in the digital economy.
+## Overview
 
-Instead of starting with complex B2C operations, DigiDukaan adopts a B2B-first approach on the ONDC Network. As an ONDC-compliant Buyer Application, it enables retailers to digitally procure products from distributors mapped to participating brands through Seller Applications.
+Digitizing small retailers (Kiranas and offline sellers) is essential to help them increase revenue and compete sustainably with larger e-commerce platforms. However, B2C digitization faces challenges such as low digital literacy, catalog and inventory management, order fulfillment, and customer trust.
 
-It replaces manual ordering via phone calls and WhatsApp with a simple digital process for product discovery, ordering, and tracking. This helps retailers manage stock replenishment, reduce stock-outs, and gradually adopt digital commerce without the complexities of managing B2C operations.
+DigiDukaan(`ONDC:RETeB2B`) adopts a B2B-first approach through an ONDC-compliant Buyer Application, enabling retailers to procure products digitally from distributors mapped to brands as Seller Applications. This addresses stock-outs and manual ordering through WhatsApp or phone while familiarizing retailers with digital catalogs and order tracking.
+
+Once established, the platform can gradually extend to B2C commerce on ONDC, enabling deeper digital adoption and participation of small retailers as seller nodes.
+
 ---
 
-## Participants
+## Who Is Involved
 
-| Participant | What This Means |
+| Participant | Role in RETeB2B |
 |---|---|
-| **Buyer App (BAP)** | Retailer-facing platform that allows retailers to discover products, compare sellers, and place inventory orders. |
-| **Seller App (BPP)** | Brand or distributor-facing platform for publishing product catalogs, managing schemes, accepting orders, and handling fulfilment. |
-| **Logistics Provider** | Delivery partner responsible for picking up and delivering orders. Delivery is generally arranged by the seller. |
-| **Gateway** | ONDC network infrastructure that forwards a Buyer App's `/search` request to relevant Seller Apps based on the domain and city. |
+| **Buyer App (BAP)** | Retailer-facing app. The retailer (kirana or offline store) discovers distributors, builds a purchase order, pays (prepaid or cash on delivery), tracks delivery, and raises cancellations, returns and complaints. |
+| **Seller App (BPP)** | Represents brands and the distributors mapped to them. It publishes the catalog with schemes and offers, maps retailers to distributors, shares retailer-specific terms such as credit limits, confirms and fulfils orders, and handles part-cancellation, RTO, returns and refunds. |
+| **Logistics Provider** | Picks up from the distributor and delivers to the retailer. Arranged by the seller app (fulfillment type `Delivery`). |
+| **Gateway** | Forwards a buyer app's broadcast `/search` to every seller app serving that city for `ONDC:RETeB2B`. Seller-targeted (P2P) searches go directly to the seller app. |
+
+### How the Two Apps Talk
+
+Every call is **asynchronous**. The sender gets only an acknowledgement on the same HTTP call. The real answer comes later as a separate call in the other direction, named `on_<action>`.
+
+- An **ACK** only means the message passed schema and signature checks. It is not a business "yes".
+- A **business failure**, such as an out-of-stock item, comes back inside the callback as an `error` object (for example `DOMAIN-ERROR` `40002` in the Out of Stock flow).
+- Some callbacks are **unsolicited**: the seller app sends `/on_status`, `/on_update`, `/on_cancel` or `/on_search` on its own when something changes.
 
 ---
 
-## The User Journey
+## Order Lifecycle
 
-A retailer discovers products from mapped distributors, selects the required items, and places an inventory order through the Buyer App. The retailer can track the order through status updates until delivery. Applicable product schemes and offers may also be applied during the process.
+An eB2B order goes through two phases. In **pre-order** the two apps agree on the cart, price, offers and terms; nothing is committed. The **order** starts at `/confirm`. From then on the order has an ID and a state, and every change is a message on the same `transaction_id`.
 
-### 1. Discovery flow broadcast search
+| Phase | Buyer app sends | Seller app answers | What is decided in RETeB2B |
+|---|---|---|---|
+| Discover | `/search` (broadcast through the Gateway, or seller/provider-targeted) | `/on_search` | Which distributors serve the retailer, with their items, prices, stock, schemes and offers; retailer mapping and retailer-specific terms |
+| Select | `/select` | `/on_select` | Stock and serviceability for the cart; item prices, applied offers, delivery charges and taxes; delivery time (`@ondc/org/TAT`) |
+| Init | `/init` | `/on_init` | Billing and delivery address, retailer GSTIN/tax details; final quote; payment and settlement terms; retailer credit (`credit_limit`, `valid_till`) |
+| Confirm | `/confirm` | `/on_confirm` | Payment type `ON-ORDER` with status `PAID` (prepaid) or `ON-FULFILLMENT` with status `NOT-PAID` (cash on delivery); the order is `Created`, its delivery fulfillment is `Pending` |
+| Fulfil | `/track` | `/on_status` (unsolicited), `/on_track` | Accepted, packed, agent assigned, picked up, out for delivery, delivered |
+| After order | `/cancel`, `/update`, `/issue` | `/on_cancel`, `/on_update`, `/on_issue`, `/on_issue_status` | Buyer cancellation, seller part-cancellation, RTO, returns, refund settlement, complaints |
+| Settle | — (off-network) | — | Settled as agreed in `/on_init` and `/on_confirm` (`@ondc/org/settlement_basis`, `@ondc/org/settlement_window`, `@ondc/org/settlement_details`); refunds are settled through `/update` with `settlement_phase: refund` |
 
-The retailer searches for products, categories, or mapped distributors through the Buyer App. The search request includes the retailer's location so that relevant Seller Apps can respond with available products and services.
+### Order States
 
-Seller Apps serving that location respond with catalog information, which may include:
+The order `state` is what the retailer sees. It follows the state of the order's fulfillments.
 
-- Brand or distributor details and serviceable locations
-- Products with images, descriptions, brand, and category
-- Product variants, pack sizes, and available configurations
-- MRP, selling price, applicable schemes, and stock availability
-- Minimum order quantity and other purchase-related conditions
-- Fulfilment, return, and cancellation policies, where applicable
-- Product details such as manufacturer, packaging, and country of origin
-
-**Network interaction:**
-
-- **`/search`**: The buyer app sends the buyer's search intent and location to the network.
-- **`/on_search`**: Each seller app returns its catalog for the buyer's location.
-
-### 2. Discovery Flow incremental catalog pull
-
-An eB2B catalog synchronization flow in which the Buyer App first retrieves the complete product catalog from a distributor and subsequently fetches only the changes made within a specified time period. This helps keep product information, pricing, and stock availability up to date while reducing unnecessary data transfer.
-
-**Network interaction:**
-
-- **`/search`**: The buyer app sends the buyer's search intent and location to the network.
-- **`/on_search`**: Each seller app returns its catalog for the buyer's location.
-- **`/search`**: Requests catalog changes using the `catalog_inc` tag and a defined time window.
-- **`/on_search`**: Returns only the catalog items changed within the requested time window.
-
-
-### 3. Discovery Flow incremental catalog push
-
-This flow demonstrates how a Buyer App (BAP) subscribes to continuous catalog updates from a Seller Network Participant (SNP), receives unsolicited updates from the seller side, and later unsubscribes.
-
-The pushed updates covered by this flow are:
-
-- An item-level update where price and available quantity have changed.
-- A store-location closure update.
-- A store-location reopening update.
-
-The BAP starts and stops the subscription through `/search` requests using the `catalog_inc` tag. The SNP sends the catalog changes through unsolicited `/on_search` messages.
-
-**Network interaction:**
-
-- **`/search`**: Subscribe to incremental catalog updates using `catalog_inc.mode = start`
-- **`/on_search`**: Push an item update containing changed price and availability.
-- **`/on_search`**: Push a store-location closure update.
-- **`/on_search`**: Push a store-location reopening update.
-- **`/search`**: Unsubscribe using `catalog_inc.mode = stop`.
-
-
-### 4. Order Processing and Packing
-
-The seller processes the order and packs it. The seller keeps the buyer app updated through unsolicited `/on_status` messages.
-
-| Status update | What it means |
+| Order state | Meaning |
 |---|---|
-| **Pending** | The seller has received the order and it is waiting to be processed. |
-| **Packed** | Items are packed and ready for pickup. |
+| `Created` | `/on_confirm` sent. The seller app has the order; the distributor hasn't accepted it yet. |
+| `Accepted` | The distributor accepted the order. |
+| `In-progress` | The order is being packed, picked up or delivered. |
+| `Completed` | The order is delivered. Only returns can change it now. |
+| `Cancelled` | The whole order is cancelled: by the buyer before shipping, or because delivery failed (RTO). |
 
-### 6. Delivery Assignment and Tracking
+### Delivery Fulfillment States
 
-A delivery agent is assigned and collects the order.
+The seller app reports every step of the `Delivery` fulfillment in an unsolicited `/on_status`, one message per change.
 
-| Status update | What it means |
+| Fulfillment state | When it is set | Order state | Sent in |
+|---|---|---|---|
+| `Pending` | As soon as the order is confirmed | `Created`, then `Accepted` | `/on_confirm`, `/on_status` |
+| `Packed` | Items packed and ready for pickup | `In-progress` | `/on_status` |
+| `Agent-assigned` | Delivery agent assigned | `In-progress` | `/on_status` |
+| `Order-picked-up` | Agent collected the order from the distributor | `In-progress` | `/on_status` |
+| `Out-for-delivery` | Agent on the way to the retailer | `In-progress` | `/on_status` |
+| `Order-delivered` | Handed over; for cash on delivery, payment becomes `PAID` | `Completed` | `/on_status` |
+| `Cancelled` | Fulfillment cancelled, or RTO started | `Cancelled` | `/on_cancel` |
+
+The buyer app can send `/track` at any point after pickup; the seller app answers with `/on_track`.
+
+### Lifecycle Rules for RETeB2B Implementations
+
+1. **Terminal states are frozen.** Nothing changes a `Cancelled` order. A `Completed` order changes only through returns.
+2. **One message per change.** Every status change is an unsolicited `/on_status`. Every change to order details (part-cancel, return) is an `/on_update`. Changes are never batched.
+3. **`/on_update`, `/on_status` and `/on_cancel` carry the full picture:** every item and fulfillment with its current state, the quote and breakup, and the quote trail.
+4. **The order value never goes up after confirmation.** It only goes down, by reducing an item's quantity (part-cancel, RTO or return).
+5. **Refunds are settled with `/update`.** After a part-cancel or return, the buyer app sends `/update` with `update_target: payment` and the refund settlement details (`settlement_phase: refund`).
+
+---
+
+## Scenarios: Where the Order Branches
+
+### 1. Discovery and Retailer Mapping
+
+| Search type | How it works | Flow |
+|---|---|---|
+| Broadcast search | Category-level `/search` through the Gateway, with `bap_features`. Each seller app returns distributors, items, schemes and offers, and declares what retailer information it needs (`retailer_info_required`). | 1 |
+| P2P search | A seller-targeted `/search` to a specific distributor, returning that provider's catalog. | 1 |
+| Retailer mapping | The buyer app reads `retailer_mapping_required` from the seller's broadcast response, asks the seller which distributor serves each retailer (`retailer_mapping` tags), then sends a provider-targeted search for the retailer. The response has exactly one provider with retailer-specific terms: credit limit, point-of-contact details, offers and scheme progress. | 13 |
+
+### 2. Keeping Catalogs Fresh
+
+Distributors don't need to resend the whole catalog for every change.
+
+| Mode | How it works | Flow |
+|---|---|---|
+| Push | The buyer app subscribes with `/search` carrying the `catalog_inc` tag, `mode: start`. The seller app pushes unsolicited `/on_search` updates: changed items (price, availability), store closure, and store reopening. The buyer app unsubscribes with `mode: stop`. | 11 |
+| Pull | The buyer app first fetches the full catalog, then sends `/search` with `catalog_inc` `start_time` and `end_time`. The seller app returns only the items that changed in that window. | 12 |
+
+### 3. Schemes and Offers
+
+Distributors publish trade schemes as `offers` in the catalog. The buyer app applies them in `/select` (`message.order.offers`), and the seller app validates them and reflects the benefit in the quote. Offer conditions (`qualifier`, for example `min_value` or `item_count`) and benefits (`benefit`, for example `item_value`) are carried as offer tags.
+
+| Offer type | Example |
 |---|---|
-| **Agent-assigned** | A delivery agent is assigned. The agent's name and phone number are shared. |
-| **Order-picked-up** | The agent has collected the order from the seller. |
-| **Out-for-delivery** | The agent is on the way to the buyer. |
+| `discount` | Percentage off the order (`discp10`) |
+| `buyXgetY` | Buy a set quantity, get extra units free (`buy2get3`) |
+| `freebie` | A free item with a qualifying purchase (`freebie1`) |
+| `slab` | Tiered benefit by quantity or value (`slab1`, `slab2`) |
 
-The buyer app can request live tracking at any point.
+Offers are tested with both prepaid (Flow 4) and cash on delivery (Flow 5) payment.
 
-**Network interaction:**
+### 4. Select: Is Everything in Stock?
 
-- **`/track`**: The buyer app asks for tracking details.
-- **`/on_track`**: The seller returns the tracking link or the agent's current location.
+The seller app re-checks every item at `/select`. If an item is out of stock, `/on_select` returns `error` `type: DOMAIN-ERROR`, `code: 40002`, listing the affected item IDs, with zero available quantity. The buyer app fixes the cart and sends `/select` again, and the order continues as normal (Flow 9).
 
-### 7. Delivery and Order Completion
+### 5. Payment: Prepaid or Cash on Delivery
 
-The agent hands over the order to the buyer. The seller sends **`Order-delivered`** through `/on_status`, with the delivery time. The order is now `Completed`.
+| Payment | Payment type | Status at `/on_confirm` | When it becomes `PAID` | Flows |
+|---|---|---|---|---|
+| Prepaid | `ON-ORDER` | `PAID` | At confirmation | 2, 4, 10 |
+| Cash on delivery | `ON-FULFILLMENT` | `NOT-PAID` | In the `Order-delivered` `/on_status` | 3, 5 |
 
-### 8. Settlement
+### 6. Cancellation: Who Cancels, and When
 
-After delivery, settlement follows the terms agreed in `/on_init` and the payment method used for the order.
+| Scenario | How it works | Flow |
+|---|---|---|
+| Buyer cancellation | After `/on_confirm`, the buyer app sends `/cancel` with a `cancellation_reason_id` (for example `002`). The seller app answers with `/on_cancel`; the order and its fulfillment become `Cancelled`. | 6 |
+| Seller part-cancellation | The distributor can't supply some items. The seller app sends an unsolicited `/on_update` with a `Cancel` fulfillment, reduced item quantities and the updated quote. The buyer app sends `/update` with the refund settlement trail. | 8 |
+| RTO (Return to Origin) | Delivery fails after `Out-for-delivery` (for example the retailer refuses the order). The seller app sends an unsolicited `/on_cancel` with reason `013`, a new `RTO` fulfillment in `RTO-Initiated`, and a `precancel_state` tag. It then sends `/on_status` when the goods are back with the distributor (`RTO-Delivered`). | 8 |
 
----
+### 7. Return: After Delivery
 
-## Additional Scenarios
+After delivery the retailer can return the full order or part of it. The buyer app sends `/update` with the item, quantity and reason. The seller app creates a new `Return` fulfillment and reports each step in `/on_update`:
 
-Beyond the standard delivery journey, this specification supports the following scenarios.
+`Return_Initiated` → `Return_Approved` → `Return_Picked` → `Return_Delivered`
 
-### 1. Out of Stock
+The order stays `Completed` throughout. Once the return is picked up, the buyer app sends `/update` with `update_target: payment` and the refund settlement details, and the seller app acknowledges with `/on_update` (Flow 7).
 
-If an item is not available when the buyer selects it, the seller reports its availability in the quote:
+### 8. Complaints (IGM 1.0.0)
 
-- **`/on_select`**: The seller returns the quote with the unavailable quantity and out-of-stock error code `40002`.
-
-### 2. Buyer Cancellation
-
-The buyer cancels the order before it is shipped, with a cancellation reason. The seller checks its cancellation terms, cancels the order, and shares any cancellation charges and the refund amount.
-
-### 3. RTO and Part-Cancellation
-
-If some items are not available after confirmation, the seller cancels only those items through an unsolicited `/on_update`, and the buyer app updates the settlement for the partial refund. If delivery then fails (for example the buyer cannot be reached), the seller cancels the order as Return to Origin (RTO) through an unsolicited `/on_cancel`, the buyer app updates the settlement, and the seller confirms when the order is back.
-
-### 4. Return
-
-After delivery, the buyer can return eligible items (the full order or some items) within the return window. The seller approves the return, the items are picked up, and the refund is settled once the seller receives them.
-
-### 5. Incremental Catalog Updates
-
-Sellers do not need to resend the full catalog for every change. The configured flows cover both subscription-based pushes and time-window-based pulls:
-
-- **Push**: The buyer app subscribes through `/search`; the seller sends unsolicited `/on_search` updates for item price or availability changes and store closures or reopenings. The buyer app can unsubscribe.
-- **Pull**: After a baseline catalog search, the buyer app requests changes for a `start_time`/`end_time` window and the seller returns only changed items.
-
-### 6. Retailer Mapping
-
-The buyer app can discover whether a seller supports retailer mapping, map retailer identifiers to the seller's provider IDs, and then search that provider for retailer-specific terms such as credit limits, points of contact, and scheme progress.
-
----
-
-## Issue and Grievance Management
-
-A buyer can raise a complaint through the buyer app about an order, an item or the delivery. The buyer app sends it to the seller app, which investigates and resolves it. The configured grievance example uses IGM 1.0.0.
-
-The example grievance process includes:
-
-- **Registration**: The buyer raises the issue, with a description and photos where relevant.
-- **Acknowledgement**: The seller confirms receipt and starts processing the issue.
-- **Resolution**: The seller proposes a resolution, such as a refund, a replacement, or an explanation with no further action.
-- **Closure**: The buyer app closes the issue once it is resolved.
-
-The included IGM 1.0.0 flow uses `/issue` to register and close the complaint, `/on_issue` to acknowledge it, and unsolicited `/on_issue_status` to send the resolution.
+The retailer can raise a complaint about a delivered order, for example a product quality issue (category `ITEM`, sub-category `ITM04`). The buyer app sends `/issue`; the seller app acknowledges with `/on_issue`, sends the resolution in an unsolicited `/on_issue_status`, and the buyer app closes the issue with `/issue` (status `CLOSED`) (Flow 10).
 
 ---
 
 ## Flow Summary
 
-| # | Flow | Requirement | What it covers |
-|---|---|---|---|
-| 1 | Discovery Flow – Broadcast Search | Mandatory | A buyer broadcasts a category search and receives matching seller catalogs. |
-| 2 | Order to Confirm to Fulfillment – Prepaid | – | A prepaid order from item selection through confirmation, fulfillment, and delivery tracking. |
-| 3 | Order to Confirm to Fulfillment – COD | Mandatory | A cash-on-delivery order through confirmation, fulfillment, and delivery tracking. |
-| 4 | Order to Confirm to Fulfillment with Offers – Prepaid | – | A prepaid order with promotional offers, from discovery through delivery. |
-| 5 | Order to Confirm to Fulfillment with Offers – COD | Mandatory | A cash-on-delivery order with offer-based pricing, from discovery through delivery. |
-| 6 | Buyer-Side Order Cancellation | Mandatory | The buyer selects, initializes, and confirms an order, then requests cancellation. |
-| 7 | Buyer-Initiated Return – Full or Partial Order | Mandatory | The buyer returns a full order or selected items in an order. |
-| 8 | Merchant-Side RTO and Part-Order Cancellation | Mandatory | The seller cancels unavailable items and handles a failed delivery as Return to Origin. |
-| 9 | Out-of-Stock Error | Mandatory | The seller returns an `/on_select` quote that reports an unavailable item and the out-of-stock error. |
-| 10 | Prepaid Order with IGM 1.0.0 | – | A prepaid order and fulfillment flow followed by an IGM 1.0.0 issue. |
-| 11 | Incremental Catalog – Push | – | The buyer subscribes to catalog changes and receives item and store status updates before unsubscribing. |
-| 12 | Incremental Catalog – Pull | – | The buyer retrieves only catalog changes within a requested time window after a baseline search. |
-| 13 | Retailer Mapping | – | The buyer discovers mapping support, maps retailer identifiers, and retrieves retailer-specific provider terms. |
+7 of the 13 flows are mandatory. The API Walkthrough shows the step-by-step calls for each one.
 
-“Mandatory” reflects the `MANDATORY` tag in `config/flows/index.yaml`. In the YAML-defined steps, **[unsolicited]** marks a message the sender pushes on its own, not as a reply to a request.
-
----
-
-## Configured Protocol Flows
-
-
+| # | Flow | Group | Status | What it covers |
+|---|---|---|---|---|
+| 1 | Discovery Flow – Broadcast Search | Catalog | Mandatory | Category-level broadcast search and P2P search; distributors respond with their catalogs, schemes and offers |
+| 2 | Order to Confirm to Fulfillment (Prepaid) | Ordering | Optional | The standard order: select, init, confirm with online payment, then status updates and tracking through delivery |
+| 3 | Order to Confirm to Fulfillment (COD) | Payment | Mandatory | Same as Flow 2, but the retailer pays cash on delivery |
+| 4 | Order to Confirm to Fulfillment with Offers (Prepaid) | Ordering | Optional | Search, then an order with schemes and offers applied, paid online |
+| 5 | Order to Confirm to Fulfillment with Offers (COD) | Payment | Mandatory | Search, then an order with schemes and offers applied, paid cash on delivery |
+| 6 | Buyer Side Order Cancellation | After the order | Mandatory | The retailer cancels a confirmed order |
+| 7 | Buyer Initiated Return (Full Order and Partial Order) | After the order | Mandatory | After delivery, the retailer returns all or part of the order and the refund is settled |
+| 8 | Merchant Side RTO and Part Order Cancellation | After the order | Mandatory | The distributor part-cancels items it can't supply; delivery of the rest then fails and the order returns to origin |
+| 9 | Out of Stock (Error Code) | Ordering | Mandatory | `/on_select` rejects out-of-stock items with error `40002`; the retailer re-selects and the order completes |
+| 10 | Order to Confirm to Fulfillment (Prepaid) with IGM 1.0.0 | Grievances | Optional | A delivered prepaid order followed by a complaint raised, resolved and closed under IGM 1.0.0 |
+| 11 | Discovery Flow – Incremental Catalog Push | Catalog | Optional | The buyer app subscribes to catalog changes; the seller pushes item, store-close and store-reopen updates; the buyer app unsubscribes |
+| 12 | Discovery Flow – Incremental Catalog Pull | Catalog | Optional | After the full catalog, the buyer app pulls only the items that changed in a time window |
+| 13 | Retailer Mapping | Catalog | Optional | The buyer app finds which distributor serves each retailer and retrieves retailer-specific terms (credit limit, POC, scheme progress) |

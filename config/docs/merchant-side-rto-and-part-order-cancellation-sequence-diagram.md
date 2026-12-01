@@ -6,7 +6,7 @@ Brief / Additional Resources / Changelog tab lists and instead looks up the sect
 selected API call's `action_id` (the `##` heading below) to render that step's diagram.
 
 One `## <action_id>` heading per step of `Merchant_Side_RTO_and_Part_Order_Cancellation_Flow.yaml`, in that flow's own step order, each
-followed by its Mermaid `sequenceDiagram`. Derived by splitting the matching flow in this branch's own `flow-diagrams.md` (one combined diagram per whole flow) into one small diagram per individual API call, highlighting that call's own message(s) — same convention as the other domains' per-step sequence-diagram docs.
+followed by its Mermaid `sequenceDiagram` showing the whole flow with that step's message highlighted.
 
 ## select
 
@@ -15,20 +15,20 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   rect rgb(191, 223, 255)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -38,21 +38,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
   end
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -62,21 +62,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
   rect rgb(191, 223, 255)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -86,21 +86,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   end
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -110,21 +110,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   rect rgb(191, 223, 255)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -134,21 +134,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -158,21 +158,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
   end
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -182,21 +182,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
   rect rgb(191, 223, 255)
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -206,21 +206,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -230,21 +230,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -254,21 +254,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -278,21 +278,21 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
 
@@ -302,20 +302,20 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
 ```
@@ -326,19 +326,19 @@ sequenceDiagram
 sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
-  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, provider, offers, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, offers applied, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (billing, delivery address, tax details)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment and credit terms)
   Buyer App (BAP)->>Seller App (BPP): /confirm (payment PAID)
-  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created, fulfillment Pending)
   Seller App (BPP)-->>Buyer App (BAP): /on_update (unsolicited): part-cancel unavailable items
-  Buyer App (BAP)->>Seller App (BPP): /update (settlement for refund)
+  Buyer App (BAP)->>Seller App (BPP): /update (payment: refund settlement)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO, reason code 013
+  Seller App (BPP)-->>Buyer App (BAP): /on_cancel (unsolicited): RTO-Initiated, reason code 013
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): RTO-Delivered
   end

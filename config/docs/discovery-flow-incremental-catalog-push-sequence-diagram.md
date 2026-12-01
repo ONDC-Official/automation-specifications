@@ -1,29 +1,26 @@
-# Discovery Flow incremental catalog push — Sequence Diagrams
+# Discovery Flow Incremental Catalog Push — Sequence Diagrams
 
 Internal data file consumed by the Developer Guide's "Sequence Diagram" tab (API Walkthrough).
 Not meant to be shown as its own docs page — the frontend filters this slug out of the Use Case
 Brief / Additional Resources / Changelog tab lists and instead looks up the section matching the
 selected API call's `action_id` (the `##` heading below) to render that step's diagram.
 
-One `## <action_id>` heading per step of `Search_and_Custom_Menu_(Incremental_Push).yaml`, in that flow's own step order, each
-followed by its Mermaid `sequenceDiagram`. Derived by splitting the matching flow in this branch's own `flow-diagrams.md` (one combined diagram per whole flow) into one small diagram per individual API call, highlighting that call's own message(s) — same convention as the other domains' per-step sequence-diagram docs.
+One `## <action_id>` heading per step of `Discovery_Flow_incremental_catalog_push.yaml`, in that flow's own step order, each
+followed by its Mermaid `sequenceDiagram` showing the whole flow with that step's message highlighted.
 
 ## search_inc
 
 ```mermaid
 sequenceDiagram
   participant Buyer App (BAP)
-  participant Gateway
   participant Seller App (BPP)
   rect rgb(191, 223, 255)
-  Buyer App (BAP)->>Gateway: /search (start incremental session)
-  Gateway->>Seller App (BPP): /search (forwarded)
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: start)
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed items
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed item price and availability
   Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store closed
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store open
-  Buyer App (BAP)->>Gateway: /search (follow-up sync)
-  Gateway->>Seller App (BPP): /search (forwarded)
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store reopened
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: stop)
 ```
 
 ## on_search_inc
@@ -31,17 +28,14 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
   participant Buyer App (BAP)
-  participant Gateway
   participant Seller App (BPP)
-  Buyer App (BAP)->>Gateway: /search (start incremental session)
-  Gateway->>Seller App (BPP): /search (forwarded)
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: start)
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed items
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed item price and availability
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store closed
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store open
-  Buyer App (BAP)->>Gateway: /search (follow-up sync)
-  Gateway->>Seller App (BPP): /search (forwarded)
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store reopened
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: stop)
 ```
 
 ## on_search_inc_close
@@ -49,17 +43,14 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
   participant Buyer App (BAP)
-  participant Gateway
   participant Seller App (BPP)
-  Buyer App (BAP)->>Gateway: /search (start incremental session)
-  Gateway->>Seller App (BPP): /search (forwarded)
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed items
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: start)
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed item price and availability
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store closed
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store open
-  Buyer App (BAP)->>Gateway: /search (follow-up sync)
-  Gateway->>Seller App (BPP): /search (forwarded)
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store reopened
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: stop)
 ```
 
 ## on_search_inc_open
@@ -67,33 +58,27 @@ sequenceDiagram
 ```mermaid
 sequenceDiagram
   participant Buyer App (BAP)
-  participant Gateway
   participant Seller App (BPP)
-  Buyer App (BAP)->>Gateway: /search (start incremental session)
-  Gateway->>Seller App (BPP): /search (forwarded)
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed items
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: start)
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed item price and availability
   Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store closed
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store open
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store reopened
   end
-  Buyer App (BAP)->>Gateway: /search (follow-up sync)
-  Gateway->>Seller App (BPP): /search (forwarded)
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: stop)
 ```
 
-## search_inc1
+## search_inc_stop
 
 ```mermaid
 sequenceDiagram
   participant Buyer App (BAP)
-  participant Gateway
   participant Seller App (BPP)
-  Buyer App (BAP)->>Gateway: /search (start incremental session)
-  Gateway->>Seller App (BPP): /search (forwarded)
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed items
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: start)
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): changed item price and availability
   Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store closed
-  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store open
+  Seller App (BPP)-->>Buyer App (BAP): /on_search (unsolicited): store reopened
   rect rgb(191, 223, 255)
-  Buyer App (BAP)->>Gateway: /search (follow-up sync)
-  Gateway->>Seller App (BPP): /search (forwarded)
+  Buyer App (BAP)->>Seller App (BPP): /search (catalog_inc mode: stop)
   end
 ```
