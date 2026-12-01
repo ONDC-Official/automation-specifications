@@ -1,7 +1,7 @@
-# ONDC:FIS12 — version 2.3.0
+# ONDC:FIS12:PL — version 2.3.0
 
-**Branch:** `draft-FIS12-2.3.0`  
-**Use Cases:** UNIFIED CREDIT
+**Branch:** `dev-FIS12-2.3.0-PL`  
+**Use Cases:** Personal Loan
 
 ---
   
@@ -156,4 +156,4 @@ Supported actions and API orchestration properties:
 
 ## Use Cases in this version
 
-  - UNIFIED CREDIT
+  - Personal Loan
