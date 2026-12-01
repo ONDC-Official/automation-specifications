@@ -5804,7 +5804,7 @@ steps:
             bap_uri: https://bap.credit.becknprotocol.io/
             bpp_id: bpp.credit.becknprotocol.org
             bpp_uri: https://bpp.credit.becknprotocol.org
-            transaction_id: 8f2a6c1e-3b4d-4e5f-9a7b-1c2d3e4f5a6b
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
             message_id: 5c1d7e2a-4b3f-4a6e-8d9c-000000000008
             timestamp: '2026-12-10T05:23:03.443Z'
             ttl: PT30M
@@ -5890,7 +5890,7 @@ steps:
                     - descriptor:
                         code: CUSTOMER_SUPPORT_CONTACT_NUMBER
                         name: Customer support contact number
-                      value: 1800 1080
+                      value: 1800 INR 1080
                     - descriptor:
                         code: CUSTOMER_SUPPORT_EMAIL
                         name: Customer support email
@@ -5928,7 +5928,13 @@ steps:
                   - F1
                 price:
                   currency: INR
-                  value: '208339.80'
+                  value: '209558.04'
+                xinput:
+                  form:
+                    id: F02
+                  form_response:
+                    status: SUCCESS
+                    submission_id: F02_SUBMISSION_ID
                 tags:
                   - descriptor:
                       code: LOAN_INFO
@@ -5941,83 +5947,68 @@ steps:
                       - descriptor:
                           code: INTEREST_RATE
                           name: Interest Rate
-                          short_desc: Loans starting from 12% (p.a)
                         value: 12 %
                       - descriptor:
                           code: TERM
                           name: Loan Term
-                          short_desc: Loan duration 5 months
-                        value: P5M
+                        value: P6M
                       - descriptor:
                           code: INTEREST_RATE_TYPE
                           name: Interest rate type
-                          short_desc: Fixed Interest type
                         value: FIXED
                       - descriptor:
                           code: APPLICATION_FEE
                           name: Application Fees
-                          short_desc: Application Fees
-                        value: 1800 INR
+                        value: 0 INR
                       - descriptor:
                           code: FORECLOSURE_FEE
                           name: Foreclosure Penalty
-                          short_desc: Loan Foreclosure Penalty
                         value: 0.5 %
                       - descriptor:
                           code: INTEREST_RATE_CONVERSION_CHARGE
                           name: interest rate conversion charges
-                          short_desc: Interest rate conversion charges
-                        value: 1000 INR
+                        value: 0 INR
                       - descriptor:
                           code: DELAY_PENALTY_FEE
                           name: Delayed payments penalty
-                          short_desc: Delayed payments penalty
-                        value: 5 %
+                        value: 2 %
                       - descriptor:
                           code: OTHER_PENALTY_FEE
                           name: Other Penal Charges
-                          short_desc: Other Penal Charges
-                        value: 1 %
+                        value: 0 %
                       - descriptor:
                           code: ANNUAL_PERCENTAGE_RATE
                           name: Annual Percentage Rate
-                          short_desc: Effective annualized interest rate in percentage computed on net disbursed amount using IRR approach and reducing balance method
-                        value: 15.33 %
+                        value: 17.7 %
                       - descriptor:
                           code: REPAYMENT_FREQUENCY
                           name: Repayment Frequency
-                          short_desc: Repayment Frequency by borrower
                         value: P1M
                       - descriptor:
                           code: NUMBER_OF_INSTALLMENTS
                           name: Number of installments of repayment
-                          short_desc: Number of installments borrower has to make to payback the loan
-                        value: '5'
+                        value: '6'
                       - descriptor:
                           code: TNC_LINK
                           name: Terms & Conditions
-                          short_desc: Terms and Conditions
-                        value: https://icicibank.com/loan/tnc.html
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
                       - descriptor:
                           code: COOL_OFF_PERIOD
                           name: cool off period
-                          short_desc: Cooling off/look-up period during which borrower shall not be charged any penalty
-                        value: P30D
+                        value: P3D
                       - descriptor:
                           code: INSTALLMENT_AMOUNT
                           name: Installment amount
-                          short_desc: Each installment amount of repayment
-                        value: 41207.96 INR
+                        value: 34509.67 INR
                       - descriptor:
                           code: KFS_LINK
                           name: Key Facts Statement Link
-                          short_desc: A link provided by the BPP points to a Key Fact Statement (KFS) document related to a loan, returned in text/html format.
-                        value: https://icicibank.com/loan/kfs-terms
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
             quote:
               id: LOAN_LEAD_ID_OR_SIMILAR
               price:
                 currency: INR
-                value: '210400.20'
+                value: '210248.23'
               breakup:
                 - title: PRINCIPAL_AMOUNT
                   price:
@@ -6025,11 +6016,11 @@ steps:
                     currency: INR
                 - title: INTEREST_AMOUNT
                   price:
-                    value: '6039.80'
+                    value: '7058.04'
                     currency: INR
                 - title: PROCESSING_FEE
                   price:
-                    value: '1800.00'
+                    value: '2000.00'
                     currency: INR
                 - title: OTHER_UPFRONT_CHARGES
                   price:
@@ -6041,7 +6032,7 @@ steps:
                     currency: INR
                 - title: NET_DISBURSED_AMOUNT
                   price:
-                    value: '197700.00'
+                    value: '197500.00'
                     currency: INR
                 - title: OTHER_CHARGES
                   price:
@@ -6049,7 +6040,7 @@ steps:
                     currency: INR
                 - title: LATE_FEE_AMOUNT
                   price:
-                    value: '2060.40'
+                    value: '690.19'
                     currency: INR
               ttl: P15D
             fulfillments:
@@ -6086,7 +6077,7 @@ steps:
                     parent_stop_id: '3'
                     type: KYC
                     instructions:
-                      name: AADHAR
+                      name: VKYC
                       code: COMPLETED
                   - id: '5'
                     parent_stop_id: '4'
@@ -6107,19 +6098,19 @@ steps:
                       name: CLICKWRAP
                       code: COMPLETED
             payments:
-              - id: LOAN_DISBURSMENT_ID
-                type: ON_FULFILLMENT
-                collected_by: CONSUMER
+              - type: ON_FULFILLMENT
+                id: LOAN_DISBURSMENT_ID
                 status: PAID
+                collected_by: CONSUMER
                 params:
                   bank_account_number: XXXXXXXX
                   bank_code: XXXXXXXX
                   transaction_id: c8cdc032-2f12-4389-bbf3-f285cd57506e
-                  amount: '197700'
+                  amount: '197500.00'
                   currency: INR
                 time:
                   label: LOAN_DISBURSMENT
-                  timestamp: '2026-11-25T05:23:03.443Z'
+                  timestamp: '2026-11-25T10:00:03.443Z'
                 tags:
                   - descriptor:
                       code: ACCOUNT_DETAILS
@@ -6138,7 +6129,7 @@ steps:
                 collected_by: BPP
                 status: NOT-PAID
                 params:
-                  amount: '43268.36'
+                  amount: '35199.86'
                   currency: INR
                 time:
                   label: MISSED_EMI_PAYMENT
@@ -6151,21 +6142,20 @@ steps:
                     list:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
-                        value: 39207.96 INR
+                        value: 32509.67 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                         value: 2000.00 INR
                       - descriptor:
                           code: LATE_FEE_AMOUNT
-                        value: 2060.40 INR
-                url: https://lender.example/servicing?service=MISSED_EMI_PAYMENT&amount=43268.36
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_1
-                type: POST_FULFILLMENT
-                collected_by: BPP
-                status: DELAYED
+                        value: 690.19 INR
+                url: https://lender.example/servicing?service=MISSED_EMI_PAYMENT&amount=35199.86
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_1
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: DELAYED
                 time:
                   label: INSTALLMENT
                   range:
@@ -6180,20 +6170,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 39207.96 INR
+                        value: 32509.67 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
                         value: 2000.00 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_2
-                type: POST_FULFILLMENT
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_2
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -6208,20 +6196,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 39600.04 INR
+                        value: 32834.77 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 1607.92 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_3
-                type: POST_FULFILLMENT
+                        value: 1674.90 INR
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_3
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -6236,20 +6222,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 39996.04 INR
+                        value: 33163.11 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 1211.92 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_4
-                type: POST_FULFILLMENT
+                        value: 1346.56 INR
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_4
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -6264,20 +6248,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 40396.00 INR
+                        value: 33494.75 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 811.96 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_5
-                type: POST_FULFILLMENT
+                        value: 1014.92 INR
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_5
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -6292,41 +6274,68 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 40799.96 INR
+                        value: 33829.69 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 408.00 INR
+                        value: 679.98 INR
+                collected_by: BPP
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_6
+                params:
+                  amount: '34509.69'
+                  currency: INR
+                status: NOT-PAID
+                time:
+                  label: INSTALLMENT
+                  range:
+                    start: '2027-05-05T00:00:00.000Z'
+                    end: '2027-05-05T23:59:59.999Z'
+                tags:
+                  - display: false
+                    descriptor:
+                      code: BREAKUP
+                      name: Emi Breakup
+                    list:
+                      - descriptor:
+                          code: PRINCIPAL_AMOUNT
+                          name: Principal
+                        value: 34168.01 INR
+                      - descriptor:
+                          code: INTEREST_AMOUNT
+                          name: Interest
+                        value: 341.68 INR
+                collected_by: BPP
             cancellation_terms:
               - fulfillment_state:
                   descriptor:
                     code: SANCTIONED
                 cancellation_fee:
-                  percentage: 3%
+                  percentage: 0%
               - fulfillment_state:
                   descriptor:
                     code: DISBURSED
                 cancellation_fee:
-                  percentage: 5%
+                  percentage: 0%
               - external_ref:
                   mimetype: text/html
-                  url: https://bpp.credit.becknprotocol.org/tnc.html
+                  url: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
             documents:
               - descriptor:
                   code: LOAN_AGREEMENT
                   name: Loan Agreement Document
+                  long_desc: The signed loan agreement with the loan amount, interest rate, repayment schedule and other terms.
                   short_desc: Download your Loan Agreement document here
                 mime_type: application/pdf
-                url: https://lender.com/loan/loan-agreement/O1.pdf
+                url: https://bpp.credit.becknprotocol.org/personal-loan/loan-agreement/O1.pdf
               - descriptor:
                   code: LOAN_CANCELLATION
                   name: Loan Cancellation Document
+                  long_desc: The terms on which the borrower can cancel the loan during the cool off period.
                   short_desc: Download your Loan Cancellation document here
                 mime_type: application/pdf
-                url: https://lender.com/loan/loan-cancellation/O1.pdf
-            created_at: '2026-11-25T05:23:03.443Z'
+                url: https://bpp.credit.becknprotocol.org/personal-loan/loan-cancellation/O1.pdf
+            created_at: '2026-11-25T10:00:03.443Z'
             updated_at: '2026-12-10T05:23:04.443Z'
             tags:
               - display: false
@@ -6379,7 +6388,7 @@ steps:
             bap_uri: https://bap.credit.becknprotocol.io/
             bpp_id: bpp.credit.becknprotocol.org
             bpp_uri: https://bpp.credit.becknprotocol.org
-            transaction_id: 8f2a6c1e-3b4d-4e5f-9a7b-1c2d3e4f5a6b
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
             message_id: 5c1d7e2a-4b3f-4a6e-8d9c-000000000008
             timestamp: '2026-12-10T05:23:04.443Z'
             ttl: PT30M
@@ -6428,7 +6437,7 @@ steps:
                       - descriptor:
                           code: CUSTOMER_SUPPORT_CONTACT_NUMBER
                           name: Customer support contact number
-                        value: 1800 1080
+                        value: 1800 INR 1080
                       - descriptor:
                           code: CUSTOMER_SUPPORT_EMAIL
                           name: Customer support email
@@ -6466,7 +6475,13 @@ steps:
                     - F1
                   price:
                     currency: INR
-                    value: '208339.80'
+                    value: '209558.04'
+                  xinput:
+                    form:
+                      id: F02
+                    form_response:
+                      status: SUCCESS
+                      submission_id: F02_SUBMISSION_ID
                   tags:
                     - descriptor:
                         code: LOAN_INFO
@@ -6479,83 +6494,68 @@ steps:
                         - descriptor:
                             code: INTEREST_RATE
                             name: Interest Rate
-                            short_desc: Loans starting from 12% (p.a)
                           value: 12 %
                         - descriptor:
                             code: TERM
                             name: Loan Term
-                            short_desc: Loan duration 5 months
-                          value: P5M
+                          value: P6M
                         - descriptor:
                             code: INTEREST_RATE_TYPE
                             name: Interest rate type
-                            short_desc: Fixed Interest type
                           value: FIXED
                         - descriptor:
                             code: APPLICATION_FEE
                             name: Application Fees
-                            short_desc: Application Fees
-                          value: 1800 INR
+                          value: 0 INR
                         - descriptor:
                             code: FORECLOSURE_FEE
                             name: Foreclosure Penalty
-                            short_desc: Loan Foreclosure Penalty
                           value: 0.5 %
                         - descriptor:
                             code: INTEREST_RATE_CONVERSION_CHARGE
                             name: interest rate conversion charges
-                            short_desc: Interest rate conversion charges
-                          value: 1000 INR
+                          value: 0 INR
                         - descriptor:
                             code: DELAY_PENALTY_FEE
                             name: Delayed payments penalty
-                            short_desc: Delayed payments penalty
-                          value: 5 %
+                          value: 2 %
                         - descriptor:
                             code: OTHER_PENALTY_FEE
                             name: Other Penal Charges
-                            short_desc: Other Penal Charges
-                          value: 1 %
+                          value: 0 %
                         - descriptor:
                             code: ANNUAL_PERCENTAGE_RATE
                             name: Annual Percentage Rate
-                            short_desc: Effective annualized interest rate in percentage computed on net disbursed amount using IRR approach and reducing balance method
-                          value: 15.33 %
+                          value: 17.7 %
                         - descriptor:
                             code: REPAYMENT_FREQUENCY
                             name: Repayment Frequency
-                            short_desc: Repayment Frequency by borrower
                           value: P1M
                         - descriptor:
                             code: NUMBER_OF_INSTALLMENTS
                             name: Number of installments of repayment
-                            short_desc: Number of installments borrower has to make to payback the loan
-                          value: '5'
+                          value: '6'
                         - descriptor:
                             code: TNC_LINK
                             name: Terms & Conditions
-                            short_desc: Terms and Conditions
-                          value: https://icicibank.com/loan/tnc.html
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
                         - descriptor:
                             code: COOL_OFF_PERIOD
                             name: cool off period
-                            short_desc: Cooling off/look-up period during which borrower shall not be charged any penalty
-                          value: P30D
+                          value: P3D
                         - descriptor:
                             code: INSTALLMENT_AMOUNT
                             name: Installment amount
-                            short_desc: Each installment amount of repayment
-                          value: 41207.96 INR
+                          value: 34509.67 INR
                         - descriptor:
                             code: KFS_LINK
                             name: Key Facts Statement Link
-                            short_desc: A link provided by the BPP points to a Key Fact Statement (KFS) document related to a loan, returned in text/html format.
-                          value: https://icicibank.com/loan/kfs-terms
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
               quote:
                 id: LOAN_LEAD_ID_OR_SIMILAR
                 price:
                   currency: INR
-                  value: '210400.20'
+                  value: '210248.23'
                 breakup:
                   - title: PRINCIPAL_AMOUNT
                     price:
@@ -6563,11 +6563,11 @@ steps:
                       currency: INR
                   - title: INTEREST_AMOUNT
                     price:
-                      value: '6039.80'
+                      value: '7058.04'
                       currency: INR
                   - title: PROCESSING_FEE
                     price:
-                      value: '1800.00'
+                      value: '2000.00'
                       currency: INR
                   - title: OTHER_UPFRONT_CHARGES
                     price:
@@ -6579,7 +6579,7 @@ steps:
                       currency: INR
                   - title: NET_DISBURSED_AMOUNT
                     price:
-                      value: '197700.00'
+                      value: '197500.00'
                       currency: INR
                   - title: OTHER_CHARGES
                     price:
@@ -6587,7 +6587,7 @@ steps:
                       currency: INR
                   - title: LATE_FEE_AMOUNT
                     price:
-                      value: '2060.40'
+                      value: '690.19'
                       currency: INR
                 ttl: P15D
               fulfillments:
@@ -6624,7 +6624,7 @@ steps:
                       parent_stop_id: '3'
                       type: KYC
                       instructions:
-                        name: AADHAR
+                        name: VKYC
                         code: COMPLETED
                     - id: '5'
                       parent_stop_id: '4'
@@ -6645,19 +6645,19 @@ steps:
                         name: CLICKWRAP
                         code: COMPLETED
               payments:
-                - id: LOAN_DISBURSMENT_ID
-                  type: ON_FULFILLMENT
-                  collected_by: CONSUMER
+                - type: ON_FULFILLMENT
+                  id: LOAN_DISBURSMENT_ID
                   status: PAID
+                  collected_by: CONSUMER
                   params:
                     bank_account_number: XXXXXXXX
                     bank_code: XXXXXXXX
                     transaction_id: c8cdc032-2f12-4389-bbf3-f285cd57506e
-                    amount: '197700'
+                    amount: '197500.00'
                     currency: INR
                   time:
                     label: LOAN_DISBURSMENT
-                    timestamp: '2026-11-25T05:23:03.443Z'
+                    timestamp: '2026-11-25T10:00:03.443Z'
                   tags:
                     - descriptor:
                         code: ACCOUNT_DETAILS
@@ -6676,7 +6676,7 @@ steps:
                   collected_by: BPP
                   status: NOT-PAID
                   params:
-                    amount: '43268.36'
+                    amount: '35199.86'
                     currency: INR
                   time:
                     label: MISSED_EMI_PAYMENT
@@ -6689,21 +6689,20 @@ steps:
                       list:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
-                          value: 39207.96 INR
+                          value: 32509.67 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                           value: 2000.00 INR
                         - descriptor:
                             code: LATE_FEE_AMOUNT
-                          value: 2060.40 INR
-                  url: https://lender.example/servicing?service=MISSED_EMI_PAYMENT&amount=43268.36
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_1
-                  type: POST_FULFILLMENT
-                  collected_by: BPP
-                  status: DELAYED
+                          value: 690.19 INR
+                  url: https://lender.example/servicing?service=MISSED_EMI_PAYMENT&amount=35199.86
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_1
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: DELAYED
                   time:
                     label: INSTALLMENT
                     range:
@@ -6718,20 +6717,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 39207.96 INR
+                          value: 32509.67 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
                           value: 2000.00 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_2
-                  type: POST_FULFILLMENT
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_2
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -6746,20 +6743,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 39600.04 INR
+                          value: 32834.77 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 1607.92 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_3
-                  type: POST_FULFILLMENT
+                          value: 1674.90 INR
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_3
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -6774,20 +6769,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 39996.04 INR
+                          value: 33163.11 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 1211.92 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_4
-                  type: POST_FULFILLMENT
+                          value: 1346.56 INR
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_4
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -6802,20 +6795,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 40396.00 INR
+                          value: 33494.75 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 811.96 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_5
-                  type: POST_FULFILLMENT
+                          value: 1014.92 INR
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_5
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -6830,41 +6821,68 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 40799.96 INR
+                          value: 33829.69 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 408.00 INR
+                          value: 679.98 INR
+                  collected_by: BPP
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_6
+                  params:
+                    amount: '34509.69'
+                    currency: INR
+                  status: NOT-PAID
+                  time:
+                    label: INSTALLMENT
+                    range:
+                      start: '2027-05-05T00:00:00.000Z'
+                      end: '2027-05-05T23:59:59.999Z'
+                  tags:
+                    - display: false
+                      descriptor:
+                        code: BREAKUP
+                        name: Emi Breakup
+                      list:
+                        - descriptor:
+                            code: PRINCIPAL_AMOUNT
+                            name: Principal
+                          value: 34168.01 INR
+                        - descriptor:
+                            code: INTEREST_AMOUNT
+                            name: Interest
+                          value: 341.68 INR
+                  collected_by: BPP
               cancellation_terms:
                 - fulfillment_state:
                     descriptor:
                       code: SANCTIONED
                   cancellation_fee:
-                    percentage: 3%
+                    percentage: 0%
                 - fulfillment_state:
                     descriptor:
                       code: DISBURSED
                   cancellation_fee:
-                    percentage: 5%
+                    percentage: 0%
                 - external_ref:
                     mimetype: text/html
-                    url: https://bpp.credit.becknprotocol.org/tnc.html
+                    url: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
               documents:
                 - descriptor:
                     code: LOAN_AGREEMENT
                     name: Loan Agreement Document
+                    long_desc: The signed loan agreement with the loan amount, interest rate, repayment schedule and other terms.
                     short_desc: Download your Loan Agreement document here
                   mime_type: application/pdf
-                  url: https://lender.com/loan/loan-agreement/O1.pdf
+                  url: https://bpp.credit.becknprotocol.org/personal-loan/loan-agreement/O1.pdf
                 - descriptor:
                     code: LOAN_CANCELLATION
                     name: Loan Cancellation Document
+                    long_desc: The terms on which the borrower can cancel the loan during the cool off period.
                     short_desc: Download your Loan Cancellation document here
                   mime_type: application/pdf
-                  url: https://lender.com/loan/loan-cancellation/O1.pdf
-              created_at: '2026-11-25T05:23:03.443Z'
+                  url: https://bpp.credit.becknprotocol.org/personal-loan/loan-cancellation/O1.pdf
+              created_at: '2026-11-25T10:00:03.443Z'
               updated_at: '2026-12-10T05:23:04.443Z'
               tags:
                 - display: false
@@ -6964,7 +6982,7 @@ steps:
                     - descriptor:
                         code: CUSTOMER_SUPPORT_CONTACT_NUMBER
                         name: Customer support contact number
-                      value: 1800 1080
+                      value: 1800 INR 1080
                     - descriptor:
                         code: CUSTOMER_SUPPORT_EMAIL
                         name: Customer support email
@@ -7002,7 +7020,13 @@ steps:
                   - F1
                 price:
                   currency: INR
-                  value: '208339.80'
+                  value: '209558.04'
+                xinput:
+                  form:
+                    id: F02
+                  form_response:
+                    status: SUCCESS
+                    submission_id: F02_SUBMISSION_ID
                 tags:
                   - descriptor:
                       code: LOAN_INFO
@@ -7015,83 +7039,68 @@ steps:
                       - descriptor:
                           code: INTEREST_RATE
                           name: Interest Rate
-                          short_desc: Loans starting from 12% (p.a)
                         value: 12 %
                       - descriptor:
                           code: TERM
                           name: Loan Term
-                          short_desc: Loan duration 5 months
-                        value: P5M
+                        value: P6M
                       - descriptor:
                           code: INTEREST_RATE_TYPE
                           name: Interest rate type
-                          short_desc: Fixed Interest type
                         value: FIXED
                       - descriptor:
                           code: APPLICATION_FEE
                           name: Application Fees
-                          short_desc: Application Fees
-                        value: 1800 INR
+                        value: 0 INR
                       - descriptor:
                           code: FORECLOSURE_FEE
                           name: Foreclosure Penalty
-                          short_desc: Loan Foreclosure Penalty
                         value: 0.5 %
                       - descriptor:
                           code: INTEREST_RATE_CONVERSION_CHARGE
                           name: interest rate conversion charges
-                          short_desc: Interest rate conversion charges
-                        value: 1000 INR
+                        value: 0 INR
                       - descriptor:
                           code: DELAY_PENALTY_FEE
                           name: Delayed payments penalty
-                          short_desc: Delayed payments penalty
-                        value: 5 %
+                        value: 2 %
                       - descriptor:
                           code: OTHER_PENALTY_FEE
                           name: Other Penal Charges
-                          short_desc: Other Penal Charges
-                        value: 1 %
+                        value: 0 %
                       - descriptor:
                           code: ANNUAL_PERCENTAGE_RATE
                           name: Annual Percentage Rate
-                          short_desc: Effective annualized interest rate in percentage computed on net disbursed amount using IRR approach and reducing balance method
-                        value: 15.33 %
+                        value: 17.7 %
                       - descriptor:
                           code: REPAYMENT_FREQUENCY
                           name: Repayment Frequency
-                          short_desc: Repayment Frequency by borrower
                         value: P1M
                       - descriptor:
                           code: NUMBER_OF_INSTALLMENTS
                           name: Number of installments of repayment
-                          short_desc: Number of installments borrower has to make to payback the loan
-                        value: '5'
+                        value: '6'
                       - descriptor:
                           code: TNC_LINK
                           name: Terms & Conditions
-                          short_desc: Terms and Conditions
-                        value: https://icicibank.com/loan/tnc.html
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
                       - descriptor:
                           code: COOL_OFF_PERIOD
                           name: cool off period
-                          short_desc: Cooling off/look-up period during which borrower shall not be charged any penalty
-                        value: P30D
+                        value: P3D
                       - descriptor:
                           code: INSTALLMENT_AMOUNT
                           name: Installment amount
-                          short_desc: Each installment amount of repayment
-                        value: 41207.96 INR
+                        value: 34509.67 INR
                       - descriptor:
                           code: KFS_LINK
                           name: Key Facts Statement Link
-                          short_desc: A link provided by the BPP points to a Key Fact Statement (KFS) document related to a loan, returned in text/html format.
-                        value: https://icicibank.com/loan/kfs-terms
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
             quote:
               id: LOAN_LEAD_ID_OR_SIMILAR
               price:
                 currency: INR
-                value: '210400.20'
+                value: '210248.23'
               breakup:
                 - title: PRINCIPAL_AMOUNT
                   price:
@@ -7099,11 +7108,11 @@ steps:
                     currency: INR
                 - title: INTEREST_AMOUNT
                   price:
-                    value: '6039.80'
+                    value: '7058.04'
                     currency: INR
                 - title: PROCESSING_FEE
                   price:
-                    value: '1800.00'
+                    value: '2000.00'
                     currency: INR
                 - title: OTHER_UPFRONT_CHARGES
                   price:
@@ -7115,7 +7124,7 @@ steps:
                     currency: INR
                 - title: NET_DISBURSED_AMOUNT
                   price:
-                    value: '197700.00'
+                    value: '197500.00'
                     currency: INR
                 - title: OTHER_CHARGES
                   price:
@@ -7123,7 +7132,7 @@ steps:
                     currency: INR
                 - title: LATE_FEE_AMOUNT
                   price:
-                    value: '2060.40'
+                    value: '690.19'
                     currency: INR
               ttl: P15D
             fulfillments:
@@ -7160,7 +7169,7 @@ steps:
                     parent_stop_id: '3'
                     type: KYC
                     instructions:
-                      name: AADHAR
+                      name: VKYC
                       code: COMPLETED
                   - id: '5'
                     parent_stop_id: '4'
@@ -7181,19 +7190,19 @@ steps:
                       name: CLICKWRAP
                       code: COMPLETED
             payments:
-              - id: LOAN_DISBURSMENT_ID
-                type: ON_FULFILLMENT
-                collected_by: CONSUMER
+              - type: ON_FULFILLMENT
+                id: LOAN_DISBURSMENT_ID
                 status: PAID
+                collected_by: CONSUMER
                 params:
                   bank_account_number: XXXXXXXX
                   bank_code: XXXXXXXX
                   transaction_id: c8cdc032-2f12-4389-bbf3-f285cd57506e
-                  amount: '197700'
+                  amount: '197500.00'
                   currency: INR
                 time:
                   label: LOAN_DISBURSMENT
-                  timestamp: '2026-11-25T05:23:03.443Z'
+                  timestamp: '2026-11-25T10:00:03.443Z'
                 tags:
                   - descriptor:
                       code: ACCOUNT_DETAILS
@@ -7212,7 +7221,7 @@ steps:
                 collected_by: BPP
                 status: PAID
                 params:
-                  amount: '43268.36'
+                  amount: '35199.86'
                   currency: INR
                   transaction_id: PAYMENT-REFERENCE-missed-emi-payment
                 time:
@@ -7227,20 +7236,19 @@ steps:
                     list:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
-                        value: 39207.96 INR
+                        value: 32509.67 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                         value: 2000.00 INR
                       - descriptor:
                           code: LATE_FEE_AMOUNT
-                        value: 2060.40 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_1
-                type: POST_FULFILLMENT
-                collected_by: BPP
-                status: DEFERRED
+                        value: 690.19 INR
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_1
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: DEFERRED
                 time:
                   label: INSTALLMENT
                   range:
@@ -7255,20 +7263,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 39207.96 INR
+                        value: 32509.67 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
                         value: 2000.00 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_2
-                type: POST_FULFILLMENT
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_2
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -7283,20 +7289,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 39600.04 INR
+                        value: 32834.77 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 1607.92 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_3
-                type: POST_FULFILLMENT
+                        value: 1674.90 INR
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_3
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -7311,20 +7315,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 39996.04 INR
+                        value: 33163.11 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 1211.92 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_4
-                type: POST_FULFILLMENT
+                        value: 1346.56 INR
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_4
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -7339,20 +7341,18 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 40396.00 INR
+                        value: 33494.75 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 811.96 INR
-              - id: INSTALLMENT_ID_PERSONAL_LOAN_5
-                type: POST_FULFILLMENT
+                        value: 1014.92 INR
                 collected_by: BPP
-                status: NOT-PAID
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_5
                 params:
-                  amount: '41207.96'
+                  amount: '34509.67'
                   currency: INR
+                status: NOT-PAID
                 time:
                   label: INSTALLMENT
                   range:
@@ -7367,41 +7367,68 @@ steps:
                       - descriptor:
                           code: PRINCIPAL_AMOUNT
                           name: Principal
-                          short_desc: Loan Principal
-                        value: 40799.96 INR
+                        value: 33829.69 INR
                       - descriptor:
                           code: INTEREST_AMOUNT
                           name: Interest
-                          short_desc: Interest Amount
-                        value: 408.00 INR
+                        value: 679.98 INR
+                collected_by: BPP
+              - type: POST_FULFILLMENT
+                id: INSTALLMENT_ID_PERSONAL_LOAN_6
+                params:
+                  amount: '34509.69'
+                  currency: INR
+                status: NOT-PAID
+                time:
+                  label: INSTALLMENT
+                  range:
+                    start: '2027-05-05T00:00:00.000Z'
+                    end: '2027-05-05T23:59:59.999Z'
+                tags:
+                  - display: false
+                    descriptor:
+                      code: BREAKUP
+                      name: Emi Breakup
+                    list:
+                      - descriptor:
+                          code: PRINCIPAL_AMOUNT
+                          name: Principal
+                        value: 34168.01 INR
+                      - descriptor:
+                          code: INTEREST_AMOUNT
+                          name: Interest
+                        value: 341.68 INR
+                collected_by: BPP
             cancellation_terms:
               - fulfillment_state:
                   descriptor:
                     code: SANCTIONED
                 cancellation_fee:
-                  percentage: 3%
+                  percentage: 0%
               - fulfillment_state:
                   descriptor:
                     code: DISBURSED
                 cancellation_fee:
-                  percentage: 5%
+                  percentage: 0%
               - external_ref:
                   mimetype: text/html
-                  url: https://bpp.credit.becknprotocol.org/tnc.html
+                  url: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
             documents:
               - descriptor:
                   code: LOAN_AGREEMENT
                   name: Loan Agreement Document
+                  long_desc: The signed loan agreement with the loan amount, interest rate, repayment schedule and other terms.
                   short_desc: Download your Loan Agreement document here
                 mime_type: application/pdf
-                url: https://lender.com/loan/loan-agreement/O1.pdf
+                url: https://bpp.credit.becknprotocol.org/personal-loan/loan-agreement/O1.pdf
               - descriptor:
                   code: LOAN_CANCELLATION
                   name: Loan Cancellation Document
+                  long_desc: The terms on which the borrower can cancel the loan during the cool off period.
                   short_desc: Download your Loan Cancellation document here
                 mime_type: application/pdf
-                url: https://lender.com/loan/loan-cancellation/O1.pdf
-            created_at: '2026-11-25T05:23:03.443Z'
+                url: https://bpp.credit.becknprotocol.org/personal-loan/loan-cancellation/O1.pdf
+            created_at: '2026-11-25T10:00:03.443Z'
             updated_at: '2026-12-10T05:28:03.443Z'
             tags:
               - display: false
@@ -7453,7 +7480,7 @@ steps:
             bap_uri: https://bap.credit.becknprotocol.io/
             bpp_id: bpp.credit.becknprotocol.org
             bpp_uri: https://bpp.credit.becknprotocol.org
-            transaction_id: 8f2a6c1e-3b4d-4e5f-9a7b-1c2d3e4f5a6b
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
             message_id: 5c1d7e2a-4b3f-4a6e-8d9c-000000000009
             timestamp: '2026-12-10T05:28:03.443Z'
             ttl: PT30M
@@ -7502,7 +7529,7 @@ steps:
                       - descriptor:
                           code: CUSTOMER_SUPPORT_CONTACT_NUMBER
                           name: Customer support contact number
-                        value: 1800 1080
+                        value: 1800 INR 1080
                       - descriptor:
                           code: CUSTOMER_SUPPORT_EMAIL
                           name: Customer support email
@@ -7540,7 +7567,13 @@ steps:
                     - F1
                   price:
                     currency: INR
-                    value: '208339.80'
+                    value: '209558.04'
+                  xinput:
+                    form:
+                      id: F02
+                    form_response:
+                      status: SUCCESS
+                      submission_id: F02_SUBMISSION_ID
                   tags:
                     - descriptor:
                         code: LOAN_INFO
@@ -7553,83 +7586,68 @@ steps:
                         - descriptor:
                             code: INTEREST_RATE
                             name: Interest Rate
-                            short_desc: Loans starting from 12% (p.a)
                           value: 12 %
                         - descriptor:
                             code: TERM
                             name: Loan Term
-                            short_desc: Loan duration 5 months
-                          value: P5M
+                          value: P6M
                         - descriptor:
                             code: INTEREST_RATE_TYPE
                             name: Interest rate type
-                            short_desc: Fixed Interest type
                           value: FIXED
                         - descriptor:
                             code: APPLICATION_FEE
                             name: Application Fees
-                            short_desc: Application Fees
-                          value: 1800 INR
+                          value: 0 INR
                         - descriptor:
                             code: FORECLOSURE_FEE
                             name: Foreclosure Penalty
-                            short_desc: Loan Foreclosure Penalty
                           value: 0.5 %
                         - descriptor:
                             code: INTEREST_RATE_CONVERSION_CHARGE
                             name: interest rate conversion charges
-                            short_desc: Interest rate conversion charges
-                          value: 1000 INR
+                          value: 0 INR
                         - descriptor:
                             code: DELAY_PENALTY_FEE
                             name: Delayed payments penalty
-                            short_desc: Delayed payments penalty
-                          value: 5 %
+                          value: 2 %
                         - descriptor:
                             code: OTHER_PENALTY_FEE
                             name: Other Penal Charges
-                            short_desc: Other Penal Charges
-                          value: 1 %
+                          value: 0 %
                         - descriptor:
                             code: ANNUAL_PERCENTAGE_RATE
                             name: Annual Percentage Rate
-                            short_desc: Effective annualized interest rate in percentage computed on net disbursed amount using IRR approach and reducing balance method
-                          value: 15.33 %
+                          value: 17.7 %
                         - descriptor:
                             code: REPAYMENT_FREQUENCY
                             name: Repayment Frequency
-                            short_desc: Repayment Frequency by borrower
                           value: P1M
                         - descriptor:
                             code: NUMBER_OF_INSTALLMENTS
                             name: Number of installments of repayment
-                            short_desc: Number of installments borrower has to make to payback the loan
-                          value: '5'
+                          value: '6'
                         - descriptor:
                             code: TNC_LINK
                             name: Terms & Conditions
-                            short_desc: Terms and Conditions
-                          value: https://icicibank.com/loan/tnc.html
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
                         - descriptor:
                             code: COOL_OFF_PERIOD
                             name: cool off period
-                            short_desc: Cooling off/look-up period during which borrower shall not be charged any penalty
-                          value: P30D
+                          value: P3D
                         - descriptor:
                             code: INSTALLMENT_AMOUNT
                             name: Installment amount
-                            short_desc: Each installment amount of repayment
-                          value: 41207.96 INR
+                          value: 34509.67 INR
                         - descriptor:
                             code: KFS_LINK
                             name: Key Facts Statement Link
-                            short_desc: A link provided by the BPP points to a Key Fact Statement (KFS) document related to a loan, returned in text/html format.
-                          value: https://icicibank.com/loan/kfs-terms
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
               quote:
                 id: LOAN_LEAD_ID_OR_SIMILAR
                 price:
                   currency: INR
-                  value: '210400.20'
+                  value: '210248.23'
                 breakup:
                   - title: PRINCIPAL_AMOUNT
                     price:
@@ -7637,11 +7655,11 @@ steps:
                       currency: INR
                   - title: INTEREST_AMOUNT
                     price:
-                      value: '6039.80'
+                      value: '7058.04'
                       currency: INR
                   - title: PROCESSING_FEE
                     price:
-                      value: '1800.00'
+                      value: '2000.00'
                       currency: INR
                   - title: OTHER_UPFRONT_CHARGES
                     price:
@@ -7653,7 +7671,7 @@ steps:
                       currency: INR
                   - title: NET_DISBURSED_AMOUNT
                     price:
-                      value: '197700.00'
+                      value: '197500.00'
                       currency: INR
                   - title: OTHER_CHARGES
                     price:
@@ -7661,7 +7679,7 @@ steps:
                       currency: INR
                   - title: LATE_FEE_AMOUNT
                     price:
-                      value: '2060.40'
+                      value: '690.19'
                       currency: INR
                 ttl: P15D
               fulfillments:
@@ -7698,7 +7716,7 @@ steps:
                       parent_stop_id: '3'
                       type: KYC
                       instructions:
-                        name: AADHAR
+                        name: VKYC
                         code: COMPLETED
                     - id: '5'
                       parent_stop_id: '4'
@@ -7719,19 +7737,19 @@ steps:
                         name: CLICKWRAP
                         code: COMPLETED
               payments:
-                - id: LOAN_DISBURSMENT_ID
-                  type: ON_FULFILLMENT
-                  collected_by: CONSUMER
+                - type: ON_FULFILLMENT
+                  id: LOAN_DISBURSMENT_ID
                   status: PAID
+                  collected_by: CONSUMER
                   params:
                     bank_account_number: XXXXXXXX
                     bank_code: XXXXXXXX
                     transaction_id: c8cdc032-2f12-4389-bbf3-f285cd57506e
-                    amount: '197700'
+                    amount: '197500.00'
                     currency: INR
                   time:
                     label: LOAN_DISBURSMENT
-                    timestamp: '2026-11-25T05:23:03.443Z'
+                    timestamp: '2026-11-25T10:00:03.443Z'
                   tags:
                     - descriptor:
                         code: ACCOUNT_DETAILS
@@ -7750,7 +7768,7 @@ steps:
                   collected_by: BPP
                   status: PAID
                   params:
-                    amount: '43268.36'
+                    amount: '35199.86'
                     currency: INR
                     transaction_id: PAYMENT-REFERENCE-missed-emi-payment
                   time:
@@ -7765,20 +7783,19 @@ steps:
                       list:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
-                          value: 39207.96 INR
+                          value: 32509.67 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                           value: 2000.00 INR
                         - descriptor:
                             code: LATE_FEE_AMOUNT
-                          value: 2060.40 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_1
-                  type: POST_FULFILLMENT
-                  collected_by: BPP
-                  status: DEFERRED
+                          value: 690.19 INR
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_1
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: DEFERRED
                   time:
                     label: INSTALLMENT
                     range:
@@ -7793,20 +7810,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 39207.96 INR
+                          value: 32509.67 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
                           value: 2000.00 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_2
-                  type: POST_FULFILLMENT
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_2
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -7821,20 +7836,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 39600.04 INR
+                          value: 32834.77 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 1607.92 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_3
-                  type: POST_FULFILLMENT
+                          value: 1674.90 INR
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_3
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -7849,20 +7862,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 39996.04 INR
+                          value: 33163.11 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 1211.92 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_4
-                  type: POST_FULFILLMENT
+                          value: 1346.56 INR
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_4
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -7877,20 +7888,18 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 40396.00 INR
+                          value: 33494.75 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 811.96 INR
-                - id: INSTALLMENT_ID_PERSONAL_LOAN_5
-                  type: POST_FULFILLMENT
+                          value: 1014.92 INR
                   collected_by: BPP
-                  status: NOT-PAID
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_5
                   params:
-                    amount: '41207.96'
+                    amount: '34509.67'
                     currency: INR
+                  status: NOT-PAID
                   time:
                     label: INSTALLMENT
                     range:
@@ -7905,41 +7914,68 @@ steps:
                         - descriptor:
                             code: PRINCIPAL_AMOUNT
                             name: Principal
-                            short_desc: Loan Principal
-                          value: 40799.96 INR
+                          value: 33829.69 INR
                         - descriptor:
                             code: INTEREST_AMOUNT
                             name: Interest
-                            short_desc: Interest Amount
-                          value: 408.00 INR
+                          value: 679.98 INR
+                  collected_by: BPP
+                - type: POST_FULFILLMENT
+                  id: INSTALLMENT_ID_PERSONAL_LOAN_6
+                  params:
+                    amount: '34509.69'
+                    currency: INR
+                  status: NOT-PAID
+                  time:
+                    label: INSTALLMENT
+                    range:
+                      start: '2027-05-05T00:00:00.000Z'
+                      end: '2027-05-05T23:59:59.999Z'
+                  tags:
+                    - display: false
+                      descriptor:
+                        code: BREAKUP
+                        name: Emi Breakup
+                      list:
+                        - descriptor:
+                            code: PRINCIPAL_AMOUNT
+                            name: Principal
+                          value: 34168.01 INR
+                        - descriptor:
+                            code: INTEREST_AMOUNT
+                            name: Interest
+                          value: 341.68 INR
+                  collected_by: BPP
               cancellation_terms:
                 - fulfillment_state:
                     descriptor:
                       code: SANCTIONED
                   cancellation_fee:
-                    percentage: 3%
+                    percentage: 0%
                 - fulfillment_state:
                     descriptor:
                       code: DISBURSED
                   cancellation_fee:
-                    percentage: 5%
+                    percentage: 0%
                 - external_ref:
                     mimetype: text/html
-                    url: https://bpp.credit.becknprotocol.org/tnc.html
+                    url: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
               documents:
                 - descriptor:
                     code: LOAN_AGREEMENT
                     name: Loan Agreement Document
+                    long_desc: The signed loan agreement with the loan amount, interest rate, repayment schedule and other terms.
                     short_desc: Download your Loan Agreement document here
                   mime_type: application/pdf
-                  url: https://lender.com/loan/loan-agreement/O1.pdf
+                  url: https://bpp.credit.becknprotocol.org/personal-loan/loan-agreement/O1.pdf
                 - descriptor:
                     code: LOAN_CANCELLATION
                     name: Loan Cancellation Document
+                    long_desc: The terms on which the borrower can cancel the loan during the cool off period.
                     short_desc: Download your Loan Cancellation document here
                   mime_type: application/pdf
-                  url: https://lender.com/loan/loan-cancellation/O1.pdf
-              created_at: '2026-11-25T05:23:03.443Z'
+                  url: https://bpp.credit.becknprotocol.org/personal-loan/loan-cancellation/O1.pdf
+              created_at: '2026-11-25T10:00:03.443Z'
               updated_at: '2026-12-10T05:28:03.443Z'
               tags:
                 - display: false
