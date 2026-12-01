@@ -363,10 +363,37 @@ paths:
                   properties:
                     order_id:
                       $ref: '#/components/schemas/Order/properties/id'
+                    rating_entity:
+                      description: "Rating Entity"
+                      type: "string"
                     ratings:
                       type: array
                       items:
                         $ref: '#/components/schemas/Rating'
+                    feedback:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          descriptor:
+                            type: object
+                            properties:
+                              short_desc:
+                                type: string
+                                description: "Any feedback you would like to provide?"
+                              long_desc:
+                                type: string
+                                description: "Great ride! Fast and smooth."
+                            required:
+                              - short_desc
+                              - long_desc
+                          image:
+                            type: array
+                            items:
+                              type: string
+                        required:
+                          - descriptor
+                          - image    
               required:
                 - context
                 - message
