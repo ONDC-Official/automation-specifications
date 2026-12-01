@@ -1,7 +1,7 @@
-# nic2004:60232 — version 1.2.0
+# ONDC:LOG10 — version 1.2.0
 
 **Branch:** `draft-logistics-1.2.0`  
-**Use Cases:** Logistics (NIC2004:60232)
+**Use Cases:** Logistics (ONDC:LOG10)
 
 ---
 
@@ -40,7 +40,7 @@ Top-level manifest that mimics the build.yaml structure but replaces inline cont
 |-------|------|-------------|
 | `openapi` | string | OpenAPI version — matches `/^3\.\d+\.\d+$/` |
 | `info.title` | string? | Human-readable title |
-| `info.domain` | string | ONDC domain identifier (e.g. `nic2004:60232`) |
+| `info.domain` | string | ONDC domain identifier (e.g. `ONDC:LOG10`) |
 | `info.description` | string? | Domain description |
 | `info.version` | string | Spec version (e.g. `1.2.0`) |
 | `info.x-usecases` | string[] | List of supported use case IDs |
@@ -156,4 +156,4 @@ Supported actions and API orchestration properties:
 
 ## Use Cases in this version
 
-  - Logistics (NIC2004:60232)
+  - Logistics (ONDC:LOG10)
