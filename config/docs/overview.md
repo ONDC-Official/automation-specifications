@@ -10,7 +10,7 @@ ONDC enables these heritage authorities, monument operators, and ticketing platf
 
 The attraction operator remains responsible for the entry pass product, including site operations, pricing, nationality-based tariffs, entry gate verification, turnstile QR scanning, visitor safety, and on-site servicing. ONDC standardizes the network interactions for discovering, comparing, booking, and servicing unreserved entry passes across participating network participants.
 
-This guide explains the culture and heritage ticketing use case and end-to-end journey from a business and product perspective, before covering the corresponding technical specifications and API flows.
+This guide explains the culture and heritage ticketing use case and end-to-end journey from a business and product perspective, before covering the corresponding technical specifications and API flows
 
 ---
 
