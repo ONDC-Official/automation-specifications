@@ -8,33 +8,23 @@ One `## <action_id>` heading per step of the flow, each followed by its Mermaid 
 
 ```mermaid
 sequenceDiagram
-  title Personal Loan Discovery
+  participant Borrower Platform (BAP)
+  participant Lender Platform (BPP)
   rect rgb(191, 223, 255)
-  Borrower Platform (BAP)->>Gateway (BG): search
-  Gateway (BG) ->> Borrower Platform (BAP): ACK
-  Gateway (BG)->>Registry: Lookup Lender Platforms (lookup)
-  Registry->>Gateway (BG): List of Lender Platforms (200 OK)
-  Gateway (BG)->>Lender Platform(BPP): search
-  Lender Platform(BPP)->>Gateway (BG) : ACK
+  Borrower Platform (BAP)->>Lender Platform (BPP): search
+  Lender Platform (BPP)-->>Borrower Platform (BAP): ACK
   end
-  Lender Platform(BPP)->>Borrower Platform (BAP): Publish Catalog of Lender 1 (on_search)
-  Borrower Platform (BAP)->>Lender Platform(BPP): ACK
 ```
 
 ## on_search_1
 
 ```mermaid
 sequenceDiagram
-  title Personal Loan Discovery
-  Borrower Platform (BAP)->>Gateway (BG): search
-  Gateway (BG) ->> Borrower Platform (BAP): ACK
-  Gateway (BG)->>Registry: Lookup Lender Platforms (lookup)
-  Registry->>Gateway (BG): List of Lender Platforms (200 OK)
-  Gateway (BG)->>Lender Platform(BPP): search
-  Lender Platform(BPP)->>Gateway (BG) : ACK
+  participant Borrower Platform (BAP)
+  participant Lender Platform (BPP)
   rect rgb(191, 223, 255)
-  Lender Platform(BPP)->>Borrower Platform (BAP): Publish Catalog of Lender 1 (on_search)
-  Borrower Platform (BAP)->>Lender Platform(BPP): ACK
+  Lender Platform (BPP)->>Borrower Platform (BAP): on_search
+  Borrower Platform (BAP)-->>Lender Platform (BPP): ACK
   end
 ```
 
