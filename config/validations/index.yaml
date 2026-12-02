@@ -892,8 +892,8 @@ _TESTS_:
           _RETURN_: attr are present
     - _NAME_: UPDATE_FULFILLMENTS
       _RETURN_:
-        - _NAME_: REQUIRED_FULFILLMENT_STOPS_ID
-          attr: $.message.order.fulfillments[*].stops[*].id
+        - _NAME_: REQUIRED_FULFILLMENT_ID
+          attr: $.message.order.fulfillments[*].id
           _RETURN_: attr are present
         - _NAME_: REQUIRED_STOP_CONTACT_PHONE
           attr: $.message.order.fulfillments[*].stops[*].contact.phone
@@ -1345,7 +1345,7 @@ _TESTS_:
           _SCOPE_: $.message.order.items[*].tags[?(@.descriptor.code=='CUSTOMIZATION')]
           subTags: $.list[*].descriptor.code
           validValues:
-            - Enabled
+            - ENABLED
             - RECEIVER_NAME
             - MESSAGE
             - PREVIEW_IMAGE
@@ -1443,10 +1443,8 @@ _TESTS_:
           enumList:
             - CODE
             - CODE_PIN
+          _CONTINUE_: "!(attr are present)"
           _RETURN_: attr any in enumList
-        - _NAME_: REQUIRED_AUTHORIZATION_TOKEN
-          attr: $.message.order.fulfillments[*].stops[*].authorization.token
-          _RETURN_: attr are present
     - _NAME_: ON_CANCEL_BILLING
       _RETURN_:
         - _NAME_: REQUIRED_BILLING_NAME

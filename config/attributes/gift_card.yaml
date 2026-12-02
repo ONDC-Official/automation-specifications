@@ -900,6 +900,41 @@ attribute_set:
                 info: The BPP sets the price of each catalog item in the on_search response and this value is carried forward across subsequent steps, including select and confirm, where it is reused by the BAP for order processing and is anchored in the session under the key catalog for consistency and traceability.
                 owner: BPP
                 type: object
+            quantity:
+              maximum:
+                count:
+                  _description:
+                    required: false
+                    usage: "10"
+                    info: Maximum quantity of this gift card that can be ordered in one order.
+                    owner: BPP
+                    type: string
+                _description:
+                  required: false
+                  usage: ""
+                  info: Maximum orderable quantity.
+                  owner: BPP
+                  type: object
+              minimum:
+                count:
+                  _description:
+                    required: false
+                    usage: "1"
+                    info: Minimum quantity of this gift card that must be ordered.
+                    owner: BPP
+                    type: string
+                _description:
+                  required: false
+                  usage: ""
+                  info: Minimum orderable quantity.
+                  owner: BPP
+                  type: object
+              _description:
+                required: false
+                usage: ""
+                info: Orderable quantity limits for the gift card item; the selected count in select must lie within these limits.
+                owner: BPP
+                type: object
             location_ids:
               _description:
                 required: false
@@ -1447,6 +1482,27 @@ attribute_set:
               info: Describes the item id
               owner: BAP
               type: string
+          price:
+            currency:
+              _description:
+                required: false
+                usage: INR
+                info: Currency of the buyer-chosen value for a custom denomination gift card.
+                owner: BAP
+                type: string
+            offered_value:
+              _description:
+                required: false
+                usage: "1500"
+                info: Value chosen by the buyer for a custom denomination gift card (catalog item with price minimum_value / maximum_value, e.g. GC5). Required only for such items; fixed-price items do not send price.
+                owner: BAP
+                type: string
+            _description:
+              required: false
+              usage: ""
+              info: Buyer-chosen price for a custom denomination gift card. Sent only for items whose catalog price is a range.
+              owner: BAP
+              type: object
           quantity:
             selected:
               count:
@@ -2096,6 +2152,13 @@ attribute_set:
               owner: BPP
               type: object
           time:
+            label:
+              _description:
+                required: false
+                usage: VALID
+                info: Label of the offer validity period, as published in the catalog (e.g. VALID for FREEBIE123). Sent when the catalog offer carries a time label.
+                owner: BPP
+                type: string
             range:
               start:
                 _description:
@@ -2754,6 +2817,27 @@ attribute_set:
               info: Describes the item id
               owner: BAP
               type: string
+          price:
+            currency:
+              _description:
+                required: false
+                usage: INR
+                info: Currency of the buyer-chosen value for a custom denomination gift card.
+                owner: BAP
+                type: string
+            offered_value:
+              _description:
+                required: false
+                usage: "1500"
+                info: Value chosen by the buyer for a custom denomination gift card (catalog item with price minimum_value / maximum_value, e.g. GC5). Required only for such items; fixed-price items do not send price.
+                owner: BAP
+                type: string
+            _description:
+              required: false
+              usage: ""
+              info: Buyer-chosen price for a custom denomination gift card. Sent only for items whose catalog price is a range.
+              owner: BAP
+              type: object
           quantity:
             selected:
               count:
@@ -3557,6 +3641,13 @@ attribute_set:
               owner: BPP
               type: object
           time:
+            label:
+              _description:
+                required: false
+                usage: VALID
+                info: Label of the offer validity period, as published in the catalog (e.g. VALID for FREEBIE123). Sent when the catalog offer carries a time label.
+                owner: BPP
+                type: string
             range:
               start:
                 _description:
@@ -4606,6 +4697,13 @@ attribute_set:
               owner: BAP
               type: object
           time:
+            label:
+              _description:
+                required: false
+                usage: VALID
+                info: Label of the offer validity period, as published in the catalog (e.g. VALID for FREEBIE123). Sent when the catalog offer carries a time label.
+                owner: BAP
+                type: string
             range:
               start:
                 _description:
@@ -5722,6 +5820,13 @@ attribute_set:
               owner: BPP
               type: object
           time:
+            label:
+              _description:
+                required: false
+                usage: VALID
+                info: Label of the offer validity period, as published in the catalog (e.g. VALID for FREEBIE123). Sent when the catalog offer carries a time label.
+                owner: BPP
+                type: string
             range:
               start:
                 _description:
@@ -7021,6 +7126,13 @@ attribute_set:
               owner: BPP
               type: object
           time:
+            label:
+              _description:
+                required: false
+                usage: VALID
+                info: Label of the offer validity period, as published in the catalog (e.g. VALID for FREEBIE123). Sent when the catalog offer carries a time label.
+                owner: BPP
+                type: string
             range:
               start:
                 _description:
@@ -8058,6 +8170,13 @@ attribute_set:
               owner: BPP
               type: string
           time:
+            label:
+              _description:
+                required: false
+                usage: VALID
+                info: Label of the offer validity period, as published in the catalog (e.g. VALID for FREEBIE123). Sent when the catalog offer carries a time label.
+                owner: BPP
+                type: string
             range:
               start:
                 _description:
@@ -8843,27 +8962,6 @@ attribute_set:
                 info: The BAP initializes the stops contact information in the fulfillments array during the init action and ensures it is carried forward across subsequent steps, with the value anchored in session and reused in on_select, on_confirm, and on_update flows to validate fulfillment readiness. The BPP must return the stops contact data in the fulfillments array during on_init to ensure consistency and is required to preserve it for downstream validation steps where the fulfillment chain is verified against the select order.
                 owner: BPP
                 type: object
-            authorization:
-              type:
-                _description:
-                  required: true
-                  usage: CODE
-                  info: The BPP sets the authorization type for each fulfillment stop during update, and this value is persisted under the session key select_order and reused across subsequent steps including on_confirm and on_update to ensure consistent fulfillment authorization handling.
-                  owner: BPP
-                  type: string
-              token:
-                _description:
-                  required: true
-                  usage: "78639187848724640"
-                  info: The BPP sets this token as a unique authorization key for each fulfillment stop during the on_update action, and the value is persisted under the session key select_order and carried forward across subsequent steps including on_confirm and update flows to ensure consistent identity of the fulfillment leg. The value is reused across related flows and is validated in session checks to ensure on_confirm has completed before proceeding.
-                  owner: BPP
-                  type: string
-              _description:
-                required: true
-                usage: ""
-                info: The BPP populates the stops authorization details in the fulfillments array during on_confirm, and the value is anchored in session and reused across steps including on_update and on_cancel, ensuring consistency in fulfillment authorization throughout the order lifecycle.
-                owner: BPP
-                type: object
             _description:
               required: true
               usage: ""
@@ -9025,6 +9123,13 @@ attribute_set:
               owner: BPP
               type: string
           time:
+            label:
+              _description:
+                required: false
+                usage: VALID
+                info: Label of the offer validity period, as published in the catalog (e.g. VALID for FREEBIE123). Sent when the catalog offer carries a time label.
+                owner: BPP
+                type: string
             range:
               start:
                 _description:
@@ -9522,14 +9627,14 @@ attribute_set:
             owner: BAP
             type: string
         fulfillments:
+          id:
+            _description:
+              required: true
+              usage: F3
+              info: The BAP sets the id of the fulfillment whose receiver details are being updated (the fulfillment that is still PENDING and was flagged with UPDATE_RECEIVER_INFO in the unsolicited on_status). Fulfillments that are already COMPLETED must not be sent in update.
+              owner: BAP
+              type: string
           stops:
-            id:
-              _description:
-                required: true
-                usage: F1
-                info: The BAP sets the stop identifier in message.order.fulfillments.stops.id during update, and the value is anchored in session via the persisted key select_order, reused across subsequent steps like on_select and on_update to maintain consistency in fulfillment leg definitions.
-                owner: BAP
-                type: string
             contact:
               phone:
                 _description:
