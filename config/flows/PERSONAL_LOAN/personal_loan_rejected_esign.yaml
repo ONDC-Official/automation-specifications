@@ -1,0 +1,2246 @@
+meta:
+  domain: ONDC:FIS12:PL
+  version: 2.3.0
+  flowId: personal_loan_rejected_esign
+  config_version: 0.0.0001
+  description: The borrower is redirected to the lender's journey (offline journey, loan agreement signed with Aadhaar eSign) and a step fails. The lender rejects the application after the redirection with reason code 80209. The journey starts after the Personal Loan Search flow (search / on_search).
+  use_case_id: ''
+transaction_data:
+  transaction_id: 4179de3c-7088-4732-9786-e1fdba540b56
+  latest_timestamp: '1970-01-01T00:00:00.000Z'
+  bap_id: bap.example.com
+  bap_uri: https://bap.example.com
+  bpp_id: bpp.example.com
+  bpp_uri: https://bpp.example.com
+steps:
+  - api: search
+    action_id: search_1
+    owner: BAP
+    responseFor: null
+    unsolicited: false
+    description: The borrower searches for the available loan services
+    mock:
+      generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogVGhpcyBmdW5jdGlvbiBhbGxvd3MgY3VzdG9taXphdGlvbiBvZiB0aGUgZGVmYXVsdCBwYXlsb2FkIHVzaW5nIHNlc3Npb24gZGF0YQogKiBmcm9tIHByZXZpb3VzIHN0ZXBzIGFuZCB1c2VyIGlucHV0cy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSBkZWZhdWx0UGF5bG9hZCAtIFRoZSBiYXNlIHBheWxvYWQgb2JqZWN0IHdpdGggY29udGV4dCBhbHJlYWR5IHBvcHVsYXRlZC4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhLnVzZXJfaW5wdXRzIC0gVXNlci1wcm92aWRlZCBpbnB1dCB2YWx1ZXMgZm9yIHRoaXMgc3RlcC4KICogQHBhcmFtIHsqfSBzZXNzaW9uRGF0YS5ba2V5XSAtIEFueSBzYXZlZCBkYXRhIGZyb20gcHJldmlvdXMgc3RlcHMgKGRlZmluZWQgaW4gc2F2ZURhdGEgY29uZmlnKS4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IFRoZSBnZW5lcmF0ZWQgcGF5bG9hZCBvYmplY3QgdG8gYmUgc2VudCBpbiB0aGUgQVBJIHJlcXVlc3QuCiAqLwphc3luYyBmdW5jdGlvbiBnZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICBjb25zdCB1c2VySW5wdXRzID0gc2Vzc2lvbkRhdGE/LnVzZXJfaW5wdXRzIHx8IHt9OwogIGRlZmF1bHRQYXlsb2FkLmNvbnRleHQgPSBkZWZhdWx0UGF5bG9hZC5jb250ZXh0IHx8IHt9OwogIGlmICh1c2VySW5wdXRzLmJwcF9pZCAmJiB1c2VySW5wdXRzLmJwcF91cmkpIHsKICAgIGRlZmF1bHRQYXlsb2FkLmNvbnRleHQuYnBwX2lkID0gdXNlcklucHV0cy5icHBfaWQ7CiAgICBkZWZhdWx0UGF5bG9hZC5jb250ZXh0LmJwcF91cmkgPSB1c2VySW5wdXRzLmJwcF91cmk7CiAgfQogIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKfQo=
+      validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSB0YXJnZXRQYXlsb2FkIC0gVGhlIGluY29taW5nIHJlcXVlc3QgcGF5bG9hZCB0byB2YWxpZGF0ZS4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIHRyeSB7CiAgICBjb25zdCB2YWx1ZXNBdCA9IChvYmosIHBhdGgpID0+CiAgICAgIHBhdGguc3BsaXQoIi4iKS5yZWR1Y2UoKGxpc3QsIGtleSkgPT4gbGlzdC5mbGF0TWFwKCh2KSA9PiAoQXJyYXkuaXNBcnJheSh2KSA/IHYgOiBbdl0pKS5tYXAoKHYpID0+IHY/LltrZXldKS5maWx0ZXIoKHYpID0+IHYgIT09IHVuZGVmaW5lZCAmJiB2ICE9PSBudWxsKSwgW29ial0pLmZsYXQoKTsKICAgIGNvbnN0IGV4cGVjdGVkID0gW1sibWVzc2FnZS5pbnRlbnQuY2F0ZWdvcnkuZGVzY3JpcHRvci5jb2RlIixbIkxPQU4iXSwiZXEiXV07CiAgICBmb3IgKGNvbnN0IFtwYXRoLCB3YW50LCBtb2RlXSBvZiBleHBlY3RlZCkgewogICAgICBjb25zdCBnb3QgPSBbLi4ubmV3IFNldCh2YWx1ZXNBdCh0YXJnZXRQYXlsb2FkLCBwYXRoKS5tYXAoU3RyaW5nKSldOwogICAgICBjb25zdCBvayA9IG1vZGUgPT09ICJlcSIgPyBnb3QubGVuZ3RoID09PSB3YW50Lmxlbmd0aCAmJiB3YW50LmV2ZXJ5KCh3KSA9PiBnb3QuaW5jbHVkZXModykpIDogd2FudC5ldmVyeSgodykgPT4gZ290LmluY2x1ZGVzKHcpKTsKICAgICAgaWYgKCFvaykgewogICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7cGF0aH0gbXVzdCBiZSAke3dhbnQuam9pbigiLCAiKX0gaW4gdGhpcyBzdGVwIChnb3QgJHtnb3Quam9pbigiLCAiKSB8fCAibm9uZSJ9KWAgfTsKICAgICAgfQogICAgfQogICAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9OwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDUwMCwgZGVzY3JpcHRpb246IGB2YWxpZGF0b3IgZXJyb3I6ICR7ZXJyb3IubWVzc2FnZX1gIH07CiAgfQp9Cg==
+      requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqIAogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiAKICogQHJldHVybnMge09iamVjdH0geyB2YWxpZDogYm9vbGVhbiwgY29kZTogbnVtYmVyLCBkZXNjcmlwdGlvbjogc3RyaW5nIH0KICovCmZ1bmN0aW9uIG1lZXRzUmVxdWlyZW1lbnRzKHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IHByZXNlbnQgPSAodikgPT4gKEFycmF5LmlzQXJyYXkodikgPyB2Lmxlbmd0aCA+IDAgJiYgdlswXSAhPT0gdW5kZWZpbmVkICYmIHZbMF0gIT09IG51bGwgJiYgdlswXSAhPT0gIiIgOiB2ICE9PSB1bmRlZmluZWQgJiYgdiAhPT0gbnVsbCAmJiB2ICE9PSAiIik7CiAgICBjb25zdCBpbnB1dHMgPSBzZXNzaW9uRGF0YT8udXNlcl9pbnB1dHM7CiAgICBpZiAoaW5wdXRzICYmICFwcmVzZW50KGlucHV0cy5icHBfaWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImJwcF9pZCBpcyByZXF1aXJlZCBpbiB1c2VyX2lucHV0cyIgfTsKICAgIH0KICAgIGlmIChpbnB1dHMgJiYgIXByZXNlbnQoaW5wdXRzLmJwcF91cmkpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImJwcF91cmkgaXMgcmVxdWlyZWQgaW4gdXNlcl9pbnB1dHMiIH07CiAgICB9CiAgICByZXR1cm4geyB2YWxpZDogdHJ1ZSwgY29kZTogMjAwLCBkZXNjcmlwdGlvbjogIlJlcXVpcmVtZW50cyBtZXQiIH07CiAgfSBjYXRjaCAoZXJyb3IpIHsKICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNTAwLCBkZXNjcmlwdGlvbjogYHJlcXVpcmVtZW50cyBlcnJvcjogJHtlcnJvci5tZXNzYWdlfWAgfTsKICB9Cn0K
+      defaultPayload:
+        context:
+          domain: ONDC:FIS12:PL
+          location:
+            country:
+              code: IND
+            city:
+              code: '*'
+          action: search
+          version: 2.3.0
+          bap_id: bap.credit.becknprotocol.io
+          bap_uri: https://bap.credit.becknprotocol.io/
+          transaction_id: 4179de3c-7088-4732-9786-e1fdba540b56
+          message_id: 48306890-40b1-53e9-8760-a4931911532a
+          timestamp: '2026-11-17T05:23:03.443Z'
+          ttl: PT10M
+        message:
+          intent:
+            category:
+              descriptor:
+                code: LOAN
+            payment:
+              collected_by: BPP
+            tags:
+              - display: false
+                descriptor:
+                  name: BAP Terms of Engagement
+                  code: BAP_TERMS
+                list:
+                  - descriptor:
+                      code: STATIC_TERMS
+                    value: https://bap.credit.becknprotocol.io/personal-banking/loans/personal-loan
+                  - descriptor:
+                      code: OFFLINE_CONTRACT
+                    value: 'true'
+      saveData:
+        transactionId: $.context.transaction_id
+        latestMessage_id: $.context.message_id
+        latestTimestamp: $.context.timestamp
+        bapId: $.context.bap_id
+        bapUri: $.context.bap_uri
+        bppId: $.context.bpp_id
+        bppUri: $.context.bpp_uri
+        city_code: $.context.location.city.code
+      inputs:
+        id: search_1_Payload
+        jsonSchema:
+          $schema: http://json-schema.org/draft-07/schema#
+          type: object
+          properties:
+            bpp_id:
+              type: string
+              description: Enter bpp id
+              default: dev-workbench.ondc.tech
+            bpp_uri:
+              type: string
+              description: Enter bpp uri
+              default: https://dev-workbench.ondc.tech/api-service/ONDC:FIS12:PL/2.3.0/seller
+          required:
+            - bpp_id
+            - bpp_uri
+          additionalProperties: false
+    examples:
+      - name: example for search
+        payload:
+          context:
+            domain: ONDC:FIS12:PL
+            action: search
+            timestamp: '2026-11-17T05:22:03.443Z'
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
+            message_id: 519ea1f3-bf56-4397-804c-23740cffb75f
+            bap_id: bap.credit.becknprotocol.io
+            bap_uri: https://bap.credit.becknprotocol.io/
+            ttl: PT30S
+            version: 2.3.0
+            location:
+              country:
+                code: IND
+              city:
+                code: '*'
+          message:
+            intent:
+              category:
+                descriptor:
+                  code: LOAN
+              payment:
+                collected_by: BPP
+              tags:
+                - display: false
+                  descriptor:
+                    name: BAP Terms of Engagement
+                    code: BAP_TERMS
+                  list:
+                    - descriptor:
+                        code: STATIC_TERMS
+                      value: https://bap.credit.becknprotocol.io/personal-banking/loans/personal-loan
+                    - descriptor:
+                        code: OFFLINE_CONTRACT
+                      value: 'true'
+        type: request
+        description: The borrower searches for the available loan services
+  - api: on_search
+    action_id: on_search_1
+    owner: BPP
+    responseFor: search_1
+    unsolicited: false
+    description: The lender provides a catalog of Personal Loan products.
+    mock:
+      generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogVGhpcyBmdW5jdGlvbiBhbGxvd3MgY3VzdG9taXphdGlvbiBvZiB0aGUgZGVmYXVsdCBwYXlsb2FkIHVzaW5nIHNlc3Npb24gZGF0YQogKiBmcm9tIHByZXZpb3VzIHN0ZXBzIGFuZCB1c2VyIGlucHV0cy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSBkZWZhdWx0UGF5bG9hZCAtIFRoZSBiYXNlIHBheWxvYWQgb2JqZWN0IHdpdGggY29udGV4dCBhbHJlYWR5IHBvcHVsYXRlZC4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhLnVzZXJfaW5wdXRzIC0gVXNlci1wcm92aWRlZCBpbnB1dCB2YWx1ZXMgZm9yIHRoaXMgc3RlcC4KICogQHBhcmFtIHsqfSBzZXNzaW9uRGF0YS5ba2V5XSAtIEFueSBzYXZlZCBkYXRhIGZyb20gcHJldmlvdXMgc3RlcHMgKGRlZmluZWQgaW4gc2F2ZURhdGEgY29uZmlnKS4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IFRoZSBnZW5lcmF0ZWQgcGF5bG9hZCBvYmplY3QgdG8gYmUgc2VudCBpbiB0aGUgQVBJIHJlcXVlc3QuCiAqLwphc3luYyBmdW5jdGlvbiBnZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICByZXR1cm4gZGVmYXVsdFBheWxvYWQ7Cn0K
+      validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSB0YXJnZXRQYXlsb2FkIC0gVGhlIGluY29taW5nIHJlcXVlc3QgcGF5bG9hZCB0byB2YWxpZGF0ZS4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIHRyeSB7CiAgICBjb25zdCB2YWx1ZXNBdCA9IChvYmosIHBhdGgpID0+CiAgICAgIHBhdGguc3BsaXQoIi4iKS5yZWR1Y2UoKGxpc3QsIGtleSkgPT4gbGlzdC5mbGF0TWFwKCh2KSA9PiAoQXJyYXkuaXNBcnJheSh2KSA/IHYgOiBbdl0pKS5tYXAoKHYpID0+IHY/LltrZXldKS5maWx0ZXIoKHYpID0+IHYgIT09IHVuZGVmaW5lZCAmJiB2ICE9PSBudWxsKSwgW29ial0pLmZsYXQoKTsKICAgIGNvbnN0IG9iamVjdHNBdCA9IChvYmosIHBhdGgpID0+IHZhbHVlc0F0KG9iaiwgcGF0aCkuZmlsdGVyKCh2KSA9PiB2ICYmIHR5cGVvZiB2ID09PSAib2JqZWN0IiAmJiAhQXJyYXkuaXNBcnJheSh2KSk7CiAgICBjb25zdCBvYmpzID0gKHYpID0+IChBcnJheS5pc0FycmF5KHYpID8gdi5maWx0ZXIoKHgpID0+IHggJiYgdHlwZW9mIHggPT09ICJvYmplY3QiICYmICFBcnJheS5pc0FycmF5KHgpKSA6IFtdKTsKICAgIGNvbnN0IGFzTGlzdCA9ICh2KSA9PiAoQXJyYXkuaXNBcnJheSh2KSA/IHYgOiBbXSk7CiAgICBjb25zdCBjb250ZXh0ID0gdGFyZ2V0UGF5bG9hZD8uY29udGV4dCB8fCB7fTsKICAgIGNvbnN0IGZpcnN0ID0gKHYpID0+IChBcnJheS5pc0FycmF5KHYpID8gdlswXSA6IHYpOwogICAgZm9yIChjb25zdCBbZmllbGQsIGtleV0gb2YgW1sidHJhbnNhY3Rpb25faWQiLCJ0cmFuc2FjdGlvbklkIl0sWyJiYXBfaWQiLCJiYXBJZCJdLFsiYmFwX3VyaSIsImJhcFVyaSJdXSkgewogICAgICBjb25zdCBleHBlY3RlZCA9IGZpcnN0KHNlc3Npb25EYXRhPy5ba2V5XSk7CiAgICAgIGlmIChleHBlY3RlZCAmJiBjb250ZXh0W2ZpZWxkXSAhPT0gZXhwZWN0ZWQpIHsKICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBjb250ZXh0LiR7ZmllbGR9IG11c3QgYmUgJHtleHBlY3RlZH0sIGFzIGluIHRoZSBlYXJsaWVyIGNhbGxzYCB9OwogICAgICB9CiAgICB9CiAgICBjb25zdCBleHBlY3RlZCA9IFtbIm1lc3NhZ2UuY2F0YWxvZy5wcm92aWRlcnMuaXRlbXMuZGVzY3JpcHRvci5jb2RlIixbIlBSRV9RVUFMSUZJRVIiLCJMT0FOIl0sImluIl0sWyJtZXNzYWdlLmNhdGFsb2cucHJvdmlkZXJzLmZ1bGZpbGxtZW50cy50eXBlIixbIkRFRFVQRSIsIk9OTElORSIsIlNFTUlfT05MSU5FIl0sImluIl1dOwogICAgZm9yIChjb25zdCBbcGF0aCwgd2FudCwgbW9kZV0gb2YgZXhwZWN0ZWQpIHsKICAgICAgY29uc3QgZ290ID0gWy4uLm5ldyBTZXQodmFsdWVzQXQodGFyZ2V0UGF5bG9hZCwgcGF0aCkubWFwKFN0cmluZykpXTsKICAgICAgY29uc3Qgb2sgPSBtb2RlID09PSAiZXEiID8gZ290Lmxlbmd0aCA9PT0gd2FudC5sZW5ndGggJiYgd2FudC5ldmVyeSgodykgPT4gZ290LmluY2x1ZGVzKHcpKSA6IHdhbnQuZXZlcnkoKHcpID0+IGdvdC5pbmNsdWRlcyh3KSk7CiAgICAgIGlmICghb2spIHsKICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3BhdGh9IG11c3QgYmUgJHt3YW50LmpvaW4oIiwgIil9IGluIHRoaXMgc3RlcCAoZ290ICR7Z290LmpvaW4oIiwgIikgfHwgIm5vbmUifSlgIH07CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IHN0ZXBzID0geyJQRVJTT05BTF9JTkZPUk1BVElPTiI6eyJyYW5rIjoxLCJuYW1lcyI6WyJQZXJzb25hbCBJbmZvcm1hdGlvbiJdLCJjb2RlcyI6WyJQRU5ESU5HIiwiQ09NUExFVEVEIl19LCJMT0FOX09GRkVSIjp7InJhbmsiOjIsIm5hbWVzIjpbIkxvYW4gT2ZmZXIiXSwiY29kZXMiOlsiUEVORElORyIsIklOX1BST0dSRVNTIiwiQ09NUExFVEVEIiwiRkFJTEVEIl19LCJTSU5HTEVfUkVESVJFQ1RJT04iOnsicmFuayI6MywibmFtZXMiOlsiU2luZ2xlIFJlZGlyZWN0aW9uIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCJdfSwiSk9VUk5FWV9PRkZMSU5FIjp7InJhbmsiOjMsIm5hbWVzIjpbIkpvdXJuZXkgT2ZmbGluZSJdLCJjb2RlcyI6WyJQRU5ESU5HIiwiSU5fUFJPR1JFU1MiLCJDT01QTEVURUQiXX0sIktZQyI6eyJyYW5rIjo0LCJuYW1lcyI6WyJPRkZMSU5FIiwiQUFESEFSIiwiVktZQyIsIkxJVkVORVNTIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiQkFOS19BQ0NPVU5UX1ZFUklGSUNBVElPTiI6eyJyYW5rIjo1LCJuYW1lcyI6WyJQRU5OWSBEUk9QIiwiUEVOTllMRVNTIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiUkVQQVlNRU5UIjp7InJhbmsiOjYsIm5hbWVzIjpbIlNJIiwiRS1NQU5EQVRFIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiTE9BTl9BR1JFRU1FTlQiOnsicmFuayI6NywibmFtZXMiOlsiQ0xJQ0tXUkFQIiwiQUFESEFSIEVTSUdOIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfX07CiAgICBjb25zdCBzdGVwU3RhdHVzID0geyJQRVJTT05BTF9JTkZPUk1BVElPTiI6IlBFTkRJTkciLCJMT0FOX09GRkVSIjoiUEVORElORyIsIlNJTkdMRV9SRURJUkVDVElPTiI6IlBFTkRJTkciLCJLWUMiOiJQRU5ESU5HIiwiQkFOS19BQ0NPVU5UX1ZFUklGSUNBVElPTiI6IlBFTkRJTkciLCJSRVBBWU1FTlQiOiJQRU5ESU5HIiwiTE9BTl9BR1JFRU1FTlQiOiJQRU5ESU5HIn07CiAgICBmb3IgKGNvbnN0IGZ1bGZpbGxtZW50IG9mIG9iamVjdHNBdCh0YXJnZXRQYXlsb2FkLCAibWVzc2FnZS5jYXRhbG9nLnByb3ZpZGVycy5mdWxmaWxsbWVudHMiKSkgewogICAgICBjb25zdCBzdG9wcyA9IG9ianMoZnVsZmlsbG1lbnQuc3RvcHMpOwogICAgICBjb25zdCBqb3VybmV5ID0gZnVsZmlsbG1lbnQudHlwZSA9PT0gIlNFTUlfT05MSU5FIiA/ICJKT1VSTkVZX09GRkxJTkUiIDogZnVsZmlsbG1lbnQudHlwZSA9PT0gIk9OTElORSIgPyAiU0lOR0xFX1JFRElSRUNUSU9OIiA6IG51bGw7CiAgICAgIGZvciAobGV0IGkgPSAwOyBpIDwgc3RvcHMubGVuZ3RoOyBpKyspIHsKICAgICAgICBjb25zdCBzdG9wID0gc3RvcHNbaV07CiAgICAgICAgY29uc3Qgc3RlcCA9IHN0ZXBzW3N0b3A/LnR5cGVdOwogICAgICAgIGNvbnN0IHdoZXJlID0gYGZ1bGZpbGxtZW50c1ske2Z1bGZpbGxtZW50LmlkfV0uc3RvcHNbJHtzdG9wPy5pZH1dYDsKICAgICAgICBpZiAoIXN0ZXApIGNvbnRpbnVlOwogICAgICAgIGlmIChqb3VybmV5ICYmIFsiU0lOR0xFX1JFRElSRUNUSU9OIiwgIkpPVVJORVlfT0ZGTElORSJdLmluY2x1ZGVzKHN0b3AudHlwZSkgJiYgc3RvcC50eXBlICE9PSBqb3VybmV5KSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3doZXJlfS50eXBlIG11c3QgYmUgJHtqb3VybmV5fSBmb3IgYSAke2Z1bGZpbGxtZW50LnR5cGV9IGZ1bGZpbGxtZW50YCB9OwogICAgICAgIH0KICAgICAgICBpZiAoIXN0ZXAuY29kZXMuaW5jbHVkZXMoc3RvcC5pbnN0cnVjdGlvbnM/LmNvZGUpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3doZXJlfSAoJHtzdG9wLnR5cGV9KSBpbnN0cnVjdGlvbnMuY29kZSBtdXN0IGJlIG9uZSBvZiAke3N0ZXAuY29kZXMuam9pbigiLCAiKX1gIH07CiAgICAgICAgfQogICAgICAgIGlmICghc3RlcC5uYW1lcy5pbmNsdWRlcyhzdG9wLmluc3RydWN0aW9ucz8ubmFtZSkpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7d2hlcmV9ICgke3N0b3AudHlwZX0pIGluc3RydWN0aW9ucy5uYW1lIG11c3QgYmUgb25lIG9mICR7c3RlcC5uYW1lcy5qb2luKCIsICIpfWAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKGkgPT09IDAgJiYgc3RvcC5wYXJlbnRfc3RvcF9pZCkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHt3aGVyZX0gaXMgdGhlIGZpcnN0IHN0ZXAgYW5kIG11c3Qgbm90IGhhdmUgcGFyZW50X3N0b3BfaWRgIH07CiAgICAgICAgfQogICAgICAgIGlmIChpID4gMCkgewogICAgICAgICAgY29uc3QgcGFyZW50ID0gc3RvcHNbaSAtIDFdOwogICAgICAgICAgaWYgKFN0cmluZyhzdG9wLnBhcmVudF9zdG9wX2lkKSAhPT0gU3RyaW5nKHBhcmVudC5pZCkpIHsKICAgICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHt3aGVyZX0ucGFyZW50X3N0b3BfaWQgbXVzdCBwb2ludCB0byB0aGUgc3RlcCBqdXN0IGJlZm9yZSBpdCAoJHtwYXJlbnQuaWR9KWAgfTsKICAgICAgICAgIH0KICAgICAgICAgIGlmIChzdGVwc1twYXJlbnQudHlwZV0gJiYgc3RlcHNbcGFyZW50LnR5cGVdLnJhbmsgPj0gc3RlcC5yYW5rKSB7CiAgICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7d2hlcmV9ICgke3N0b3AudHlwZX0pIG11c3QgY29tZSBhZnRlciAke3BhcmVudC50eXBlfSBpbiB0aGUgc3RlcCBvcmRlcmAgfTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgaWYgKHN0ZXBTdGF0dXNbc3RvcC50eXBlXSAmJiBzdG9wLmluc3RydWN0aW9ucz8uY29kZSAhPT0gc3RlcFN0YXR1c1tzdG9wLnR5cGVdKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBmdWxmaWxsbWVudHNbJHtmdWxmaWxsbWVudC5pZH1dIHN0ZXAgJHtzdG9wLnR5cGV9IG11c3QgYmUgJHtzdGVwU3RhdHVzW3N0b3AudHlwZV19IGluIHRoaXMgc3RlcGAgfTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IGZvcm1GaWVsZHMgPSB7InBhbk5hbWUiOnsidCI6InN0cmluZyJ9LCJwZXJzb25hbEVtYWlsIjp7InQiOiJzdHJpbmcifSwib2ZmaWNpYWxFbWFpbCI6eyJ0Ijoic3RyaW5nIn0sImRvYiI6eyJ0Ijoic3RyaW5nIn0sImdlbmRlciI6eyJ0IjoiZW51bSJ9LCJwYW4iOnsidCI6InN0cmluZyJ9LCJjb250YWN0TnVtYmVyIjp7InQiOiJzdHJpbmcifSwiZW1wbG95bWVudFR5cGUiOnsidCI6ImVudW0ifSwiaW5jb21lIjp7InQiOiJzdHJpbmcifSwiY29tcGFueU5hbWUiOnsidCI6InN0cmluZyJ9LCJ1ZHlhbU51bWJlciI6eyJ0Ijoic3RyaW5nIn0sImFkZHJlc3NMMSI6eyJ0Ijoic3RyaW5nIn0sImFkZHJlc3NMMiI6eyJ0Ijoic3RyaW5nIn0sImNpdHkiOnsidCI6InN0cmluZyJ9LCJzdGF0ZSI6eyJ0Ijoic3RyaW5nIn0sInBpbmNvZGUiOnsidCI6InN0cmluZyJ9LCJidXJlYXVDb25zZW50Ijp7InQiOiJib29sZWFuIn0sImVuZFVzZSI6eyJ0IjoiZW51bSJ9fTsKICAgIGZvciAoY29uc3QgaXRlbSBvZiBvYmplY3RzQXQodGFyZ2V0UGF5bG9hZCwgIm1lc3NhZ2UuY2F0YWxvZy5wcm92aWRlcnMuaXRlbXMiKSkgewogICAgICBjb25zdCB4aW5wdXQgPSBpdGVtLnhpbnB1dDsKICAgICAgaWYgKHhpbnB1dD8uaGVhZD8uZGVzY3JpcHRvcj8uY29kZSAhPT0gIlBFUlNPTkFMX0lORk9STUFUSU9OIikgY29udGludWU7CiAgICAgIGNvbnN0IGRhdGEgPSB4aW5wdXQuZm9ybT8uZGF0YSB8fCB7fTsKICAgICAgZm9yIChjb25zdCBba2V5LCBydWxlXSBvZiBPYmplY3QuZW50cmllcyhmb3JtRmllbGRzKSkgewogICAgICAgIGlmICghZGF0YVtrZXldKSBjb250aW51ZTsKICAgICAgICBpZiAocnVsZS50ICYmIGRhdGFba2V5XS50eXBlICE9PSBydWxlLnQpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHRoZSBQRVJTT05BTF9JTkZPUk1BVElPTiBmb3JtIGZpZWxkICR7a2V5fSBtdXN0IGhhdmUgdHlwZSAke3J1bGUudH0gKGdvdCAke2RhdGFba2V5XS50eXBlfSlgIH07CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgICBjb25zdCBjYXRlZ29yaWVzID0geyIxMDExMTAiOnsiY29kZSI6IkxPQU4iLCJwYXJlbnQiOm51bGx9LCIxMDExMTEiOnsiY29kZSI6IlBFUlNPTkFMX0ZJTkFOQ0lORyIsInBhcmVudCI6IjEwNDExMCJ9LCIxMDExMTciOnsiY29kZSI6IlRFUk1fTE9BTiIsInBhcmVudCI6IjEwNDExMiJ9LCIxMDEyMTEiOnsiY29kZSI6IkJVUkVBVV9MT0FOIiwicGFyZW50IjoiMTA0MTI5In0sIjEwNDExMCI6eyJjb2RlIjoiVU5TRUNVUkVEX1BFUlNPTkFMIiwicGFyZW50IjoiMTAxMTEwIn0sIjEwNDExMiI6eyJjb2RlIjoiT0ZGRVJTIiwicGFyZW50IjoiMTAxMTEwIn0sIjEwNDEyOSI6eyJjb2RlIjoiQURESVRJT05BTF9EQVRBIiwicGFyZW50IjoiMTAxMTEwIn0sIjEwNDE0NiI6eyJjb2RlIjoiUFJFX1FVQUxJRklFUiIsInBhcmVudCI6IjEwMTExMCJ9fTsKICAgIGZvciAoY29uc3QgcHJvdmlkZXIgb2Ygb2JqZWN0c0F0KHRhcmdldFBheWxvYWQsICJtZXNzYWdlLmNhdGFsb2cucHJvdmlkZXJzIikpIHsKICAgICAgY29uc3QgbGlzdCA9IG9ianMocHJvdmlkZXIuY2F0ZWdvcmllcyk7CiAgICAgIGZvciAoY29uc3QgY2F0ZWdvcnkgb2YgbGlzdCkgewogICAgICAgIGNvbnN0IHdhbnQgPSBjYXRlZ29yaWVzW2NhdGVnb3J5LmlkXTsKICAgICAgICBpZiAoIXdhbnQpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYGNhdGVnb3J5IGlkICR7Y2F0ZWdvcnkuaWR9IGlzIG5vdCBhIFBlcnNvbmFsIExvYW4gY2F0ZWdvcnlgIH07CiAgICAgICAgfQogICAgICAgIGlmIChjYXRlZ29yeS5kZXNjcmlwdG9yPy5jb2RlICE9PSB3YW50LmNvZGUpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYGNhdGVnb3J5ICR7Y2F0ZWdvcnkuaWR9IG11c3QgaGF2ZSBjb2RlICR7d2FudC5jb2RlfWAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKChjYXRlZ29yeS5wYXJlbnRfY2F0ZWdvcnlfaWQgfHwgbnVsbCkgIT09IHdhbnQucGFyZW50KSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBjYXRlZ29yeSAke2NhdGVnb3J5LmlkfSAoJHt3YW50LmNvZGV9KSBtdXN0IGhhdmUgcGFyZW50X2NhdGVnb3J5X2lkICR7d2FudC5wYXJlbnQgfHwgIm5vbmUifWAgfTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3QgY2F0ZWdvcnlJZHMgPSBsaXN0Lm1hcCgoYykgPT4gYy5pZCk7CiAgICAgIGNvbnN0IGZ1bGZpbGxtZW50SWRzID0gb2Jqcyhwcm92aWRlci5mdWxmaWxsbWVudHMpLm1hcCgoZikgPT4gZi5pZCk7CiAgICAgIGZvciAoY29uc3QgaXRlbSBvZiBvYmpzKHByb3ZpZGVyLml0ZW1zKSkgewogICAgICAgIGZvciAoY29uc3QgaWQgb2YgYXNMaXN0KGl0ZW0uY2F0ZWdvcnlfaWRzKSkgewogICAgICAgICAgaWYgKCFjYXRlZ29yeUlkcy5pbmNsdWRlcyhpZCkpIHsKICAgICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgaXRlbSAke2l0ZW0uaWR9IGxpc3RzIGNhdGVnb3J5ICR7aWR9IHRoYXQgdGhlIHByb3ZpZGVyIGRvZXMgbm90IGRlZmluZWAgfTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgZm9yIChjb25zdCBpZCBvZiBhc0xpc3QoaXRlbS5mdWxmaWxsbWVudF9pZHMpKSB7CiAgICAgICAgICBpZiAoIWZ1bGZpbGxtZW50SWRzLmluY2x1ZGVzKGlkKSkgewogICAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBpdGVtICR7aXRlbS5pZH0gbGlzdHMgZnVsZmlsbG1lbnQgJHtpZH0gdGhhdCB0aGUgcHJvdmlkZXIgZG9lcyBub3QgZGVmaW5lYCB9OwogICAgICAgICAgfQogICAgICAgIH0KICAgICAgfQogICAgfQogICAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9OwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDUwMCwgZGVzY3JpcHRpb246IGB2YWxpZGF0b3IgZXJyb3I6ICR7ZXJyb3IubWVzc2FnZX1gIH07CiAgfQp9Cg==
+      requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqIAogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiAKICogQHJldHVybnMge09iamVjdH0geyB2YWxpZDogYm9vbGVhbiwgY29kZTogbnVtYmVyLCBkZXNjcmlwdGlvbjogc3RyaW5nIH0KICovCmZ1bmN0aW9uIG1lZXRzUmVxdWlyZW1lbnRzKHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IHByZXNlbnQgPSAodikgPT4gKEFycmF5LmlzQXJyYXkodikgPyB2Lmxlbmd0aCA+IDAgJiYgdlswXSAhPT0gdW5kZWZpbmVkICYmIHZbMF0gIT09IG51bGwgJiYgdlswXSAhPT0gIiIgOiB2ICE9PSB1bmRlZmluZWQgJiYgdiAhPT0gbnVsbCAmJiB2ICE9PSAiIik7CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LnRyYW5zYWN0aW9uSWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogInRyYW5zYWN0aW9uSWQgaXMgbWlzc2luZzogc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmJhcElkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBJZCBpcyBtaXNzaW5nOiBzZWFyY2hfMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIGlmICghcHJlc2VudChzZXNzaW9uRGF0YT8uYmFwVXJpKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBVcmkgaXMgbWlzc2luZzogc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmxhdGVzdE1lc3NhZ2VfaWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImxhdGVzdE1lc3NhZ2VfaWQgaXMgbWlzc2luZzogc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICByZXR1cm4geyB2YWxpZDogdHJ1ZSwgY29kZTogMjAwLCBkZXNjcmlwdGlvbjogIlJlcXVpcmVtZW50cyBtZXQiIH07CiAgfSBjYXRjaCAoZXJyb3IpIHsKICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNTAwLCBkZXNjcmlwdGlvbjogYHJlcXVpcmVtZW50cyBlcnJvcjogJHtlcnJvci5tZXNzYWdlfWAgfTsKICB9Cn0K
+      defaultPayload:
+        context:
+          domain: ONDC:FIS12:PL
+          location:
+            country:
+              code: IND
+            city:
+              code: '*'
+          action: on_search
+          version: 2.3.0
+          bap_id: bap.credit.becknprotocol.io
+          bap_uri: https://bap.credit.becknprotocol.io/
+          bpp_id: bpp.credit.becknprotocol.org
+          bpp_uri: https://bpp.credit.becknprotocol.org
+          transaction_id: 4179de3c-7088-4732-9786-e1fdba540b56
+          message_id: 48306890-40b1-53e9-8760-a4931911532a
+          timestamp: '2026-11-17T05:24:03.443Z'
+          ttl: PT30M
+        message:
+          catalog:
+            descriptor:
+              name: ICICI Bank
+            providers:
+              - id: PROVIDER_ID
+                descriptor:
+                  images:
+                    - url: https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png
+                      size_type: sm
+                  name: ICICI Bank
+                  short_desc: ICICI Bank Ltd
+                  long_desc: ICICI Bank Ltd, India.
+                categories:
+                  - id: '101110'
+                    descriptor:
+                      code: LOAN
+                      name: Loan
+                  - id: '104110'
+                    parent_category_id: '101110'
+                    descriptor:
+                      code: UNSECURED_PERSONAL
+                      name: Unsecured Personal
+                  - id: '104112'
+                    parent_category_id: '101110'
+                    descriptor:
+                      code: OFFERS
+                      name: offers
+                  - id: '104129'
+                    parent_category_id: '101110'
+                    descriptor:
+                      code: ADDITIONAL_DATA
+                      name: additional data
+                  - id: '101111'
+                    parent_category_id: '104110'
+                    descriptor:
+                      code: PERSONAL_FINANCING
+                      name: Personal Financing
+                  - id: '101117'
+                    parent_category_id: '104112'
+                    descriptor:
+                      code: TERM_LOAN
+                      name: Term Loan
+                  - id: '101211'
+                    parent_category_id: '104129'
+                    descriptor:
+                      code: BUREAU_LOAN
+                      name: Bureau Loan
+                  - id: '104146'
+                    parent_category_id: '101110'
+                    descriptor:
+                      code: PRE_QUALIFIER
+                      name: Pre Qualifier
+                items:
+                  - id: ITEM_ID_DEDUPE
+                    descriptor:
+                      code: PRE_QUALIFIER
+                      name: Pre Qualifier
+                    category_ids:
+                      - '104146'
+                    fulfillment_ids:
+                      - F9
+                    matched: true
+                    recommended: true
+                  - id: ITEM_ID_PERSONAL_LOAN_SR
+                    descriptor:
+                      code: LOAN
+                      name: Personal Loan
+                    category_ids:
+                      - '101111'
+                      - '101117'
+                      - '101211'
+                    matched: true
+                    recommended: true
+                    fulfillment_ids:
+                      - F1
+                    xinput:
+                      head:
+                        descriptor:
+                          name: Personal Information
+                          code: PERSONAL_INFORMATION
+                      form:
+                        id: F01
+                        mime_type: none
+                        data:
+                          pan:
+                            type: string
+                          panName:
+                            type: string
+                          dob:
+                            type: string
+                          gender:
+                            type: enum
+                          contactNumber:
+                            type: string
+                          personalEmail:
+                            type: string
+                          officialEmail:
+                            type: string
+                          employmentType:
+                            type: enum
+                          income:
+                            type: string
+                          companyName:
+                            type: string
+                          udyamNumber:
+                            type: string
+                          addressL1:
+                            type: string
+                          addressL2:
+                            type: string
+                          city:
+                            type: string
+                          state:
+                            type: string
+                          pincode:
+                            type: string
+                          endUse:
+                            type: enum
+                          bureauConsent:
+                            type: boolean
+                        resubmit: false
+                        multiple_sumbissions: false
+                      required: true
+                  - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                    descriptor:
+                      code: LOAN
+                      name: Personal Loan
+                    category_ids:
+                      - '101111'
+                      - '101117'
+                      - '101211'
+                    matched: true
+                    recommended: true
+                    fulfillment_ids:
+                      - F2
+                    xinput:
+                      head:
+                        descriptor:
+                          name: Personal Information
+                          code: PERSONAL_INFORMATION
+                      form:
+                        id: F01
+                        mime_type: none
+                        data:
+                          pan:
+                            type: string
+                          panName:
+                            type: string
+                          dob:
+                            type: string
+                          gender:
+                            type: enum
+                          contactNumber:
+                            type: string
+                          personalEmail:
+                            type: string
+                          officialEmail:
+                            type: string
+                          employmentType:
+                            type: enum
+                          income:
+                            type: string
+                          companyName:
+                            type: string
+                          udyamNumber:
+                            type: string
+                          addressL1:
+                            type: string
+                          addressL2:
+                            type: string
+                          city:
+                            type: string
+                          state:
+                            type: string
+                          pincode:
+                            type: string
+                          endUse:
+                            type: enum
+                          bureauConsent:
+                            type: boolean
+                        resubmit: false
+                        multiple_sumbissions: false
+                      required: true
+                fulfillments:
+                  - id: F9
+                    type: DEDUPE
+                  - id: F1
+                    type: ONLINE
+                    stops:
+                      - id: '1'
+                        type: PERSONAL_INFORMATION
+                        instructions:
+                          name: Personal Information
+                          code: PENDING
+                      - id: '2'
+                        parent_stop_id: '1'
+                        type: LOAN_OFFER
+                        instructions:
+                          name: Loan Offer
+                          code: PENDING
+                      - id: '3'
+                        parent_stop_id: '2'
+                        type: SINGLE_REDIRECTION
+                        instructions:
+                          name: Single Redirection
+                          code: PENDING
+                      - id: '4'
+                        parent_stop_id: '3'
+                        type: KYC
+                        instructions:
+                          name: VKYC
+                          code: PENDING
+                      - id: '5'
+                        parent_stop_id: '4'
+                        type: BANK_ACCOUNT_VERIFICATION
+                        instructions:
+                          name: PENNY DROP
+                          code: PENDING
+                      - id: '6'
+                        parent_stop_id: '5'
+                        type: REPAYMENT
+                        instructions:
+                          name: E-MANDATE
+                          code: PENDING
+                      - id: '7'
+                        parent_stop_id: '6'
+                        type: LOAN_AGREEMENT
+                        instructions:
+                          name: CLICKWRAP
+                          code: PENDING
+                  - id: F2
+                    type: SEMI_ONLINE
+                    stops:
+                      - id: '1'
+                        type: PERSONAL_INFORMATION
+                        instructions:
+                          name: Personal Information
+                          code: PENDING
+                      - id: '2'
+                        parent_stop_id: '1'
+                        type: LOAN_OFFER
+                        instructions:
+                          name: Loan Offer
+                          code: PENDING
+                      - id: '3'
+                        parent_stop_id: '2'
+                        type: JOURNEY_OFFLINE
+                        instructions:
+                          name: Journey Offline
+                          code: PENDING
+                      - id: '4'
+                        parent_stop_id: '3'
+                        type: KYC
+                        instructions:
+                          name: OFFLINE
+                          code: PENDING
+                      - id: '5'
+                        parent_stop_id: '4'
+                        type: BANK_ACCOUNT_VERIFICATION
+                        instructions:
+                          name: PENNYLESS
+                          code: PENDING
+                      - id: '6'
+                        parent_stop_id: '5'
+                        type: REPAYMENT
+                        instructions:
+                          name: SI
+                          code: PENDING
+                      - id: '7'
+                        parent_stop_id: '6'
+                        type: LOAN_AGREEMENT
+                        instructions:
+                          name: AADHAR ESIGN
+                          code: PENDING
+                payments:
+                  - type: POST_FULFILLMENT
+                    id: INSTALLMENT_ID_PERSONAL_LOAN
+                    status: NOT-PAID
+                    collected_by: BPP
+                    time:
+                      label: INSTALLMENT
+                  - type: ON_FULFILLMENT
+                    id: LOAN_DISBURSMENT_ID
+                    status: NOT-PAID
+                    collected_by: CONSUMER
+                    time:
+                      label: LOAN_DISBURSMENT
+                tags:
+                  - descriptor:
+                      code: CONTACT_INFO
+                      name: Contact Info
+                    list:
+                      - descriptor:
+                          code: GRO_NAME
+                          name: Gro name
+                        value: ICICI
+                      - descriptor:
+                          code: GRO_EMAIL
+                          name: Gro email
+                        value: lifeline@iciciprulife.com
+                      - descriptor:
+                          code: GRO_CONTACT_NUMBER
+                          name: Gro contact number
+                        value: 1860 266 7766
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_LINK
+                          name: Customer support link
+                        value: https://buy.iciciprulife.com/buy/GrievanceRedStep.htm?execution=e1s1
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_CONTACT_NUMBER
+                          name: Customer support contact number
+                        value: 1800 INR 1080
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_EMAIL
+                          name: Customer support email
+                        value: customer.care@icicibank.com
+                  - descriptor:
+                      code: LSP_INFO
+                      name: Lsp Info
+                    list:
+                      - descriptor:
+                          code: LSP_NAME
+                          name: Lsp name
+                        value: ICICI_LSP
+                      - descriptor:
+                          code: LSP_EMAIL
+                          name: Lsp email
+                        value: lsp@iciciprulife.com
+                      - descriptor:
+                          code: LSP_CONTACT_NUMBER
+                          name: Lsp contact number
+                        value: 1860 266 7766
+                      - descriptor:
+                          code: LSP_ADDRESS
+                          name: Lsp Address
+                        value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+            tags:
+              - display: false
+                descriptor:
+                  name: BPP Terms of Engagement
+                  code: BPP_TERMS
+                list:
+                  - descriptor:
+                      code: STATIC_TERMS
+                    value: https://bpp.credit.becknprotocol.org/personal-banking/loans/personal-loan
+                  - descriptor:
+                      code: OFFLINE_CONTRACT
+                    value: 'true'
+      saveData:
+        transactionId: $.context.transaction_id
+        latestMessage_id: $.context.message_id
+        latestTimestamp: $.context.timestamp
+        bapId: $.context.bap_id
+        bapUri: $.context.bap_uri
+        bppId: $.context.bpp_id
+        bppUri: $.context.bpp_uri
+        city_code: $.context.location.city.code
+        catalog: $.message.catalog
+      inputs: {}
+    examples:
+      - name: example for on_search
+        payload:
+          context:
+            domain: ONDC:FIS12:PL
+            action: on_search
+            timestamp: '2026-11-17T05:22:33.443Z'
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
+            message_id: 519ea1f3-bf56-4397-804c-23740cffb75f
+            bap_id: bap.credit.becknprotocol.io
+            bap_uri: https://bap.credit.becknprotocol.io/
+            ttl: PT30S
+            bpp_id: bpp.credit.becknprotocol.org
+            bpp_uri: https://bpp.credit.becknprotocol.org
+            version: 2.3.0
+            location:
+              country:
+                code: IND
+              city:
+                code: '*'
+          message:
+            catalog:
+              descriptor:
+                name: ICICI Bank
+              providers:
+                - id: PROVIDER_ID
+                  descriptor:
+                    images:
+                      - url: https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png
+                        size_type: sm
+                    name: ICICI Bank
+                    short_desc: ICICI Bank Ltd
+                    long_desc: ICICI Bank Ltd, India.
+                  categories:
+                    - id: '101110'
+                      descriptor:
+                        code: LOAN
+                        name: Loan
+                    - id: '104110'
+                      parent_category_id: '101110'
+                      descriptor:
+                        code: UNSECURED_PERSONAL
+                        name: Unsecured Personal
+                    - id: '104112'
+                      parent_category_id: '101110'
+                      descriptor:
+                        code: OFFERS
+                        name: offers
+                    - id: '104129'
+                      parent_category_id: '101110'
+                      descriptor:
+                        code: ADDITIONAL_DATA
+                        name: additional data
+                    - id: '101111'
+                      parent_category_id: '104110'
+                      descriptor:
+                        code: PERSONAL_FINANCING
+                        name: Personal Financing
+                    - id: '101117'
+                      parent_category_id: '104112'
+                      descriptor:
+                        code: TERM_LOAN
+                        name: Term Loan
+                    - id: '101211'
+                      parent_category_id: '104129'
+                      descriptor:
+                        code: BUREAU_LOAN
+                        name: Bureau Loan
+                    - id: '104146'
+                      parent_category_id: '101110'
+                      descriptor:
+                        code: PRE_QUALIFIER
+                        name: Pre Qualifier
+                  items:
+                    - id: ITEM_ID_DEDUPE
+                      descriptor:
+                        code: PRE_QUALIFIER
+                        name: Pre Qualifier
+                      category_ids:
+                        - '104146'
+                      fulfillment_ids:
+                        - F9
+                      matched: true
+                      recommended: true
+                    - id: ITEM_ID_PERSONAL_LOAN_SR
+                      descriptor:
+                        code: LOAN
+                        name: Personal Loan
+                      category_ids:
+                        - '101111'
+                        - '101117'
+                        - '101211'
+                      matched: true
+                      recommended: true
+                      fulfillment_ids:
+                        - F1
+                      xinput:
+                        head:
+                          descriptor:
+                            name: Personal Information
+                            code: PERSONAL_INFORMATION
+                        form:
+                          id: F01
+                          mime_type: none
+                          data:
+                            pan:
+                              type: string
+                            panName:
+                              type: string
+                            dob:
+                              type: string
+                            gender:
+                              type: enum
+                            contactNumber:
+                              type: string
+                            personalEmail:
+                              type: string
+                            officialEmail:
+                              type: string
+                            employmentType:
+                              type: enum
+                            income:
+                              type: string
+                            companyName:
+                              type: string
+                            udyamNumber:
+                              type: string
+                            addressL1:
+                              type: string
+                            addressL2:
+                              type: string
+                            city:
+                              type: string
+                            state:
+                              type: string
+                            pincode:
+                              type: string
+                            endUse:
+                              type: enum
+                            bureauConsent:
+                              type: boolean
+                          resubmit: false
+                          multiple_sumbissions: false
+                        required: true
+                    - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                      descriptor:
+                        code: LOAN
+                        name: Personal Loan
+                      category_ids:
+                        - '101111'
+                        - '101117'
+                        - '101211'
+                      matched: true
+                      recommended: true
+                      fulfillment_ids:
+                        - F2
+                      xinput:
+                        head:
+                          descriptor:
+                            name: Personal Information
+                            code: PERSONAL_INFORMATION
+                        form:
+                          id: F01
+                          mime_type: none
+                          data:
+                            pan:
+                              type: string
+                            panName:
+                              type: string
+                            dob:
+                              type: string
+                            gender:
+                              type: enum
+                            contactNumber:
+                              type: string
+                            personalEmail:
+                              type: string
+                            officialEmail:
+                              type: string
+                            employmentType:
+                              type: enum
+                            income:
+                              type: string
+                            companyName:
+                              type: string
+                            udyamNumber:
+                              type: string
+                            addressL1:
+                              type: string
+                            addressL2:
+                              type: string
+                            city:
+                              type: string
+                            state:
+                              type: string
+                            pincode:
+                              type: string
+                            endUse:
+                              type: enum
+                            bureauConsent:
+                              type: boolean
+                          resubmit: false
+                          multiple_sumbissions: false
+                        required: true
+                  fulfillments:
+                    - id: F9
+                      type: DEDUPE
+                    - id: F1
+                      type: ONLINE
+                      stops:
+                        - id: '1'
+                          type: PERSONAL_INFORMATION
+                          instructions:
+                            name: Personal Information
+                            code: PENDING
+                        - id: '2'
+                          parent_stop_id: '1'
+                          type: LOAN_OFFER
+                          instructions:
+                            name: Loan Offer
+                            code: PENDING
+                        - id: '3'
+                          parent_stop_id: '2'
+                          type: SINGLE_REDIRECTION
+                          instructions:
+                            name: Single Redirection
+                            code: PENDING
+                        - id: '4'
+                          parent_stop_id: '3'
+                          type: KYC
+                          instructions:
+                            name: VKYC
+                            code: PENDING
+                        - id: '5'
+                          parent_stop_id: '4'
+                          type: BANK_ACCOUNT_VERIFICATION
+                          instructions:
+                            name: PENNY DROP
+                            code: PENDING
+                        - id: '6'
+                          parent_stop_id: '5'
+                          type: REPAYMENT
+                          instructions:
+                            name: E-MANDATE
+                            code: PENDING
+                        - id: '7'
+                          parent_stop_id: '6'
+                          type: LOAN_AGREEMENT
+                          instructions:
+                            name: CLICKWRAP
+                            code: PENDING
+                    - id: F2
+                      type: SEMI_ONLINE
+                      stops:
+                        - id: '1'
+                          type: PERSONAL_INFORMATION
+                          instructions:
+                            name: Personal Information
+                            code: PENDING
+                        - id: '2'
+                          parent_stop_id: '1'
+                          type: LOAN_OFFER
+                          instructions:
+                            name: Loan Offer
+                            code: PENDING
+                        - id: '3'
+                          parent_stop_id: '2'
+                          type: JOURNEY_OFFLINE
+                          instructions:
+                            name: Journey Offline
+                            code: PENDING
+                        - id: '4'
+                          parent_stop_id: '3'
+                          type: KYC
+                          instructions:
+                            name: OFFLINE
+                            code: PENDING
+                        - id: '5'
+                          parent_stop_id: '4'
+                          type: BANK_ACCOUNT_VERIFICATION
+                          instructions:
+                            name: PENNYLESS
+                            code: PENDING
+                        - id: '6'
+                          parent_stop_id: '5'
+                          type: REPAYMENT
+                          instructions:
+                            name: SI
+                            code: PENDING
+                        - id: '7'
+                          parent_stop_id: '6'
+                          type: LOAN_AGREEMENT
+                          instructions:
+                            name: AADHAR ESIGN
+                            code: PENDING
+                  payments:
+                    - type: POST_FULFILLMENT
+                      id: INSTALLMENT_ID_PERSONAL_LOAN
+                      status: NOT-PAID
+                      collected_by: BPP
+                      time:
+                        label: INSTALLMENT
+                    - type: ON_FULFILLMENT
+                      id: LOAN_DISBURSMENT_ID
+                      status: NOT-PAID
+                      collected_by: CONSUMER
+                      time:
+                        label: LOAN_DISBURSMENT
+                  tags:
+                    - descriptor:
+                        code: CONTACT_INFO
+                        name: Contact Info
+                      list:
+                        - descriptor:
+                            code: GRO_NAME
+                            name: Gro name
+                          value: ICICI
+                        - descriptor:
+                            code: GRO_EMAIL
+                            name: Gro email
+                          value: lifeline@iciciprulife.com
+                        - descriptor:
+                            code: GRO_CONTACT_NUMBER
+                            name: Gro contact number
+                          value: 1860 266 7766
+                        - descriptor:
+                            code: CUSTOMER_SUPPORT_LINK
+                            name: Customer support link
+                          value: https://buy.iciciprulife.com/buy/GrievanceRedStep.htm?execution=e1s1
+                        - descriptor:
+                            code: CUSTOMER_SUPPORT_CONTACT_NUMBER
+                            name: Customer support contact number
+                          value: 1800 INR 1080
+                        - descriptor:
+                            code: CUSTOMER_SUPPORT_EMAIL
+                            name: Customer support email
+                          value: customer.care@icicibank.com
+                    - descriptor:
+                        code: LSP_INFO
+                        name: Lsp Info
+                      list:
+                        - descriptor:
+                            code: LSP_NAME
+                            name: Lsp name
+                          value: ICICI_LSP
+                        - descriptor:
+                            code: LSP_EMAIL
+                            name: Lsp email
+                          value: lsp@iciciprulife.com
+                        - descriptor:
+                            code: LSP_CONTACT_NUMBER
+                            name: Lsp contact number
+                          value: 1860 266 7766
+                        - descriptor:
+                            code: LSP_ADDRESS
+                            name: Lsp Address
+                          value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+              tags:
+                - display: false
+                  descriptor:
+                    name: BPP Terms of Engagement
+                    code: BPP_TERMS
+                  list:
+                    - descriptor:
+                        code: STATIC_TERMS
+                      value: https://bpp.credit.becknprotocol.org/personal-banking/loans/personal-loan
+                    - descriptor:
+                        code: OFFLINE_CONTRACT
+                      value: 'true'
+        type: request
+        description: The lender provides a catalog of Personal Loan products.
+  - api: select
+    action_id: select_1
+    owner: BAP
+    responseFor: null
+    unsolicited: false
+    description: The borrower app shows the lender's personal details form on its own screen and sends the values in select to ask for an offer.
+    mock:
+      generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogVGhpcyBmdW5jdGlvbiBhbGxvd3MgY3VzdG9taXphdGlvbiBvZiB0aGUgZGVmYXVsdCBwYXlsb2FkIHVzaW5nIHNlc3Npb24gZGF0YQogKiBmcm9tIHByZXZpb3VzIHN0ZXBzIGFuZCB1c2VyIGlucHV0cy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSBkZWZhdWx0UGF5bG9hZCAtIFRoZSBiYXNlIHBheWxvYWQgb2JqZWN0IHdpdGggY29udGV4dCBhbHJlYWR5IHBvcHVsYXRlZC4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhLnVzZXJfaW5wdXRzIC0gVXNlci1wcm92aWRlZCBpbnB1dCB2YWx1ZXMgZm9yIHRoaXMgc3RlcC4KICogQHBhcmFtIHsqfSBzZXNzaW9uRGF0YS5ba2V5XSAtIEFueSBzYXZlZCBkYXRhIGZyb20gcHJldmlvdXMgc3RlcHMgKGRlZmluZWQgaW4gc2F2ZURhdGEgY29uZmlnKS4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IFRoZSBnZW5lcmF0ZWQgcGF5bG9hZCBvYmplY3QgdG8gYmUgc2VudCBpbiB0aGUgQVBJIHJlcXVlc3QuCiAqLwphc3luYyBmdW5jdGlvbiBnZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICBjb25zdCB1c2VySW5wdXRzID0gc2Vzc2lvbkRhdGE/LnVzZXJfaW5wdXRzIHx8IHt9OwogIGNvbnN0IG9yZGVyID0gcGxDbG9uZShkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyKTsKCiAgY29uc3QgaXRlbUlkID0gdXNlcklucHV0cy5pdGVtX2lkIHx8IG9yZGVyLml0ZW1zWzBdLmlkOwogIGNvbnN0IHsgcHJvdmlkZXIsIGl0ZW0gfSA9IHBsRmluZENhdGFsb2dJdGVtKHNlc3Npb25EYXRhLCBpdGVtSWQpOwogIGNvbnN0IGRlZHVwZSA9IHBsRmlyc3Qoc2Vzc2lvbkRhdGE/LmRlZHVwZV9vcmRlcik7CgogIG9yZGVyLnByb3ZpZGVyLmlkID0gcHJvdmlkZXI/LmlkIHx8IGRlZHVwZT8ucHJvdmlkZXI/LmlkIHx8IG9yZGVyLnByb3ZpZGVyLmlkOwogIG9yZGVyLml0ZW1zWzBdLmlkID0gaXRlbUlkOwogIG9yZGVyLmZ1bGZpbGxtZW50c1swXS5pZCA9IHVzZXJJbnB1dHMuZnVsZmlsbG1lbnRfaWQgfHwgcGxQaWNrRnVsZmlsbG1lbnQoaXRlbSwgb3JkZXIuZnVsZmlsbG1lbnRzWzBdLmlkKTsKCiAgY29uc3QgeGlucHV0ID0gb3JkZXIuaXRlbXNbMF0ueGlucHV0OwogIGlmIChpdGVtPy54aW5wdXQ/LmhlYWQ/LmRlc2NyaXB0b3IpIHsKICAgIHhpbnB1dC5oZWFkID0gT2JqZWN0LmFzc2lnbih7fSwgeGlucHV0LmhlYWQsIHsgZGVzY3JpcHRvcjogcGxDbG9uZShpdGVtLnhpbnB1dC5oZWFkLmRlc2NyaXB0b3IpIH0pOwogIH0KICBpZiAoaXRlbT8ueGlucHV0Py5mb3JtPy5pZCkgeGlucHV0LmZvcm0uaWQgPSBpdGVtLnhpbnB1dC5mb3JtLmlkOwoKICBmb3IgKGNvbnN0IGtleSBvZiBPYmplY3Qua2V5cyh4aW5wdXQuZm9ybS5kYXRhKSkgewogICAgY29uc3QgdmFsdWUgPSB1c2VySW5wdXRzW2tleV07CiAgICBpZiAodmFsdWUgIT09IHVuZGVmaW5lZCAmJiB2YWx1ZSAhPT0gbnVsbCAmJiB2YWx1ZSAhPT0gIiIpIHsKICAgICAgcGxTZXRGb3JtVmFsdWUoeGlucHV0LmZvcm0uZGF0YSwga2V5LCB2YWx1ZSk7CiAgICB9CiAgfQoKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlID0geyBvcmRlciB9OwogIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKfQo=
+      validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSB0YXJnZXRQYXlsb2FkIC0gVGhlIGluY29taW5nIHJlcXVlc3QgcGF5bG9hZCB0byB2YWxpZGF0ZS4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIHRyeSB7CiAgICBjb25zdCB2YWx1ZXNBdCA9IChvYmosIHBhdGgpID0+CiAgICAgIHBhdGguc3BsaXQoIi4iKS5yZWR1Y2UoKGxpc3QsIGtleSkgPT4gbGlzdC5mbGF0TWFwKCh2KSA9PiAoQXJyYXkuaXNBcnJheSh2KSA/IHYgOiBbdl0pKS5tYXAoKHYpID0+IHY/LltrZXldKS5maWx0ZXIoKHYpID0+IHYgIT09IHVuZGVmaW5lZCAmJiB2ICE9PSBudWxsKSwgW29ial0pLmZsYXQoKTsKICAgIGNvbnN0IG9iamVjdHNBdCA9IChvYmosIHBhdGgpID0+IHZhbHVlc0F0KG9iaiwgcGF0aCkuZmlsdGVyKCh2KSA9PiB2ICYmIHR5cGVvZiB2ID09PSAib2JqZWN0IiAmJiAhQXJyYXkuaXNBcnJheSh2KSk7CiAgICBjb25zdCBjb250ZXh0ID0gdGFyZ2V0UGF5bG9hZD8uY29udGV4dCB8fCB7fTsKICAgIGNvbnN0IGZpcnN0ID0gKHYpID0+IChBcnJheS5pc0FycmF5KHYpID8gdlswXSA6IHYpOwogICAgZm9yIChjb25zdCBbZmllbGQsIGtleV0gb2YgW1sidHJhbnNhY3Rpb25faWQiLCJ0cmFuc2FjdGlvbklkIl0sWyJiYXBfaWQiLCJiYXBJZCJdLFsiYmFwX3VyaSIsImJhcFVyaSJdLFsiYnBwX2lkIiwiYnBwSWQiXSxbImJwcF91cmkiLCJicHBVcmkiXV0pIHsKICAgICAgY29uc3QgZXhwZWN0ZWQgPSBmaXJzdChzZXNzaW9uRGF0YT8uW2tleV0pOwogICAgICBpZiAoZXhwZWN0ZWQgJiYgY29udGV4dFtmaWVsZF0gIT09IGV4cGVjdGVkKSB7CiAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgY29udGV4dC4ke2ZpZWxkfSBtdXN0IGJlICR7ZXhwZWN0ZWR9LCBhcyBpbiB0aGUgZWFybGllciBjYWxsc2AgfTsKICAgICAgfQogICAgfQogICAgY29uc3QgY2F0YWxvZyA9IGZpcnN0KHNlc3Npb25EYXRhPy5jYXRhbG9nKTsKICAgIGlmIChjYXRhbG9nKSB7CiAgICAgIGNvbnN0IHByb3ZpZGVySWRzID0gdmFsdWVzQXQoY2F0YWxvZywgInByb3ZpZGVycy5pZCIpOwogICAgICBjb25zdCBpdGVtSWRzID0gdmFsdWVzQXQoY2F0YWxvZywgInByb3ZpZGVycy5pdGVtcy5pZCIpOwogICAgICBmb3IgKGNvbnN0IGlkIG9mIHZhbHVlc0F0KHRhcmdldFBheWxvYWQsICJtZXNzYWdlLm9yZGVyLnByb3ZpZGVyLmlkIikpIHsKICAgICAgICBpZiAoIXByb3ZpZGVySWRzLmluY2x1ZGVzKGlkKSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgbWVzc2FnZS5vcmRlci5wcm92aWRlci5pZCAke2lkfSBpcyBub3QgYSBwcm92aWRlciBpbiBvbl9zZWFyY2hgIH07CiAgICAgICAgfQogICAgICB9CiAgICAgIGZvciAoY29uc3QgaWQgb2YgdmFsdWVzQXQodGFyZ2V0UGF5bG9hZCwgIm1lc3NhZ2Uub3JkZXIuaXRlbXMuaWQiKSkgewogICAgICAgIGlmICghaXRlbUlkcy5pbmNsdWRlcyhpZCkpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYG1lc3NhZ2Uub3JkZXIuaXRlbXMuaWQgJHtpZH0gaXMgbm90IGFuIGl0ZW0gaW4gb25fc2VhcmNoYCB9OwogICAgICAgIH0KICAgICAgfQogICAgfQogICAgY29uc3QgZXhwZWN0ZWQgPSBbWyJtZXNzYWdlLm9yZGVyLmZ1bGZpbGxtZW50cy50eXBlIixbIlNFTUlfT05MSU5FIl0sImVxIl0sWyJtZXNzYWdlLm9yZGVyLml0ZW1zLnhpbnB1dC5oZWFkLmRlc2NyaXB0b3IuY29kZSIsWyJQRVJTT05BTF9JTkZPUk1BVElPTiJdLCJlcSJdXTsKICAgIGZvciAoY29uc3QgW3BhdGgsIHdhbnQsIG1vZGVdIG9mIGV4cGVjdGVkKSB7CiAgICAgIGNvbnN0IGdvdCA9IFsuLi5uZXcgU2V0KHZhbHVlc0F0KHRhcmdldFBheWxvYWQsIHBhdGgpLm1hcChTdHJpbmcpKV07CiAgICAgIGNvbnN0IG9rID0gbW9kZSA9PT0gImVxIiA/IGdvdC5sZW5ndGggPT09IHdhbnQubGVuZ3RoICYmIHdhbnQuZXZlcnkoKHcpID0+IGdvdC5pbmNsdWRlcyh3KSkgOiB3YW50LmV2ZXJ5KCh3KSA9PiBnb3QuaW5jbHVkZXModykpOwogICAgICBpZiAoIW9rKSB7CiAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHtwYXRofSBtdXN0IGJlICR7d2FudC5qb2luKCIsICIpfSBpbiB0aGlzIHN0ZXAgKGdvdCAke2dvdC5qb2luKCIsICIpIHx8ICJub25lIn0pYCB9OwogICAgICB9CiAgICB9CiAgICBmb3IgKGNvbnN0IFtwYXJlbnQsIGtleV0gb2YgW1sibWVzc2FnZS5vcmRlci5pdGVtcy54aW5wdXQuZm9ybS5kYXRhLnBlcnNvbmFsRW1haWwiLCJ2YWx1ZSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy54aW5wdXQuZm9ybS5kYXRhLm9mZmljaWFsRW1haWwiLCJ2YWx1ZSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy54aW5wdXQuZm9ybS5kYXRhLnVkeWFtTnVtYmVyIiwidmFsdWUiXSxbIm1lc3NhZ2Uub3JkZXIuaXRlbXMueGlucHV0LmZvcm0uZGF0YS5hZGRyZXNzTDEiLCJ2YWx1ZSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy54aW5wdXQuZm9ybS5kYXRhLmFkZHJlc3NMMiIsInZhbHVlIl0sWyJtZXNzYWdlLm9yZGVyLml0ZW1zLnhpbnB1dC5mb3JtLmRhdGEuY2l0eSIsInZhbHVlIl0sWyJtZXNzYWdlLm9yZGVyLml0ZW1zLnhpbnB1dC5mb3JtLmRhdGEuc3RhdGUiLCJ2YWx1ZSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy54aW5wdXQuZm9ybS5kYXRhLnBpbmNvZGUiLCJ2YWx1ZSJdXSkgewogICAgICBmb3IgKGNvbnN0IG9iaiBvZiBvYmplY3RzQXQodGFyZ2V0UGF5bG9hZCwgcGFyZW50KSkgewogICAgICAgIGlmIChvYmpba2V5XSA9PT0gdW5kZWZpbmVkIHx8IG9ialtrZXldID09PSBudWxsIHx8IG9ialtrZXldID09PSAiIikgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHtwYXJlbnR9LiR7a2V5fSBpcyByZXF1aXJlZGAgfTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IGZvcm1GaWVsZHMgPSB7InBhbk5hbWUiOnsidCI6InN0cmluZyIsInJlIjoiXltBLVphLXpdKyg/Olxcc1tBLVphLXpdKykqJCJ9LCJwZXJzb25hbEVtYWlsIjp7InQiOiJzdHJpbmciLCJyZSI6Il5bYS16QS1aMC05Ll8lKy1dK0BbYS16QS1aMC05Li1dK1xcLlthLXpBLVpdezIsfSQifSwib2ZmaWNpYWxFbWFpbCI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeW2EtekEtWjAtOS5fJSstXStAW2EtekEtWjAtOS4tXStcXC5bYS16QS1aXXsyLH0kIn0sImRvYiI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeKDBbMS05XXxbMTJdWzAtOV18M1swMV0pLygwWzEtOV18MVswLTJdKS9cXGR7NH0kIn0sImdlbmRlciI6eyJ0IjoiZW51bSIsImUiOlsiTWFsZSIsIkZlbWFsZSIsIlRyYW5zZ2VuZGVyIl19LCJwYW4iOnsidCI6InN0cmluZyIsInJlIjoiXltBLVpdezV9WzAtOV17NH1bQS1aXSQifSwiY29udGFjdE51bWJlciI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeKD86XFwrOTF8OTEpP1s2LTldXFxkezl9JCJ9LCJlbXBsb3ltZW50VHlwZSI6eyJ0IjoiZW51bSIsImUiOlsiU2FsYXJpZWQiLCJTZWxmIEVtcGxveW1lbnQiXX0sImluY29tZSI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeKD8hMCsoXFwuMCspPyQpXFxkKyhcXC5cXGR7MSwyfSk/JCJ9LCJjb21wYW55TmFtZSI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeW2EtekEtWl0rKD86WyAuJy1dW2EtekEtWl0rKSokIn0sInVkeWFtTnVtYmVyIjp7InQiOiJzdHJpbmciLCJyZSI6Il5bYS16QS1aMC05LV0rJCJ9LCJhZGRyZXNzTDEiOnsidCI6InN0cmluZyIsInJlIjoiXlthLXpBLVowLTlcXHMsLi0vXSskIn0sImFkZHJlc3NMMiI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeW2EtekEtWjAtOVxccywuLS9dKyQifSwiY2l0eSI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeW2EtekEtWl0rKD86WyAuJy1dW2EtekEtWl0rKSokIn0sInN0YXRlIjp7InQiOiJzdHJpbmciLCJyZSI6Il5bYS16QS1aXSsoPzpbIC4nLV1bYS16QS1aXSspKiQifSwicGluY29kZSI6eyJ0Ijoic3RyaW5nIiwicmUiOiJeWzEtOV1bMC05XXs1fSQifSwiYnVyZWF1Q29uc2VudCI6eyJ0IjoiYm9vbGVhbiJ9LCJlbmRVc2UiOnsidCI6ImVudW0iLCJlIjpbIlB1cmNoYXNlIG9mIENvbnN1bWVyIER1cmFibGVzIiwiRWR1Y2F0aW9uIiwiVHJhdmVsIiwiSGVhbHRoIiwiT3RoZXIgQ29uc3VtcHRpb24gUHVycG9zZXMiXX19OwogICAgY29uc3QgcHVibGlzaGVkQ2F0YWxvZyA9IEFycmF5LmlzQXJyYXkoc2Vzc2lvbkRhdGE/LmNhdGFsb2cpID8gc2Vzc2lvbkRhdGEuY2F0YWxvZ1swXSA6IHNlc3Npb25EYXRhPy5jYXRhbG9nOwogICAgY29uc3QgY2F0YWxvZ0l0ZW1zID0gcHVibGlzaGVkQ2F0YWxvZyA/IHZhbHVlc0F0KHB1Ymxpc2hlZENhdGFsb2csICJwcm92aWRlcnMuaXRlbXMiKSA6IFtdOwogICAgZm9yIChjb25zdCBpdGVtIG9mIG9iamVjdHNBdCh0YXJnZXRQYXlsb2FkLCAibWVzc2FnZS5vcmRlci5pdGVtcyIpKSB7CiAgICAgIGNvbnN0IHhpbnB1dCA9IGl0ZW0ueGlucHV0OwogICAgICBpZiAoeGlucHV0Py5oZWFkPy5kZXNjcmlwdG9yPy5jb2RlICE9PSAiUEVSU09OQUxfSU5GT1JNQVRJT04iKSBjb250aW51ZTsKICAgICAgY29uc3QgZGF0YSA9IHhpbnB1dC5mb3JtPy5kYXRhIHx8IHt9OwogICAgICBmb3IgKGNvbnN0IFtrZXksIHJ1bGVdIG9mIE9iamVjdC5lbnRyaWVzKGZvcm1GaWVsZHMpKSB7CiAgICAgICAgY29uc3QgY2VsbCA9IGRhdGFba2V5XTsKICAgICAgICBpZiAoY2VsbCAhPT0gdW5kZWZpbmVkICYmICh0eXBlb2YgY2VsbCAhPT0gIm9iamVjdCIgfHwgQXJyYXkuaXNBcnJheShjZWxsKSkpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHhpbnB1dC5mb3JtLmRhdGEuJHtrZXl9IG11c3QgYmUgc2VudCBhcyB7IHZhbHVlOiAuLi4gfWAgfTsKICAgICAgICB9CiAgICAgICAgY29uc3QgdmFsdWUgPSBjZWxsPy52YWx1ZTsKICAgICAgICBpZiAodmFsdWUgPT09IHVuZGVmaW5lZCB8fCB2YWx1ZSA9PT0gbnVsbCB8fCB2YWx1ZSA9PT0gIiIpIGNvbnRpbnVlOwogICAgICAgIGlmIChydWxlLnQgPT09ICJib29sZWFuIiAmJiB0eXBlb2YgdmFsdWUgIT09ICJib29sZWFuIikgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgeGlucHV0LmZvcm0uZGF0YS4ke2tleX0udmFsdWUgbXVzdCBiZSB0cnVlIG9yIGZhbHNlYCB9OwogICAgICAgIH0KICAgICAgICBpZiAocnVsZS5yZSAmJiAhbmV3IFJlZ0V4cChydWxlLnJlKS50ZXN0KFN0cmluZyh2YWx1ZSkpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGB4aW5wdXQuZm9ybS5kYXRhLiR7a2V5fS52YWx1ZSAke3ZhbHVlfSBkb2VzIG5vdCBtYXRjaCAke3J1bGUucmV9YCB9OwogICAgICAgIH0KICAgICAgICBpZiAocnVsZS5lICYmICFydWxlLmUuaW5jbHVkZXMoU3RyaW5nKHZhbHVlKSkpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHhpbnB1dC5mb3JtLmRhdGEuJHtrZXl9LnZhbHVlIG11c3QgYmUgb25lIG9mICR7cnVsZS5lLmpvaW4oIiwgIil9YCB9OwogICAgICAgIH0KICAgICAgfQogICAgICBjb25zdCBwdWJsaXNoZWQgPSBjYXRhbG9nSXRlbXMuZmluZCgoYykgPT4gYz8uaWQgPT09IGl0ZW0uaWQpPy54aW5wdXQ/LmZvcm07CiAgICAgIGlmIChwdWJsaXNoZWQ/LmlkICYmIHhpbnB1dC5mb3JtPy5pZCAhPT0gcHVibGlzaGVkLmlkKSB7CiAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgeGlucHV0LmZvcm0uaWQgbXVzdCBiZSAke3B1Ymxpc2hlZC5pZH0sIHRoZSBwZXJzb25hbCBkZXRhaWxzIGZvcm0gcHVibGlzaGVkIGluIG9uX3NlYXJjaGAgfTsKICAgICAgfQogICAgICBmb3IgKGNvbnN0IGtleSBvZiBPYmplY3Qua2V5cyhkYXRhKSkgewogICAgICAgIGlmIChwdWJsaXNoZWQ/LmRhdGEgJiYgcHVibGlzaGVkLmRhdGFba2V5XSA9PT0gdW5kZWZpbmVkKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGB4aW5wdXQuZm9ybS5kYXRhLiR7a2V5fSBpcyBub3QgYSBmaWVsZCBvZiB0aGUgcHVibGlzaGVkIGZvcm0gJHtwdWJsaXNoZWQuaWR9YCB9OwogICAgICAgIH0KICAgICAgfQogICAgfQogICAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9OwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDUwMCwgZGVzY3JpcHRpb246IGB2YWxpZGF0b3IgZXJyb3I6ICR7ZXJyb3IubWVzc2FnZX1gIH07CiAgfQp9Cg==
+      requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqIAogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiAKICogQHJldHVybnMge09iamVjdH0geyB2YWxpZDogYm9vbGVhbiwgY29kZTogbnVtYmVyLCBkZXNjcmlwdGlvbjogc3RyaW5nIH0KICovCmZ1bmN0aW9uIG1lZXRzUmVxdWlyZW1lbnRzKHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IHByZXNlbnQgPSAodikgPT4gKEFycmF5LmlzQXJyYXkodikgPyB2Lmxlbmd0aCA+IDAgJiYgdlswXSAhPT0gdW5kZWZpbmVkICYmIHZbMF0gIT09IG51bGwgJiYgdlswXSAhPT0gIiIgOiB2ICE9PSB1bmRlZmluZWQgJiYgdiAhPT0gbnVsbCAmJiB2ICE9PSAiIik7CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LnRyYW5zYWN0aW9uSWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogInRyYW5zYWN0aW9uSWQgaXMgbWlzc2luZzogb25fc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmJhcElkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBJZCBpcyBtaXNzaW5nOiBvbl9zZWFyY2hfMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIGlmICghcHJlc2VudChzZXNzaW9uRGF0YT8uYmFwVXJpKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBVcmkgaXMgbWlzc2luZzogb25fc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmxhdGVzdE1lc3NhZ2VfaWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImxhdGVzdE1lc3NhZ2VfaWQgaXMgbWlzc2luZzogb25fc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmJwcElkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJicHBJZCBpcyBtaXNzaW5nOiBvbl9zZWFyY2hfMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIGlmICghcHJlc2VudChzZXNzaW9uRGF0YT8uYnBwVXJpKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJicHBVcmkgaXMgbWlzc2luZzogb25fc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmNhdGFsb2cpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImNhdGFsb2cgaXMgbWlzc2luZzogb25fc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBjb25zdCBpbnB1dHMgPSBzZXNzaW9uRGF0YT8udXNlcl9pbnB1dHM7CiAgICBpZiAoaW5wdXRzICYmICFwcmVzZW50KGlucHV0cy5pdGVtX2lkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJpdGVtX2lkIGlzIHJlcXVpcmVkIGluIHVzZXJfaW5wdXRzIiB9OwogICAgfQogICAgaWYgKGlucHV0cyAmJiAhcHJlc2VudChpbnB1dHMuZnVsZmlsbG1lbnRfaWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImZ1bGZpbGxtZW50X2lkIGlzIHJlcXVpcmVkIGluIHVzZXJfaW5wdXRzIiB9OwogICAgfQogICAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJSZXF1aXJlbWVudHMgbWV0IiB9OwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDUwMCwgZGVzY3JpcHRpb246IGByZXF1aXJlbWVudHMgZXJyb3I6ICR7ZXJyb3IubWVzc2FnZX1gIH07CiAgfQp9Cg==
+      defaultPayload:
+        context:
+          domain: ONDC:FIS12:PL
+          location:
+            country:
+              code: IND
+            city:
+              code: '*'
+          action: select
+          version: 2.3.0
+          bap_id: bap.credit.becknprotocol.io
+          bap_uri: https://bap.credit.becknprotocol.io/
+          bpp_id: bpp.credit.becknprotocol.org
+          bpp_uri: https://bpp.credit.becknprotocol.org
+          transaction_id: 4179de3c-7088-4732-9786-e1fdba540b56
+          message_id: 40dd7354-13ba-58ca-a23c-5b1f921dc9ab
+          timestamp: '2026-11-17T05:30:03.443Z'
+          ttl: PT10M
+        message:
+          order:
+            provider:
+              id: PROVIDER_ID
+            items:
+              - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                xinput:
+                  head:
+                    descriptor:
+                      name: Personal Information
+                      code: PERSONAL_INFORMATION
+                  form:
+                    id: F01
+                    data:
+                      pan:
+                        value: RKUIS4815T
+                      panName:
+                        value: John Doe
+                      dob:
+                        value: 17/11/1991
+                      gender:
+                        value: Male
+                      contactNumber:
+                        value: '9999999999'
+                      personalEmail:
+                        value: john.doe@example.com
+                      officialEmail:
+                        value: john.doe@acme.example
+                      employmentType:
+                        value: Salaried
+                      income:
+                        value: '85000'
+                      companyName:
+                        value: Acme Technologies
+                      udyamNumber:
+                        value: UDYAM-MH-01-0000001
+                      addressL1:
+                        value: Flat No. 5, ABC Apartments
+                      addressL2:
+                        value: MG Road
+                      city:
+                        value: Mumbai
+                      state:
+                        value: Maharashtra
+                      pincode:
+                        value: '400001'
+                      endUse:
+                        value: Travel
+                      bureauConsent:
+                        value: true
+            fulfillments:
+              - id: F2
+                type: SEMI_ONLINE
+      saveData:
+        transactionId: $.context.transaction_id
+        latestMessage_id: $.context.message_id
+        latestTimestamp: $.context.timestamp
+        bapId: $.context.bap_id
+        bapUri: $.context.bap_uri
+        bppId: $.context.bpp_id
+        bppUri: $.context.bpp_uri
+        city_code: $.context.location.city.code
+        action_order: $.message.order
+      inputs:
+        id: select_1_Payload
+        jsonSchema:
+          $schema: http://json-schema.org/draft-07/schema#
+          type: object
+          properties:
+            item_id:
+              type: string
+              description: Enter the loan item id
+              default: ITEM_ID_PERSONAL_LOAN_OFFLINE
+            fulfillment_id:
+              type: string
+              description: Enter the fulfillment id
+              default: F2
+            pan:
+              type: string
+              description: PAN
+              default: RKUIS4815T
+              pattern: ^[A-Z]{5}[0-9]{4}[A-Z]$
+            panName:
+              type: string
+              description: Name as per PAN
+              default: John Doe
+            dob:
+              type: string
+              description: Date of birth (DD/MM/YYYY)
+              default: 17/11/1991
+            gender:
+              type: string
+              description: Gender
+              default: Male
+            contactNumber:
+              type: string
+              description: Contact number
+              default: '9999999999'
+            personalEmail:
+              type: string
+              description: Personal email
+              default: john.doe@example.com
+            officialEmail:
+              type: string
+              description: Official email
+              default: john.doe@acme.example
+            employmentType:
+              type: string
+              description: Employment type
+              default: Salaried
+            income:
+              type: string
+              description: Monthly income
+              default: '85000'
+            companyName:
+              type: string
+              description: Company name
+              default: Acme Technologies
+            addressL1:
+              type: string
+              description: Address line 1
+              default: Flat No. 5, ABC Apartments
+            addressL2:
+              type: string
+              description: Address line 2
+              default: MG Road
+            city:
+              type: string
+              description: City
+              default: Mumbai
+            state:
+              type: string
+              description: State
+              default: Maharashtra
+            pincode:
+              type: string
+              description: Pincode
+              default: '400001'
+            endUse:
+              type: string
+              description: End use of the loan
+              default: Travel
+            bureauConsent:
+              type: string
+              description: Bureau consent
+              default: 'true'
+          required:
+            - item_id
+            - fulfillment_id
+          additionalProperties: false
+    examples:
+      - name: example for select
+        payload:
+          context:
+            domain: ONDC:FIS12:PL
+            location:
+              country:
+                code: IND
+              city:
+                code: '*'
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
+            message_id: 6d2b1c4e-2f7a-4f3e-9c1a-5e8b7d4a3f21
+            action: select
+            timestamp: '2026-11-17T05:24:03.443Z'
+            version: 2.3.0
+            bap_uri: https://bap.credit.becknprotocol.io/
+            bap_id: bap.credit.becknprotocol.io
+            ttl: PT10M
+            bpp_id: bpp.credit.becknprotocol.org
+            bpp_uri: https://bpp.credit.becknprotocol.org
+          message:
+            order:
+              provider:
+                id: PROVIDER_ID
+              items:
+                - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                  xinput:
+                    head:
+                      descriptor:
+                        name: Personal Information
+                        code: PERSONAL_INFORMATION
+                    form:
+                      id: F01
+                      data:
+                        pan:
+                          value: RKUIS4815T
+                        panName:
+                          value: John Doe
+                        dob:
+                          value: 17/11/1991
+                        gender:
+                          value: Male
+                        contactNumber:
+                          value: '9999999999'
+                        personalEmail:
+                          value: john.doe@example.com
+                        officialEmail:
+                          value: john.doe@acme.example
+                        employmentType:
+                          value: Salaried
+                        income:
+                          value: '85000'
+                        companyName:
+                          value: Acme Technologies
+                        udyamNumber:
+                          value: UDYAM-MH-01-0000001
+                        addressL1:
+                          value: Flat No. 5, ABC Apartments
+                        addressL2:
+                          value: MG Road
+                        city:
+                          value: Mumbai
+                        state:
+                          value: Maharashtra
+                        pincode:
+                          value: '400001'
+                        endUse:
+                          value: Travel
+                        bureauConsent:
+                          value: true
+              fulfillments:
+                - id: F2
+                  type: SEMI_ONLINE
+        type: request
+        description: The borrower app shows the lender's personal details form on its own screen and sends the values in select to ask for an offer.
+  - api: on_select
+    action_id: on_select_1
+    owner: BPP
+    responseFor: select_1
+    unsolicited: false
+    description: The lender sends the offer and, in the same reply, the link to its own journey (JOURNEY_OFFLINE xinput, mime_type application/html). There is no second select to pick an offer.
+    mock:
+      generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogVGhpcyBmdW5jdGlvbiBhbGxvd3MgY3VzdG9taXphdGlvbiBvZiB0aGUgZGVmYXVsdCBwYXlsb2FkIHVzaW5nIHNlc3Npb24gZGF0YQogKiBmcm9tIHByZXZpb3VzIHN0ZXBzIGFuZCB1c2VyIGlucHV0cy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSBkZWZhdWx0UGF5bG9hZCAtIFRoZSBiYXNlIHBheWxvYWQgb2JqZWN0IHdpdGggY29udGV4dCBhbHJlYWR5IHBvcHVsYXRlZC4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhLnVzZXJfaW5wdXRzIC0gVXNlci1wcm92aWRlZCBpbnB1dCB2YWx1ZXMgZm9yIHRoaXMgc3RlcC4KICogQHBhcmFtIHsqfSBzZXNzaW9uRGF0YS5ba2V5XSAtIEFueSBzYXZlZCBkYXRhIGZyb20gcHJldmlvdXMgc3RlcHMgKGRlZmluZWQgaW4gc2F2ZURhdGEgY29uZmlnKS4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IFRoZSBnZW5lcmF0ZWQgcGF5bG9hZCBvYmplY3QgdG8gYmUgc2VudCBpbiB0aGUgQVBJIHJlcXVlc3QuCiAqLwphc3luYyBmdW5jdGlvbiBnZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICBjb25zdCBvcmRlciA9IHBsQ2xvbmUoZGVmYXVsdFBheWxvYWQubWVzc2FnZS5vcmRlcik7CiAgcGxBcHBseU9yZGVySWRzKG9yZGVyLCBwbEZpcnN0KHNlc3Npb25EYXRhPy5hY3Rpb25fb3JkZXIpKTsKCiAgY29uc3QgeGlucHV0ID0gb3JkZXIuaXRlbXM/LlswXT8ueGlucHV0OwogIGlmICh4aW5wdXQ/LmZvcm0gJiYgeGlucHV0LmZvcm0udXJsICE9PSB1bmRlZmluZWQpIHsKICAgIHhpbnB1dC5mb3JtLnVybCA9IHBsRm9ybVVybCgiam91cm5leV9vZmZsaW5lIiwgc2Vzc2lvbkRhdGEsIGRlZmF1bHRQYXlsb2FkKTsKICB9CgogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2UgPSB7IG9yZGVyIH07CiAgcmV0dXJuIGRlZmF1bHRQYXlsb2FkOwp9Cg==
+      validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSB0YXJnZXRQYXlsb2FkIC0gVGhlIGluY29taW5nIHJlcXVlc3QgcGF5bG9hZCB0byB2YWxpZGF0ZS4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIHRyeSB7CiAgICBjb25zdCB2YWx1ZXNBdCA9IChvYmosIHBhdGgpID0+CiAgICAgIHBhdGguc3BsaXQoIi4iKS5yZWR1Y2UoKGxpc3QsIGtleSkgPT4gbGlzdC5mbGF0TWFwKCh2KSA9PiAoQXJyYXkuaXNBcnJheSh2KSA/IHYgOiBbdl0pKS5tYXAoKHYpID0+IHY/LltrZXldKS5maWx0ZXIoKHYpID0+IHYgIT09IHVuZGVmaW5lZCAmJiB2ICE9PSBudWxsKSwgW29ial0pLmZsYXQoKTsKICAgIGNvbnN0IG9iamVjdHNBdCA9IChvYmosIHBhdGgpID0+IHZhbHVlc0F0KG9iaiwgcGF0aCkuZmlsdGVyKCh2KSA9PiB2ICYmIHR5cGVvZiB2ID09PSAib2JqZWN0IiAmJiAhQXJyYXkuaXNBcnJheSh2KSk7CiAgICBjb25zdCBvYmpzID0gKHYpID0+IChBcnJheS5pc0FycmF5KHYpID8gdi5maWx0ZXIoKHgpID0+IHggJiYgdHlwZW9mIHggPT09ICJvYmplY3QiICYmICFBcnJheS5pc0FycmF5KHgpKSA6IFtdKTsKICAgIGNvbnN0IGNvbnRleHQgPSB0YXJnZXRQYXlsb2FkPy5jb250ZXh0IHx8IHt9OwogICAgY29uc3QgZmlyc3QgPSAodikgPT4gKEFycmF5LmlzQXJyYXkodikgPyB2WzBdIDogdik7CiAgICBmb3IgKGNvbnN0IFtmaWVsZCwga2V5XSBvZiBbWyJ0cmFuc2FjdGlvbl9pZCIsInRyYW5zYWN0aW9uSWQiXSxbImJhcF9pZCIsImJhcElkIl0sWyJiYXBfdXJpIiwiYmFwVXJpIl0sWyJicHBfaWQiLCJicHBJZCJdLFsiYnBwX3VyaSIsImJwcFVyaSJdXSkgewogICAgICBjb25zdCBleHBlY3RlZCA9IGZpcnN0KHNlc3Npb25EYXRhPy5ba2V5XSk7CiAgICAgIGlmIChleHBlY3RlZCAmJiBjb250ZXh0W2ZpZWxkXSAhPT0gZXhwZWN0ZWQpIHsKICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBjb250ZXh0LiR7ZmllbGR9IG11c3QgYmUgJHtleHBlY3RlZH0sIGFzIGluIHRoZSBlYXJsaWVyIGNhbGxzYCB9OwogICAgICB9CiAgICB9CiAgICBjb25zdCByZXF1ZXN0TWVzc2FnZUlkID0gZmlyc3Qoc2Vzc2lvbkRhdGE/LmxhdGVzdE1lc3NhZ2VfaWQpOwogICAgaWYgKHJlcXVlc3RNZXNzYWdlSWQgJiYgY29udGV4dC5tZXNzYWdlX2lkICE9PSByZXF1ZXN0TWVzc2FnZUlkKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYGNvbnRleHQubWVzc2FnZV9pZCBtdXN0IGJlICR7cmVxdWVzdE1lc3NhZ2VJZH0sIHRoZSBtZXNzYWdlX2lkIG9mIHRoZSBzZWxlY3QgaXQgYW5zd2Vyc2AgfTsKICAgIH0KICAgIGNvbnN0IGNhdGFsb2cgPSBmaXJzdChzZXNzaW9uRGF0YT8uY2F0YWxvZyk7CiAgICBpZiAoY2F0YWxvZykgewogICAgICBjb25zdCBwcm92aWRlcklkcyA9IHZhbHVlc0F0KGNhdGFsb2csICJwcm92aWRlcnMuaWQiKTsKICAgICAgY29uc3QgaXRlbUlkcyA9IHZhbHVlc0F0KGNhdGFsb2csICJwcm92aWRlcnMuaXRlbXMuaWQiKTsKICAgICAgZm9yIChjb25zdCBpZCBvZiB2YWx1ZXNBdCh0YXJnZXRQYXlsb2FkLCAibWVzc2FnZS5vcmRlci5wcm92aWRlci5pZCIpKSB7CiAgICAgICAgaWYgKCFwcm92aWRlcklkcy5pbmNsdWRlcyhpZCkpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYG1lc3NhZ2Uub3JkZXIucHJvdmlkZXIuaWQgJHtpZH0gaXMgbm90IGEgcHJvdmlkZXIgaW4gb25fc2VhcmNoYCB9OwogICAgICAgIH0KICAgICAgfQogICAgICBmb3IgKGNvbnN0IGlkIG9mIHZhbHVlc0F0KHRhcmdldFBheWxvYWQsICJtZXNzYWdlLm9yZGVyLml0ZW1zLmlkIikpIHsKICAgICAgICBpZiAoIWl0ZW1JZHMuaW5jbHVkZXMoaWQpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBtZXNzYWdlLm9yZGVyLml0ZW1zLmlkICR7aWR9IGlzIG5vdCBhbiBpdGVtIGluIG9uX3NlYXJjaGAgfTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IGV4cGVjdGVkID0gW1sibWVzc2FnZS5vcmRlci5mdWxmaWxsbWVudHMudHlwZSIsWyJTRU1JX09OTElORSJdLCJlcSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy5kZXNjcmlwdG9yLmNvZGUiLFsiTE9BTiJdLCJlcSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy54aW5wdXQuaGVhZC5kZXNjcmlwdG9yLmNvZGUiLFsiSk9VUk5FWV9PRkZMSU5FIl0sImVxIl0sWyJtZXNzYWdlLm9yZGVyLml0ZW1zLnhpbnB1dC5mb3JtLm1pbWVfdHlwZSIsWyJhcHBsaWNhdGlvbi9odG1sIl0sImVxIl0sWyJtZXNzYWdlLm9yZGVyLml0ZW1zLnhpbnB1dC5yZXF1aXJlZCIsWyJ0cnVlIl0sImVxIl1dOwogICAgZm9yIChjb25zdCBbcGF0aCwgd2FudCwgbW9kZV0gb2YgZXhwZWN0ZWQpIHsKICAgICAgY29uc3QgZ290ID0gWy4uLm5ldyBTZXQodmFsdWVzQXQodGFyZ2V0UGF5bG9hZCwgcGF0aCkubWFwKFN0cmluZykpXTsKICAgICAgY29uc3Qgb2sgPSBtb2RlID09PSAiZXEiID8gZ290Lmxlbmd0aCA9PT0gd2FudC5sZW5ndGggJiYgd2FudC5ldmVyeSgodykgPT4gZ290LmluY2x1ZGVzKHcpKSA6IHdhbnQuZXZlcnkoKHcpID0+IGdvdC5pbmNsdWRlcyh3KSk7CiAgICAgIGlmICghb2spIHsKICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3BhdGh9IG11c3QgYmUgJHt3YW50LmpvaW4oIiwgIil9IGluIHRoaXMgc3RlcCAoZ290ICR7Z290LmpvaW4oIiwgIikgfHwgIm5vbmUifSlgIH07CiAgICAgIH0KICAgIH0KICAgIGZvciAoY29uc3QgW3BhcmVudCwga2V5XSBvZiBbWyJtZXNzYWdlLm9yZGVyLmZ1bGZpbGxtZW50cy5zdGF0ZS5kZXNjcmlwdG9yIiwiY29kZSJdXSkgewogICAgICBmb3IgKGNvbnN0IG9iaiBvZiBvYmplY3RzQXQodGFyZ2V0UGF5bG9hZCwgcGFyZW50KSkgewogICAgICAgIGlmIChvYmpba2V5XSA9PT0gdW5kZWZpbmVkIHx8IG9ialtrZXldID09PSBudWxsIHx8IG9ialtrZXldID09PSAiIikgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHtwYXJlbnR9LiR7a2V5fSBpcyByZXF1aXJlZGAgfTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IHN0ZXBzID0geyJQRVJTT05BTF9JTkZPUk1BVElPTiI6eyJyYW5rIjoxLCJuYW1lcyI6WyJQZXJzb25hbCBJbmZvcm1hdGlvbiJdLCJjb2RlcyI6WyJQRU5ESU5HIiwiQ09NUExFVEVEIl19LCJMT0FOX09GRkVSIjp7InJhbmsiOjIsIm5hbWVzIjpbIkxvYW4gT2ZmZXIiXSwiY29kZXMiOlsiUEVORElORyIsIklOX1BST0dSRVNTIiwiQ09NUExFVEVEIiwiRkFJTEVEIl19LCJTSU5HTEVfUkVESVJFQ1RJT04iOnsicmFuayI6MywibmFtZXMiOlsiU2luZ2xlIFJlZGlyZWN0aW9uIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCJdfSwiSk9VUk5FWV9PRkZMSU5FIjp7InJhbmsiOjMsIm5hbWVzIjpbIkpvdXJuZXkgT2ZmbGluZSJdLCJjb2RlcyI6WyJQRU5ESU5HIiwiSU5fUFJPR1JFU1MiLCJDT01QTEVURUQiXX0sIktZQyI6eyJyYW5rIjo0LCJuYW1lcyI6WyJPRkZMSU5FIiwiQUFESEFSIiwiVktZQyIsIkxJVkVORVNTIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiQkFOS19BQ0NPVU5UX1ZFUklGSUNBVElPTiI6eyJyYW5rIjo1LCJuYW1lcyI6WyJQRU5OWSBEUk9QIiwiUEVOTllMRVNTIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiUkVQQVlNRU5UIjp7InJhbmsiOjYsIm5hbWVzIjpbIlNJIiwiRS1NQU5EQVRFIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiTE9BTl9BR1JFRU1FTlQiOnsicmFuayI6NywibmFtZXMiOlsiQ0xJQ0tXUkFQIiwiQUFESEFSIEVTSUdOIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfX07CiAgICBjb25zdCBzdGVwU3RhdHVzID0geyJQRVJTT05BTF9JTkZPUk1BVElPTiI6IkNPTVBMRVRFRCIsIkxPQU5fT0ZGRVIiOiJJTl9QUk9HUkVTUyIsIkpPVVJORVlfT0ZGTElORSI6IlBFTkRJTkciLCJLWUMiOiJQRU5ESU5HIiwiQkFOS19BQ0NPVU5UX1ZFUklGSUNBVElPTiI6IlBFTkRJTkciLCJSRVBBWU1FTlQiOiJQRU5ESU5HIiwiTE9BTl9BR1JFRU1FTlQiOiJQRU5ESU5HIn07CiAgICBmb3IgKGNvbnN0IGZ1bGZpbGxtZW50IG9mIG9iamVjdHNBdCh0YXJnZXRQYXlsb2FkLCAibWVzc2FnZS5vcmRlci5mdWxmaWxsbWVudHMiKSkgewogICAgICBjb25zdCBzdG9wcyA9IG9ianMoZnVsZmlsbG1lbnQuc3RvcHMpOwogICAgICBjb25zdCBqb3VybmV5ID0gZnVsZmlsbG1lbnQudHlwZSA9PT0gIlNFTUlfT05MSU5FIiA/ICJKT1VSTkVZX09GRkxJTkUiIDogZnVsZmlsbG1lbnQudHlwZSA9PT0gIk9OTElORSIgPyAiU0lOR0xFX1JFRElSRUNUSU9OIiA6IG51bGw7CiAgICAgIGZvciAobGV0IGkgPSAwOyBpIDwgc3RvcHMubGVuZ3RoOyBpKyspIHsKICAgICAgICBjb25zdCBzdG9wID0gc3RvcHNbaV07CiAgICAgICAgY29uc3Qgc3RlcCA9IHN0ZXBzW3N0b3A/LnR5cGVdOwogICAgICAgIGNvbnN0IHdoZXJlID0gYGZ1bGZpbGxtZW50c1ske2Z1bGZpbGxtZW50LmlkfV0uc3RvcHNbJHtzdG9wPy5pZH1dYDsKICAgICAgICBpZiAoIXN0ZXApIGNvbnRpbnVlOwogICAgICAgIGlmIChqb3VybmV5ICYmIFsiU0lOR0xFX1JFRElSRUNUSU9OIiwgIkpPVVJORVlfT0ZGTElORSJdLmluY2x1ZGVzKHN0b3AudHlwZSkgJiYgc3RvcC50eXBlICE9PSBqb3VybmV5KSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3doZXJlfS50eXBlIG11c3QgYmUgJHtqb3VybmV5fSBmb3IgYSAke2Z1bGZpbGxtZW50LnR5cGV9IGZ1bGZpbGxtZW50YCB9OwogICAgICAgIH0KICAgICAgICBpZiAoIXN0ZXAuY29kZXMuaW5jbHVkZXMoc3RvcC5pbnN0cnVjdGlvbnM/LmNvZGUpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3doZXJlfSAoJHtzdG9wLnR5cGV9KSBpbnN0cnVjdGlvbnMuY29kZSBtdXN0IGJlIG9uZSBvZiAke3N0ZXAuY29kZXMuam9pbigiLCAiKX1gIH07CiAgICAgICAgfQogICAgICAgIGlmICghc3RlcC5uYW1lcy5pbmNsdWRlcyhzdG9wLmluc3RydWN0aW9ucz8ubmFtZSkpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7d2hlcmV9ICgke3N0b3AudHlwZX0pIGluc3RydWN0aW9ucy5uYW1lIG11c3QgYmUgb25lIG9mICR7c3RlcC5uYW1lcy5qb2luKCIsICIpfWAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKGkgPT09IDAgJiYgc3RvcC5wYXJlbnRfc3RvcF9pZCkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHt3aGVyZX0gaXMgdGhlIGZpcnN0IHN0ZXAgYW5kIG11c3Qgbm90IGhhdmUgcGFyZW50X3N0b3BfaWRgIH07CiAgICAgICAgfQogICAgICAgIGlmIChpID4gMCkgewogICAgICAgICAgY29uc3QgcGFyZW50ID0gc3RvcHNbaSAtIDFdOwogICAgICAgICAgaWYgKFN0cmluZyhzdG9wLnBhcmVudF9zdG9wX2lkKSAhPT0gU3RyaW5nKHBhcmVudC5pZCkpIHsKICAgICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHt3aGVyZX0ucGFyZW50X3N0b3BfaWQgbXVzdCBwb2ludCB0byB0aGUgc3RlcCBqdXN0IGJlZm9yZSBpdCAoJHtwYXJlbnQuaWR9KWAgfTsKICAgICAgICAgIH0KICAgICAgICAgIGlmIChzdGVwc1twYXJlbnQudHlwZV0gJiYgc3RlcHNbcGFyZW50LnR5cGVdLnJhbmsgPj0gc3RlcC5yYW5rKSB7CiAgICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7d2hlcmV9ICgke3N0b3AudHlwZX0pIG11c3QgY29tZSBhZnRlciAke3BhcmVudC50eXBlfSBpbiB0aGUgc3RlcCBvcmRlcmAgfTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgaWYgKHN0ZXBTdGF0dXNbc3RvcC50eXBlXSAmJiBzdG9wLmluc3RydWN0aW9ucz8uY29kZSAhPT0gc3RlcFN0YXR1c1tzdG9wLnR5cGVdKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBmdWxmaWxsbWVudHNbJHtmdWxmaWxsbWVudC5pZH1dIHN0ZXAgJHtzdG9wLnR5cGV9IG11c3QgYmUgJHtzdGVwU3RhdHVzW3N0b3AudHlwZV19IGluIHRoaXMgc3RlcGAgfTsKICAgICAgICB9CiAgICAgIH0KICAgICAgY29uc3Qgc3RhdGUgPSBmdWxmaWxsbWVudC5zdGF0ZT8uZGVzY3JpcHRvcj8uY29kZTsKICAgICAgaWYgKHN0YXRlID09PSAiU0FOQ1RJT05FRCIgfHwgc3RhdGUgPT09ICJESVNCVVJTRUQiKSB7CiAgICAgICAgY29uc3Qgb3BlbiA9IHN0b3BzLmZpbmQoKHMpID0+IHM/Lmluc3RydWN0aW9ucz8uY29kZSAhPT0gIkNPTVBMRVRFRCIpOwogICAgICAgIGlmIChvcGVuKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBldmVyeSBzdGVwIG11c3QgYmUgQ09NUExFVEVEIHdoZW4gdGhlIGZ1bGZpbGxtZW50IHN0YXRlIGlzICR7c3RhdGV9ICgke29wZW4udHlwZX0gaXMgJHtvcGVuLmluc3RydWN0aW9ucz8uY29kZX0pYCB9OwogICAgICAgIH0KICAgICAgfQogICAgfQogICAgZm9yIChjb25zdCBxdW90ZSBvZiBvYmplY3RzQXQodGFyZ2V0UGF5bG9hZCwgIm1lc3NhZ2Uub3JkZXIucXVvdGUiKSkgewogICAgICBjb25zdCBpc051bWJlciA9ICh2KSA9PiBTdHJpbmcodikudHJpbSgpICE9PSAiIiAmJiBOdW1iZXIuaXNGaW5pdGUoTnVtYmVyKHYpKTsKICAgICAgaWYgKHF1b3RlLnByaWNlPy52YWx1ZSAhPT0gdW5kZWZpbmVkICYmICFpc051bWJlcihxdW90ZS5wcmljZS52YWx1ZSkpIHsKICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBxdW90ZS5wcmljZS52YWx1ZSBtdXN0IGJlIGEgbnVtYmVyIChnb3QgJHtxdW90ZS5wcmljZS52YWx1ZX0pYCB9OwogICAgICB9CiAgICAgIGNvbnN0IGJyZWFrdXAgPSB7fTsKICAgICAgZm9yIChjb25zdCBsaW5lIG9mIG9ianMocXVvdGUuYnJlYWt1cCkpIHsKICAgICAgICBpZiAobGluZS5wcmljZT8udmFsdWUgIT09IHVuZGVmaW5lZCAmJiAhaXNOdW1iZXIobGluZS5wcmljZS52YWx1ZSkpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHF1b3RlLmJyZWFrdXAgJHtsaW5lLnRpdGxlfSBwcmljZS52YWx1ZSBtdXN0IGJlIGEgbnVtYmVyIChnb3QgJHtsaW5lLnByaWNlLnZhbHVlfSlgIH07CiAgICAgICAgfQogICAgICAgIGJyZWFrdXBbbGluZS50aXRsZV0gPSBOdW1iZXIobGluZS5wcmljZT8udmFsdWUpOwogICAgICB9CiAgICAgIGlmIChbIlBSSU5DSVBBTF9BTU9VTlQiLCAiSU5URVJFU1RfQU1PVU5UIiwgIk5FVF9ESVNCVVJTRURfQU1PVU5UIl0uZXZlcnkoKHQpID0+IGJyZWFrdXBbdF0gIT09IHVuZGVmaW5lZCkpIHsKICAgICAgICBjb25zdCB1cGZyb250ID0gWyJQUk9DRVNTSU5HX0ZFRSIsICJJTlNVUkFOQ0VfQ0hBUkdFUyIsICJPVEhFUl9VUEZST05UX0NIQVJHRVMiLCAiT1RIRVJfQ0hBUkdFUyJdLnJlZHVjZSgoc3VtLCB0KSA9PiBzdW0gKyAoYnJlYWt1cFt0XSB8fCAwKSwgMCk7CiAgICAgICAgY29uc3QgdG90YWwgPSBPYmplY3QuZW50cmllcyhicmVha3VwKS5yZWR1Y2UoKHN1bSwgW3QsIHZdKSA9PiAodCA9PT0gIk5FVF9ESVNCVVJTRURfQU1PVU5UIiA/IHN1bSA6IHN1bSArIHYpLCAwKTsKICAgICAgICBpZiAoTWF0aC5hYnMoTnVtYmVyKHF1b3RlLnByaWNlPy52YWx1ZSkgLSB0b3RhbCkgPiAwLjAxKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBxdW90ZS5wcmljZS52YWx1ZSBtdXN0IGJlIHRoZSBzdW0gb2YgdGhlIGJyZWFrdXAgd2l0aG91dCBORVRfRElTQlVSU0VEX0FNT1VOVCAoJHt0b3RhbC50b0ZpeGVkKDIpfSlgIH07CiAgICAgICAgfQogICAgICAgIGlmIChNYXRoLmFicyhicmVha3VwLk5FVF9ESVNCVVJTRURfQU1PVU5UIC0gKGJyZWFrdXAuUFJJTkNJUEFMX0FNT1VOVCAtIHVwZnJvbnQpKSA+IDAuMDEpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYE5FVF9ESVNCVVJTRURfQU1PVU5UIG11c3QgYmUgcHJpbmNpcGFsIC0gdXAtZnJvbnQgY2hhcmdlcyAoJHsoYnJlYWt1cC5QUklOQ0lQQUxfQU1PVU5UIC0gdXBmcm9udCkudG9GaXhlZCgyKX0pYCB9OwogICAgICAgIH0KICAgICAgfQogICAgfQogICAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9OwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDUwMCwgZGVzY3JpcHRpb246IGB2YWxpZGF0b3IgZXJyb3I6ICR7ZXJyb3IubWVzc2FnZX1gIH07CiAgfQp9Cg==
+      requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqIAogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiAKICogQHJldHVybnMge09iamVjdH0geyB2YWxpZDogYm9vbGVhbiwgY29kZTogbnVtYmVyLCBkZXNjcmlwdGlvbjogc3RyaW5nIH0KICovCmZ1bmN0aW9uIG1lZXRzUmVxdWlyZW1lbnRzKHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IHByZXNlbnQgPSAodikgPT4gKEFycmF5LmlzQXJyYXkodikgPyB2Lmxlbmd0aCA+IDAgJiYgdlswXSAhPT0gdW5kZWZpbmVkICYmIHZbMF0gIT09IG51bGwgJiYgdlswXSAhPT0gIiIgOiB2ICE9PSB1bmRlZmluZWQgJiYgdiAhPT0gbnVsbCAmJiB2ICE9PSAiIik7CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LnRyYW5zYWN0aW9uSWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogInRyYW5zYWN0aW9uSWQgaXMgbWlzc2luZzogc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmJhcElkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBJZCBpcyBtaXNzaW5nOiBzZWxlY3RfMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIGlmICghcHJlc2VudChzZXNzaW9uRGF0YT8uYmFwVXJpKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBVcmkgaXMgbWlzc2luZzogc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmxhdGVzdE1lc3NhZ2VfaWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImxhdGVzdE1lc3NhZ2VfaWQgaXMgbWlzc2luZzogc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmJwcElkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJicHBJZCBpcyBtaXNzaW5nOiBzZWxlY3RfMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIGlmICghcHJlc2VudChzZXNzaW9uRGF0YT8uYnBwVXJpKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJicHBVcmkgaXMgbWlzc2luZzogc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmNhdGFsb2cpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImNhdGFsb2cgaXMgbWlzc2luZzogb25fc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmFjdGlvbl9vcmRlcikpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiYWN0aW9uX29yZGVyIGlzIG1pc3Npbmc6IHNlbGVjdF8xIGhhcyBub3QgY29tcGxldGVkIiB9OwogICAgfQogICAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJSZXF1aXJlbWVudHMgbWV0IiB9OwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDUwMCwgZGVzY3JpcHRpb246IGByZXF1aXJlbWVudHMgZXJyb3I6ICR7ZXJyb3IubWVzc2FnZX1gIH07CiAgfQp9Cg==
+      defaultPayload:
+        context:
+          domain: ONDC:FIS12:PL
+          location:
+            country:
+              code: IND
+            city:
+              code: '*'
+          action: on_select
+          version: 2.3.0
+          bap_id: bap.credit.becknprotocol.io
+          bap_uri: https://bap.credit.becknprotocol.io/
+          bpp_id: bpp.credit.becknprotocol.org
+          bpp_uri: https://bpp.credit.becknprotocol.org
+          transaction_id: 4179de3c-7088-4732-9786-e1fdba540b56
+          message_id: 40dd7354-13ba-58ca-a23c-5b1f921dc9ab
+          timestamp: '2026-11-17T05:31:03.443Z'
+          ttl: PT10M
+        message:
+          order:
+            provider:
+              id: PROVIDER_ID
+              descriptor:
+                images:
+                  - url: https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png
+                    size_type: sm
+                name: ICICI Bank
+                short_desc: ICICI Bank Ltd
+                long_desc: ICICI Bank Ltd, India.
+              tags:
+                - descriptor:
+                    code: CONTACT_INFO
+                    name: Contact Info
+                  list:
+                    - descriptor:
+                        code: GRO_NAME
+                        name: Gro name
+                      value: ICICI
+                    - descriptor:
+                        code: GRO_EMAIL
+                        name: Gro email
+                      value: lifeline@iciciprulife.com
+                    - descriptor:
+                        code: GRO_CONTACT_NUMBER
+                        name: Gro contact number
+                      value: 1860 266 7766
+                    - descriptor:
+                        code: GRO_DESIGNATION
+                        name: Gro Designation
+                      value: Nodal Grievance Redressal Officer
+                    - descriptor:
+                        code: GRO_ADDRESS
+                        name: Gro Address
+                      value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+                    - descriptor:
+                        code: CUSTOMER_SUPPORT_LINK
+                        name: Customer support link
+                      value: https://buy.iciciprulife.com/buy/GrievanceRedStep.htm?execution=e1s1
+                    - descriptor:
+                        code: CUSTOMER_SUPPORT_CONTACT_NUMBER
+                        name: Customer support contact number
+                      value: 1800 INR 1080
+                    - descriptor:
+                        code: CUSTOMER_SUPPORT_EMAIL
+                        name: Customer support email
+                      value: customer.care@icicibank.com
+                - descriptor:
+                    code: LSP_INFO
+                    name: Lsp Info
+                  list:
+                    - descriptor:
+                        code: LSP_NAME
+                        name: Lsp name
+                      value: ICICI_LSP
+                    - descriptor:
+                        code: LSP_EMAIL
+                        name: Lsp email
+                      value: lsp@iciciprulife.com
+                    - descriptor:
+                        code: LSP_CONTACT_NUMBER
+                        name: Lsp contact number
+                      value: 1860 266 7766
+                    - descriptor:
+                        code: LSP_ADDRESS
+                        name: Lsp Address
+                      value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+            items:
+              - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                descriptor:
+                  code: LOAN
+                  name: Personal Loan
+                category_ids:
+                  - '101111'
+                  - '101117'
+                  - '101211'
+                fulfillment_ids:
+                  - F2
+                price:
+                  currency: INR
+                  value: '209558.04'
+                xinput:
+                  head:
+                    descriptor:
+                      name: Journey Offline
+                      code: JOURNEY_OFFLINE
+                  form:
+                    id: F03
+                    mime_type: application/html
+                    url: https://bpp.credit.becknprotocol.org/xinput/formid/F03
+                    resubmit: false
+                    multiple_sumbissions: false
+                  required: true
+                tags:
+                  - descriptor:
+                      code: LOAN_INFO
+                      name: Information
+                    list:
+                      - descriptor:
+                          code: INTEREST_RATE
+                          name: Interest Rate
+                        value: 12 %
+                      - descriptor:
+                          code: TERM
+                          name: Loan Term
+                        value: P6M
+                      - descriptor:
+                          code: INTEREST_RATE_TYPE
+                          name: Interest rate type
+                        value: FIXED
+                      - descriptor:
+                          code: APPLICATION_FEE
+                          name: Application Fees
+                        value: 0 INR
+                      - descriptor:
+                          code: FORECLOSURE_FEE
+                          name: Foreclosure Penalty
+                        value: 0.5 %
+                      - descriptor:
+                          code: INTEREST_RATE_CONVERSION_CHARGE
+                          name: interest rate conversion charges
+                        value: 0 INR
+                      - descriptor:
+                          code: DELAY_PENALTY_FEE
+                          name: Delayed payments penalty
+                        value: 2 %
+                      - descriptor:
+                          code: OTHER_PENALTY_FEE
+                          name: Other Penal Charges
+                        value: 0 %
+                      - descriptor:
+                          code: ANNUAL_PERCENTAGE_RATE
+                          name: Annual Percentage Rate
+                        value: 17.7 %
+                      - descriptor:
+                          code: REPAYMENT_FREQUENCY
+                          name: Repayment Frequency
+                        value: P1M
+                      - descriptor:
+                          code: NUMBER_OF_INSTALLMENTS
+                          name: Number of installments of repayment
+                        value: '6'
+                      - descriptor:
+                          code: TNC_LINK
+                          name: Terms & Conditions
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
+                      - descriptor:
+                          code: COOL_OFF_PERIOD
+                          name: cool off period
+                        value: P3D
+                      - descriptor:
+                          code: INSTALLMENT_AMOUNT
+                          name: Installment amount
+                        value: 34509.67 INR
+                      - descriptor:
+                          code: KFS_LINK
+                          name: Key Facts Statement Link
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
+            quote:
+              id: LOAN_LEAD_ID_OR_SIMILAR
+              price:
+                currency: INR
+                value: '209558.04'
+              breakup:
+                - title: PRINCIPAL_AMOUNT
+                  price:
+                    value: '200000.00'
+                    currency: INR
+                - title: INTEREST_AMOUNT
+                  price:
+                    value: '7058.04'
+                    currency: INR
+                - title: PROCESSING_FEE
+                  price:
+                    value: '2000.00'
+                    currency: INR
+                - title: OTHER_UPFRONT_CHARGES
+                  price:
+                    value: '0.00'
+                    currency: INR
+                - title: INSURANCE_CHARGES
+                  price:
+                    value: '500.00'
+                    currency: INR
+                - title: NET_DISBURSED_AMOUNT
+                  price:
+                    value: '197500.00'
+                    currency: INR
+                - title: OTHER_CHARGES
+                  price:
+                    value: '0.00'
+                    currency: INR
+              ttl: P15D
+            fulfillments:
+              - id: F2
+                type: SEMI_ONLINE
+                stops:
+                  - id: '1'
+                    type: PERSONAL_INFORMATION
+                    instructions:
+                      name: Personal Information
+                      code: COMPLETED
+                  - id: '2'
+                    parent_stop_id: '1'
+                    type: LOAN_OFFER
+                    instructions:
+                      name: Loan Offer
+                      code: IN_PROGRESS
+                  - id: '3'
+                    parent_stop_id: '2'
+                    type: JOURNEY_OFFLINE
+                    instructions:
+                      name: Journey Offline
+                      code: PENDING
+                  - id: '4'
+                    parent_stop_id: '3'
+                    type: KYC
+                    instructions:
+                      name: OFFLINE
+                      code: PENDING
+                  - id: '5'
+                    parent_stop_id: '4'
+                    type: BANK_ACCOUNT_VERIFICATION
+                    instructions:
+                      name: PENNYLESS
+                      code: PENDING
+                  - id: '6'
+                    parent_stop_id: '5'
+                    type: REPAYMENT
+                    instructions:
+                      name: SI
+                      code: PENDING
+                  - id: '7'
+                    parent_stop_id: '6'
+                    type: LOAN_AGREEMENT
+                    instructions:
+                      name: AADHAR ESIGN
+                      code: PENDING
+      saveData:
+        transactionId: $.context.transaction_id
+        latestMessage_id: $.context.message_id
+        latestTimestamp: $.context.timestamp
+        bapId: $.context.bap_id
+        bapUri: $.context.bap_uri
+        bppId: $.context.bpp_id
+        bppUri: $.context.bpp_uri
+        city_code: $.context.location.city.code
+        order_payload: $.message.order
+        form_id: $.message.order.items[0].xinput.form.id
+        journey_offline: $.message.order.items[0].xinput.form.url
+      inputs: {}
+    examples:
+      - name: example for on_select
+        payload:
+          context:
+            domain: ONDC:FIS12:PL
+            location:
+              country:
+                code: IND
+              city:
+                code: '*'
+            action: on_select
+            version: 2.3.0
+            bap_id: bap.credit.becknprotocol.io
+            bap_uri: https://bap.credit.becknprotocol.io/
+            bpp_id: bpp.credit.becknprotocol.org
+            bpp_uri: https://bpp.credit.becknprotocol.org
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
+            message_id: 6d2b1c4e-2f7a-4f3e-9c1a-5e8b7d4a3f21
+            timestamp: '2026-11-17T05:31:03.443Z'
+            ttl: PT10M
+          message:
+            order:
+              provider:
+                id: PROVIDER_ID
+                descriptor:
+                  images:
+                    - url: https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png
+                      size_type: sm
+                  name: ICICI Bank
+                  short_desc: ICICI Bank Ltd
+                  long_desc: ICICI Bank Ltd, India.
+                tags:
+                  - descriptor:
+                      code: CONTACT_INFO
+                      name: Contact Info
+                    list:
+                      - descriptor:
+                          code: GRO_NAME
+                          name: Gro name
+                        value: ICICI
+                      - descriptor:
+                          code: GRO_EMAIL
+                          name: Gro email
+                        value: lifeline@iciciprulife.com
+                      - descriptor:
+                          code: GRO_CONTACT_NUMBER
+                          name: Gro contact number
+                        value: 1860 266 7766
+                      - descriptor:
+                          code: GRO_DESIGNATION
+                          name: Gro Designation
+                        value: Nodal Grievance Redressal Officer
+                      - descriptor:
+                          code: GRO_ADDRESS
+                          name: Gro Address
+                        value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_LINK
+                          name: Customer support link
+                        value: https://buy.iciciprulife.com/buy/GrievanceRedStep.htm?execution=e1s1
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_CONTACT_NUMBER
+                          name: Customer support contact number
+                        value: 1800 INR 1080
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_EMAIL
+                          name: Customer support email
+                        value: customer.care@icicibank.com
+                  - descriptor:
+                      code: LSP_INFO
+                      name: Lsp Info
+                    list:
+                      - descriptor:
+                          code: LSP_NAME
+                          name: Lsp name
+                        value: ICICI_LSP
+                      - descriptor:
+                          code: LSP_EMAIL
+                          name: Lsp email
+                        value: lsp@iciciprulife.com
+                      - descriptor:
+                          code: LSP_CONTACT_NUMBER
+                          name: Lsp contact number
+                        value: 1860 266 7766
+                      - descriptor:
+                          code: LSP_ADDRESS
+                          name: Lsp Address
+                        value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+              items:
+                - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                  descriptor:
+                    code: LOAN
+                    name: Personal Loan
+                  category_ids:
+                    - '101111'
+                    - '101117'
+                    - '101211'
+                  fulfillment_ids:
+                    - F2
+                  price:
+                    currency: INR
+                    value: '209558.04'
+                  xinput:
+                    head:
+                      descriptor:
+                        name: Journey Offline
+                        code: JOURNEY_OFFLINE
+                    form:
+                      id: F03
+                      mime_type: application/html
+                      url: https://bpp.credit.becknprotocol.org/xinput/formid/F03
+                      resubmit: false
+                      multiple_sumbissions: false
+                    required: true
+                  tags:
+                    - descriptor:
+                        code: LOAN_INFO
+                        name: Information
+                      list:
+                        - descriptor:
+                            code: INTEREST_RATE
+                            name: Interest Rate
+                          value: 12 %
+                        - descriptor:
+                            code: TERM
+                            name: Loan Term
+                          value: P6M
+                        - descriptor:
+                            code: INTEREST_RATE_TYPE
+                            name: Interest rate type
+                          value: FIXED
+                        - descriptor:
+                            code: APPLICATION_FEE
+                            name: Application Fees
+                          value: 0 INR
+                        - descriptor:
+                            code: FORECLOSURE_FEE
+                            name: Foreclosure Penalty
+                          value: 0.5 %
+                        - descriptor:
+                            code: INTEREST_RATE_CONVERSION_CHARGE
+                            name: interest rate conversion charges
+                          value: 0 INR
+                        - descriptor:
+                            code: DELAY_PENALTY_FEE
+                            name: Delayed payments penalty
+                          value: 2 %
+                        - descriptor:
+                            code: OTHER_PENALTY_FEE
+                            name: Other Penal Charges
+                          value: 0 %
+                        - descriptor:
+                            code: ANNUAL_PERCENTAGE_RATE
+                            name: Annual Percentage Rate
+                          value: 17.7 %
+                        - descriptor:
+                            code: REPAYMENT_FREQUENCY
+                            name: Repayment Frequency
+                          value: P1M
+                        - descriptor:
+                            code: NUMBER_OF_INSTALLMENTS
+                            name: Number of installments of repayment
+                          value: '6'
+                        - descriptor:
+                            code: TNC_LINK
+                            name: Terms & Conditions
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
+                        - descriptor:
+                            code: COOL_OFF_PERIOD
+                            name: cool off period
+                          value: P3D
+                        - descriptor:
+                            code: INSTALLMENT_AMOUNT
+                            name: Installment amount
+                          value: 34509.67 INR
+                        - descriptor:
+                            code: KFS_LINK
+                            name: Key Facts Statement Link
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
+              quote:
+                id: LOAN_LEAD_ID_OR_SIMILAR
+                price:
+                  currency: INR
+                  value: '209558.04'
+                breakup:
+                  - title: PRINCIPAL_AMOUNT
+                    price:
+                      value: '200000.00'
+                      currency: INR
+                  - title: INTEREST_AMOUNT
+                    price:
+                      value: '7058.04'
+                      currency: INR
+                  - title: PROCESSING_FEE
+                    price:
+                      value: '2000.00'
+                      currency: INR
+                  - title: OTHER_UPFRONT_CHARGES
+                    price:
+                      value: '0.00'
+                      currency: INR
+                  - title: INSURANCE_CHARGES
+                    price:
+                      value: '500.00'
+                      currency: INR
+                  - title: NET_DISBURSED_AMOUNT
+                    price:
+                      value: '197500.00'
+                      currency: INR
+                  - title: OTHER_CHARGES
+                    price:
+                      value: '0.00'
+                      currency: INR
+                ttl: P15D
+              fulfillments:
+                - id: F2
+                  type: SEMI_ONLINE
+                  stops:
+                    - id: '1'
+                      type: PERSONAL_INFORMATION
+                      instructions:
+                        name: Personal Information
+                        code: COMPLETED
+                    - id: '2'
+                      parent_stop_id: '1'
+                      type: LOAN_OFFER
+                      instructions:
+                        name: Loan Offer
+                        code: IN_PROGRESS
+                    - id: '3'
+                      parent_stop_id: '2'
+                      type: JOURNEY_OFFLINE
+                      instructions:
+                        name: Journey Offline
+                        code: PENDING
+                    - id: '4'
+                      parent_stop_id: '3'
+                      type: KYC
+                      instructions:
+                        name: OFFLINE
+                        code: PENDING
+                    - id: '5'
+                      parent_stop_id: '4'
+                      type: BANK_ACCOUNT_VERIFICATION
+                      instructions:
+                        name: PENNYLESS
+                        code: PENDING
+                    - id: '6'
+                      parent_stop_id: '5'
+                      type: REPAYMENT
+                      instructions:
+                        name: SI
+                        code: PENDING
+                    - id: '7'
+                      parent_stop_id: '6'
+                      type: LOAN_AGREEMENT
+                      instructions:
+                        name: AADHAR ESIGN
+                        code: PENDING
+        type: request
+        description: The lender sends the offer and, in the same reply, the link to its own journey (JOURNEY_OFFLINE xinput, mime_type application/html). There is no second select to pick an offer.
+  - api: on_status
+    action_id: on_status_1
+    owner: BPP
+    responseFor: null
+    unsolicited: true
+    description: 'The step fails: the lender sends an unsolicited on_status with the failing step FAILED, fulfillment state REJECTED and error.code 80209 (E-sign failure).'
+    manual: true
+    mock:
+      generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogVGhpcyBmdW5jdGlvbiBhbGxvd3MgY3VzdG9taXphdGlvbiBvZiB0aGUgZGVmYXVsdCBwYXlsb2FkIHVzaW5nIHNlc3Npb24gZGF0YQogKiBmcm9tIHByZXZpb3VzIHN0ZXBzIGFuZCB1c2VyIGlucHV0cy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSBkZWZhdWx0UGF5bG9hZCAtIFRoZSBiYXNlIHBheWxvYWQgb2JqZWN0IHdpdGggY29udGV4dCBhbHJlYWR5IHBvcHVsYXRlZC4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhLnVzZXJfaW5wdXRzIC0gVXNlci1wcm92aWRlZCBpbnB1dCB2YWx1ZXMgZm9yIHRoaXMgc3RlcC4KICogQHBhcmFtIHsqfSBzZXNzaW9uRGF0YS5ba2V5XSAtIEFueSBzYXZlZCBkYXRhIGZyb20gcHJldmlvdXMgc3RlcHMgKGRlZmluZWQgaW4gc2F2ZURhdGEgY29uZmlnKS4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IFRoZSBnZW5lcmF0ZWQgcGF5bG9hZCBvYmplY3QgdG8gYmUgc2VudCBpbiB0aGUgQVBJIHJlcXVlc3QuCiAqLwphc3luYyBmdW5jdGlvbiBnZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICBjb25zdCBvcmRlciA9IHBsQ2xvbmUoZGVmYXVsdFBheWxvYWQubWVzc2FnZS5vcmRlcik7CiAgcGxBcHBseU9yZGVySWRzKG9yZGVyLCBwbFNvdXJjZU9yZGVyKHNlc3Npb25EYXRhKSk7CiAgcGxBcHBseUpvdXJuZXlGb3JtKG9yZGVyLCBwbEZpcnN0KHNlc3Npb25EYXRhPy5mb3JtX2lkKSwgcGxGaXJzdChzZXNzaW9uRGF0YT8uam91cm5leV9zdWJtaXNzaW9uX2lkKSk7CiAgaWYgKG9yZGVyLmNyZWF0ZWRfYXQgIT09IHVuZGVmaW5lZCkgb3JkZXIuY3JlYXRlZF9hdCA9IGN1cnJlbnRUaW1lc3RhbXAoKTsKICBpZiAob3JkZXIudXBkYXRlZF9hdCAhPT0gdW5kZWZpbmVkKSBvcmRlci51cGRhdGVkX2F0ID0gY3VycmVudFRpbWVzdGFtcCgpOwogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2UgPSB7IG9yZGVyIH07CiAgcmV0dXJuIGRlZmF1bHRQYXlsb2FkOwp9Cg==
+      validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSB0YXJnZXRQYXlsb2FkIC0gVGhlIGluY29taW5nIHJlcXVlc3QgcGF5bG9hZCB0byB2YWxpZGF0ZS4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIHRyeSB7CiAgICBjb25zdCB2YWx1ZXNBdCA9IChvYmosIHBhdGgpID0+CiAgICAgIHBhdGguc3BsaXQoIi4iKS5yZWR1Y2UoKGxpc3QsIGtleSkgPT4gbGlzdC5mbGF0TWFwKCh2KSA9PiAoQXJyYXkuaXNBcnJheSh2KSA/IHYgOiBbdl0pKS5tYXAoKHYpID0+IHY/LltrZXldKS5maWx0ZXIoKHYpID0+IHYgIT09IHVuZGVmaW5lZCAmJiB2ICE9PSBudWxsKSwgW29ial0pLmZsYXQoKTsKICAgIGNvbnN0IG9iamVjdHNBdCA9IChvYmosIHBhdGgpID0+IHZhbHVlc0F0KG9iaiwgcGF0aCkuZmlsdGVyKCh2KSA9PiB2ICYmIHR5cGVvZiB2ID09PSAib2JqZWN0IiAmJiAhQXJyYXkuaXNBcnJheSh2KSk7CiAgICBjb25zdCBvYmpzID0gKHYpID0+IChBcnJheS5pc0FycmF5KHYpID8gdi5maWx0ZXIoKHgpID0+IHggJiYgdHlwZW9mIHggPT09ICJvYmplY3QiICYmICFBcnJheS5pc0FycmF5KHgpKSA6IFtdKTsKICAgIGNvbnN0IGNvbnRleHQgPSB0YXJnZXRQYXlsb2FkPy5jb250ZXh0IHx8IHt9OwogICAgY29uc3QgZmlyc3QgPSAodikgPT4gKEFycmF5LmlzQXJyYXkodikgPyB2WzBdIDogdik7CiAgICBmb3IgKGNvbnN0IFtmaWVsZCwga2V5XSBvZiBbWyJ0cmFuc2FjdGlvbl9pZCIsInRyYW5zYWN0aW9uSWQiXSxbImJhcF9pZCIsImJhcElkIl0sWyJiYXBfdXJpIiwiYmFwVXJpIl0sWyJicHBfaWQiLCJicHBJZCJdLFsiYnBwX3VyaSIsImJwcFVyaSJdXSkgewogICAgICBjb25zdCBleHBlY3RlZCA9IGZpcnN0KHNlc3Npb25EYXRhPy5ba2V5XSk7CiAgICAgIGlmIChleHBlY3RlZCAmJiBjb250ZXh0W2ZpZWxkXSAhPT0gZXhwZWN0ZWQpIHsKICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBjb250ZXh0LiR7ZmllbGR9IG11c3QgYmUgJHtleHBlY3RlZH0sIGFzIGluIHRoZSBlYXJsaWVyIGNhbGxzYCB9OwogICAgICB9CiAgICB9CiAgICBjb25zdCBjYXRhbG9nID0gZmlyc3Qoc2Vzc2lvbkRhdGE/LmNhdGFsb2cpOwogICAgaWYgKGNhdGFsb2cpIHsKICAgICAgY29uc3QgcHJvdmlkZXJJZHMgPSB2YWx1ZXNBdChjYXRhbG9nLCAicHJvdmlkZXJzLmlkIik7CiAgICAgIGNvbnN0IGl0ZW1JZHMgPSB2YWx1ZXNBdChjYXRhbG9nLCAicHJvdmlkZXJzLml0ZW1zLmlkIik7CiAgICAgIGZvciAoY29uc3QgaWQgb2YgdmFsdWVzQXQodGFyZ2V0UGF5bG9hZCwgIm1lc3NhZ2Uub3JkZXIucHJvdmlkZXIuaWQiKSkgewogICAgICAgIGlmICghcHJvdmlkZXJJZHMuaW5jbHVkZXMoaWQpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBtZXNzYWdlLm9yZGVyLnByb3ZpZGVyLmlkICR7aWR9IGlzIG5vdCBhIHByb3ZpZGVyIGluIG9uX3NlYXJjaGAgfTsKICAgICAgICB9CiAgICAgIH0KICAgICAgZm9yIChjb25zdCBpZCBvZiB2YWx1ZXNBdCh0YXJnZXRQYXlsb2FkLCAibWVzc2FnZS5vcmRlci5pdGVtcy5pZCIpKSB7CiAgICAgICAgaWYgKCFpdGVtSWRzLmluY2x1ZGVzKGlkKSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgbWVzc2FnZS5vcmRlci5pdGVtcy5pZCAke2lkfSBpcyBub3QgYW4gaXRlbSBpbiBvbl9zZWFyY2hgIH07CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgICBjb25zdCBleHBlY3RlZCA9IFtbIm1lc3NhZ2Uub3JkZXIuZnVsZmlsbG1lbnRzLnR5cGUiLFsiU0VNSV9PTkxJTkUiXSwiZXEiXSxbIm1lc3NhZ2Uub3JkZXIuZnVsZmlsbG1lbnRzLnN0YXRlLmRlc2NyaXB0b3IuY29kZSIsWyJSRUpFQ1RFRCJdLCJlcSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy5kZXNjcmlwdG9yLmNvZGUiLFsiTE9BTiJdLCJlcSJdLFsibWVzc2FnZS5vcmRlci5pdGVtcy54aW5wdXQuZm9ybV9yZXNwb25zZS5zdGF0dXMiLFsiUkVKRUNURUQiXSwiZXEiXSxbImVycm9yLmNvZGUiLFsiODAyMDkiXSwiZXEiXV07CiAgICBmb3IgKGNvbnN0IFtwYXRoLCB3YW50LCBtb2RlXSBvZiBleHBlY3RlZCkgewogICAgICBjb25zdCBnb3QgPSBbLi4ubmV3IFNldCh2YWx1ZXNBdCh0YXJnZXRQYXlsb2FkLCBwYXRoKS5tYXAoU3RyaW5nKSldOwogICAgICBjb25zdCBvayA9IG1vZGUgPT09ICJlcSIgPyBnb3QubGVuZ3RoID09PSB3YW50Lmxlbmd0aCAmJiB3YW50LmV2ZXJ5KCh3KSA9PiBnb3QuaW5jbHVkZXModykpIDogd2FudC5ldmVyeSgodykgPT4gZ290LmluY2x1ZGVzKHcpKTsKICAgICAgaWYgKCFvaykgewogICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7cGF0aH0gbXVzdCBiZSAke3dhbnQuam9pbigiLCAiKX0gaW4gdGhpcyBzdGVwIChnb3QgJHtnb3Quam9pbigiLCAiKSB8fCAibm9uZSJ9KWAgfTsKICAgICAgfQogICAgfQogICAgZm9yIChjb25zdCBbcGFyZW50LCBrZXldIG9mIFtbIm1lc3NhZ2Uub3JkZXIuY2FuY2VsbGF0aW9uX3Rlcm1zLmZ1bGZpbGxtZW50X3N0YXRlLmRlc2NyaXB0b3IiLCJjb2RlIl0sWyJtZXNzYWdlLm9yZGVyLmNhbmNlbGxhdGlvbl90ZXJtcy5jYW5jZWxsYXRpb25fZmVlIiwicGVyY2VudGFnZSJdXSkgewogICAgICBmb3IgKGNvbnN0IG9iaiBvZiBvYmplY3RzQXQodGFyZ2V0UGF5bG9hZCwgcGFyZW50KSkgewogICAgICAgIGlmIChvYmpba2V5XSA9PT0gdW5kZWZpbmVkIHx8IG9ialtrZXldID09PSBudWxsIHx8IG9ialtrZXldID09PSAiIikgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHtwYXJlbnR9LiR7a2V5fSBpcyByZXF1aXJlZGAgfTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIGNvbnN0IHN0ZXBzID0geyJQRVJTT05BTF9JTkZPUk1BVElPTiI6eyJyYW5rIjoxLCJuYW1lcyI6WyJQZXJzb25hbCBJbmZvcm1hdGlvbiJdLCJjb2RlcyI6WyJQRU5ESU5HIiwiQ09NUExFVEVEIl19LCJMT0FOX09GRkVSIjp7InJhbmsiOjIsIm5hbWVzIjpbIkxvYW4gT2ZmZXIiXSwiY29kZXMiOlsiUEVORElORyIsIklOX1BST0dSRVNTIiwiQ09NUExFVEVEIiwiRkFJTEVEIl19LCJTSU5HTEVfUkVESVJFQ1RJT04iOnsicmFuayI6MywibmFtZXMiOlsiU2luZ2xlIFJlZGlyZWN0aW9uIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCJdfSwiSk9VUk5FWV9PRkZMSU5FIjp7InJhbmsiOjMsIm5hbWVzIjpbIkpvdXJuZXkgT2ZmbGluZSJdLCJjb2RlcyI6WyJQRU5ESU5HIiwiSU5fUFJPR1JFU1MiLCJDT01QTEVURUQiXX0sIktZQyI6eyJyYW5rIjo0LCJuYW1lcyI6WyJPRkZMSU5FIiwiQUFESEFSIiwiVktZQyIsIkxJVkVORVNTIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiQkFOS19BQ0NPVU5UX1ZFUklGSUNBVElPTiI6eyJyYW5rIjo1LCJuYW1lcyI6WyJQRU5OWSBEUk9QIiwiUEVOTllMRVNTIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiUkVQQVlNRU5UIjp7InJhbmsiOjYsIm5hbWVzIjpbIlNJIiwiRS1NQU5EQVRFIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfSwiTE9BTl9BR1JFRU1FTlQiOnsicmFuayI6NywibmFtZXMiOlsiQ0xJQ0tXUkFQIiwiQUFESEFSIEVTSUdOIl0sImNvZGVzIjpbIlBFTkRJTkciLCJJTl9QUk9HUkVTUyIsIkNPTVBMRVRFRCIsIkZBSUxFRCJdfX07CiAgICBjb25zdCBmYWlsQ29kZXMgPSB7IktZQyI6IjgwMjA0IiwiQkFOS19BQ0NPVU5UX1ZFUklGSUNBVElPTiI6IjgwMjA2IiwiUkVQQVlNRU5UIjoiODAyMDciLCJMT0FOX0FHUkVFTUVOVCI6IjgwMjA5In07CiAgICBjb25zdCBzdGVwU3RhdHVzID0geyJQRVJTT05BTF9JTkZPUk1BVElPTiI6IkNPTVBMRVRFRCIsIkxPQU5fT0ZGRVIiOiJDT01QTEVURUQiLCJKT1VSTkVZX09GRkxJTkUiOiJJTl9QUk9HUkVTUyIsIktZQyI6IkNPTVBMRVRFRCIsIkJBTktfQUNDT1VOVF9WRVJJRklDQVRJT04iOiJDT01QTEVURUQiLCJSRVBBWU1FTlQiOiJDT01QTEVURUQiLCJMT0FOX0FHUkVFTUVOVCI6IkZBSUxFRCJ9OwogICAgZm9yIChjb25zdCBmdWxmaWxsbWVudCBvZiBvYmplY3RzQXQodGFyZ2V0UGF5bG9hZCwgIm1lc3NhZ2Uub3JkZXIuZnVsZmlsbG1lbnRzIikpIHsKICAgICAgY29uc3Qgc3RvcHMgPSBvYmpzKGZ1bGZpbGxtZW50LnN0b3BzKTsKICAgICAgY29uc3Qgam91cm5leSA9IGZ1bGZpbGxtZW50LnR5cGUgPT09ICJTRU1JX09OTElORSIgPyAiSk9VUk5FWV9PRkZMSU5FIiA6IGZ1bGZpbGxtZW50LnR5cGUgPT09ICJPTkxJTkUiID8gIlNJTkdMRV9SRURJUkVDVElPTiIgOiBudWxsOwogICAgICBmb3IgKGxldCBpID0gMDsgaSA8IHN0b3BzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgY29uc3Qgc3RvcCA9IHN0b3BzW2ldOwogICAgICAgIGNvbnN0IHN0ZXAgPSBzdGVwc1tzdG9wPy50eXBlXTsKICAgICAgICBjb25zdCB3aGVyZSA9IGBmdWxmaWxsbWVudHNbJHtmdWxmaWxsbWVudC5pZH1dLnN0b3BzWyR7c3RvcD8uaWR9XWA7CiAgICAgICAgaWYgKCFzdGVwKSBjb250aW51ZTsKICAgICAgICBpZiAoam91cm5leSAmJiBbIlNJTkdMRV9SRURJUkVDVElPTiIsICJKT1VSTkVZX09GRkxJTkUiXS5pbmNsdWRlcyhzdG9wLnR5cGUpICYmIHN0b3AudHlwZSAhPT0gam91cm5leSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHt3aGVyZX0udHlwZSBtdXN0IGJlICR7am91cm5leX0gZm9yIGEgJHtmdWxmaWxsbWVudC50eXBlfSBmdWxmaWxsbWVudGAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKCFzdGVwLmNvZGVzLmluY2x1ZGVzKHN0b3AuaW5zdHJ1Y3Rpb25zPy5jb2RlKSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHt3aGVyZX0gKCR7c3RvcC50eXBlfSkgaW5zdHJ1Y3Rpb25zLmNvZGUgbXVzdCBiZSBvbmUgb2YgJHtzdGVwLmNvZGVzLmpvaW4oIiwgIil9YCB9OwogICAgICAgIH0KICAgICAgICBpZiAoIXN0ZXAubmFtZXMuaW5jbHVkZXMoc3RvcC5pbnN0cnVjdGlvbnM/Lm5hbWUpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3doZXJlfSAoJHtzdG9wLnR5cGV9KSBpbnN0cnVjdGlvbnMubmFtZSBtdXN0IGJlIG9uZSBvZiAke3N0ZXAubmFtZXMuam9pbigiLCAiKX1gIH07CiAgICAgICAgfQogICAgICAgIGlmIChpID09PSAwICYmIHN0b3AucGFyZW50X3N0b3BfaWQpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7d2hlcmV9IGlzIHRoZSBmaXJzdCBzdGVwIGFuZCBtdXN0IG5vdCBoYXZlIHBhcmVudF9zdG9wX2lkYCB9OwogICAgICAgIH0KICAgICAgICBpZiAoaSA+IDApIHsKICAgICAgICAgIGNvbnN0IHBhcmVudCA9IHN0b3BzW2kgLSAxXTsKICAgICAgICAgIGlmIChTdHJpbmcoc3RvcC5wYXJlbnRfc3RvcF9pZCkgIT09IFN0cmluZyhwYXJlbnQuaWQpKSB7CiAgICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7d2hlcmV9LnBhcmVudF9zdG9wX2lkIG11c3QgcG9pbnQgdG8gdGhlIHN0ZXAganVzdCBiZWZvcmUgaXQgKCR7cGFyZW50LmlkfSlgIH07CiAgICAgICAgICB9CiAgICAgICAgICBpZiAoc3RlcHNbcGFyZW50LnR5cGVdICYmIHN0ZXBzW3BhcmVudC50eXBlXS5yYW5rID49IHN0ZXAucmFuaykgewogICAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke3doZXJlfSAoJHtzdG9wLnR5cGV9KSBtdXN0IGNvbWUgYWZ0ZXIgJHtwYXJlbnQudHlwZX0gaW4gdGhlIHN0ZXAgb3JkZXJgIH07CiAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGlmIChzdGVwU3RhdHVzW3N0b3AudHlwZV0gJiYgc3RvcC5pbnN0cnVjdGlvbnM/LmNvZGUgIT09IHN0ZXBTdGF0dXNbc3RvcC50eXBlXSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgZnVsZmlsbG1lbnRzWyR7ZnVsZmlsbG1lbnQuaWR9XSBzdGVwICR7c3RvcC50eXBlfSBtdXN0IGJlICR7c3RlcFN0YXR1c1tzdG9wLnR5cGVdfSBpbiB0aGlzIHN0ZXBgIH07CiAgICAgICAgfQogICAgICB9CiAgICAgIGNvbnN0IHN0YXRlID0gZnVsZmlsbG1lbnQuc3RhdGU/LmRlc2NyaXB0b3I/LmNvZGU7CiAgICAgIGNvbnN0IGZhaWxlZCA9IHN0b3BzLmZpbmQoKHMpID0+IHM/Lmluc3RydWN0aW9ucz8uY29kZSA9PT0gIkZBSUxFRCIpOwogICAgICBpZiAoZmFpbGVkKSB7CiAgICAgICAgaWYgKHN0YXRlICE9PSAiUkVKRUNURUQiKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBhIEZBSUxFRCBzdGVwIG5lZWRzIGZ1bGZpbGxtZW50IHN0YXRlIFJFSkVDVEVEIChnb3QgJHtzdGF0ZX0pYCB9OwogICAgICAgIH0KICAgICAgICBjb25zdCByZXNwb25zZVN0YXR1cyA9IHZhbHVlc0F0KHRhcmdldFBheWxvYWQsICJtZXNzYWdlLm9yZGVyLml0ZW1zLnhpbnB1dC5mb3JtX3Jlc3BvbnNlLnN0YXR1cyIpOwogICAgICAgIGlmIChyZXNwb25zZVN0YXR1cy5sZW5ndGggJiYgIXJlc3BvbnNlU3RhdHVzLmluY2x1ZGVzKCJSRUpFQ1RFRCIpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJhIEZBSUxFRCBzdGVwIG5lZWRzIHhpbnB1dC5mb3JtX3Jlc3BvbnNlLnN0YXR1cyBSRUpFQ1RFRCIgfTsKICAgICAgICB9CiAgICAgICAgY29uc3QgZXJyb3JDb2RlID0gdGFyZ2V0UGF5bG9hZD8uZXJyb3I/LmNvZGU7CiAgICAgICAgaWYgKCFlcnJvckNvZGUpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYGVycm9yLmNvZGUgaXMgcmVxdWlyZWQgd2hlbiBzdGVwICR7ZmFpbGVkLnR5cGV9IEZBSUxFRGAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKGZhaWxDb2Rlc1tmYWlsZWQudHlwZV0gJiYgU3RyaW5nKGVycm9yQ29kZSkgIT09IGZhaWxDb2Rlc1tmYWlsZWQudHlwZV0pIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYGVycm9yLmNvZGUgbXVzdCBiZSAke2ZhaWxDb2Rlc1tmYWlsZWQudHlwZV19IHdoZW4gc3RlcCAke2ZhaWxlZC50eXBlfSBGQUlMRURgIH07CiAgICAgICAgfQogICAgICB9CiAgICAgIGlmIChzdGF0ZSA9PT0gIlNBTkNUSU9ORUQiIHx8IHN0YXRlID09PSAiRElTQlVSU0VEIikgewogICAgICAgIGNvbnN0IG9wZW4gPSBzdG9wcy5maW5kKChzKSA9PiBzPy5pbnN0cnVjdGlvbnM/LmNvZGUgIT09ICJDT01QTEVURUQiKTsKICAgICAgICBpZiAob3BlbikgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgZXZlcnkgc3RlcCBtdXN0IGJlIENPTVBMRVRFRCB3aGVuIHRoZSBmdWxmaWxsbWVudCBzdGF0ZSBpcyAke3N0YXRlfSAoJHtvcGVuLnR5cGV9IGlzICR7b3Blbi5pbnN0cnVjdGlvbnM/LmNvZGV9KWAgfTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIGZvciAoY29uc3QgcXVvdGUgb2Ygb2JqZWN0c0F0KHRhcmdldFBheWxvYWQsICJtZXNzYWdlLm9yZGVyLnF1b3RlIikpIHsKICAgICAgY29uc3QgaXNOdW1iZXIgPSAodikgPT4gU3RyaW5nKHYpLnRyaW0oKSAhPT0gIiIgJiYgTnVtYmVyLmlzRmluaXRlKE51bWJlcih2KSk7CiAgICAgIGlmIChxdW90ZS5wcmljZT8udmFsdWUgIT09IHVuZGVmaW5lZCAmJiAhaXNOdW1iZXIocXVvdGUucHJpY2UudmFsdWUpKSB7CiAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgcXVvdGUucHJpY2UudmFsdWUgbXVzdCBiZSBhIG51bWJlciAoZ290ICR7cXVvdGUucHJpY2UudmFsdWV9KWAgfTsKICAgICAgfQogICAgICBjb25zdCBicmVha3VwID0ge307CiAgICAgIGZvciAoY29uc3QgbGluZSBvZiBvYmpzKHF1b3RlLmJyZWFrdXApKSB7CiAgICAgICAgaWYgKGxpbmUucHJpY2U/LnZhbHVlICE9PSB1bmRlZmluZWQgJiYgIWlzTnVtYmVyKGxpbmUucHJpY2UudmFsdWUpKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBxdW90ZS5icmVha3VwICR7bGluZS50aXRsZX0gcHJpY2UudmFsdWUgbXVzdCBiZSBhIG51bWJlciAoZ290ICR7bGluZS5wcmljZS52YWx1ZX0pYCB9OwogICAgICAgIH0KICAgICAgICBicmVha3VwW2xpbmUudGl0bGVdID0gTnVtYmVyKGxpbmUucHJpY2U/LnZhbHVlKTsKICAgICAgfQogICAgICBpZiAoWyJQUklOQ0lQQUxfQU1PVU5UIiwgIklOVEVSRVNUX0FNT1VOVCIsICJORVRfRElTQlVSU0VEX0FNT1VOVCJdLmV2ZXJ5KCh0KSA9PiBicmVha3VwW3RdICE9PSB1bmRlZmluZWQpKSB7CiAgICAgICAgY29uc3QgdXBmcm9udCA9IFsiUFJPQ0VTU0lOR19GRUUiLCAiSU5TVVJBTkNFX0NIQVJHRVMiLCAiT1RIRVJfVVBGUk9OVF9DSEFSR0VTIiwgIk9USEVSX0NIQVJHRVMiXS5yZWR1Y2UoKHN1bSwgdCkgPT4gc3VtICsgKGJyZWFrdXBbdF0gfHwgMCksIDApOwogICAgICAgIGNvbnN0IHRvdGFsID0gT2JqZWN0LmVudHJpZXMoYnJlYWt1cCkucmVkdWNlKChzdW0sIFt0LCB2XSkgPT4gKHQgPT09ICJORVRfRElTQlVSU0VEX0FNT1VOVCIgPyBzdW0gOiBzdW0gKyB2KSwgMCk7CiAgICAgICAgaWYgKE1hdGguYWJzKE51bWJlcihxdW90ZS5wcmljZT8udmFsdWUpIC0gdG90YWwpID4gMC4wMSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgcXVvdGUucHJpY2UudmFsdWUgbXVzdCBiZSB0aGUgc3VtIG9mIHRoZSBicmVha3VwIHdpdGhvdXQgTkVUX0RJU0JVUlNFRF9BTU9VTlQgKCR7dG90YWwudG9GaXhlZCgyKX0pYCB9OwogICAgICAgIH0KICAgICAgICBpZiAoTWF0aC5hYnMoYnJlYWt1cC5ORVRfRElTQlVSU0VEX0FNT1VOVCAtIChicmVha3VwLlBSSU5DSVBBTF9BTU9VTlQgLSB1cGZyb250KSkgPiAwLjAxKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBORVRfRElTQlVSU0VEX0FNT1VOVCBtdXN0IGJlIHByaW5jaXBhbCAtIHVwLWZyb250IGNoYXJnZXMgKCR7KGJyZWFrdXAuUFJJTkNJUEFMX0FNT1VOVCAtIHVwZnJvbnQpLnRvRml4ZWQoMil9KWAgfTsKICAgICAgICB9CiAgICAgIH0KICAgIH0KICAgIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiVmFsaWQgcmVxdWVzdCIgfTsKICB9IGNhdGNoIChlcnJvcikgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA1MDAsIGRlc2NyaXB0aW9uOiBgdmFsaWRhdG9yIGVycm9yOiAke2Vycm9yLm1lc3NhZ2V9YCB9OwogIH0KfQo=
+      requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqIAogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiAKICogQHJldHVybnMge09iamVjdH0geyB2YWxpZDogYm9vbGVhbiwgY29kZTogbnVtYmVyLCBkZXNjcmlwdGlvbjogc3RyaW5nIH0KICovCmZ1bmN0aW9uIG1lZXRzUmVxdWlyZW1lbnRzKHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IHByZXNlbnQgPSAodikgPT4gKEFycmF5LmlzQXJyYXkodikgPyB2Lmxlbmd0aCA+IDAgJiYgdlswXSAhPT0gdW5kZWZpbmVkICYmIHZbMF0gIT09IG51bGwgJiYgdlswXSAhPT0gIiIgOiB2ICE9PSB1bmRlZmluZWQgJiYgdiAhPT0gbnVsbCAmJiB2ICE9PSAiIik7CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LnRyYW5zYWN0aW9uSWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogInRyYW5zYWN0aW9uSWQgaXMgbWlzc2luZzogb25fc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmJhcElkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBJZCBpcyBtaXNzaW5nOiBvbl9zZWxlY3RfMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIGlmICghcHJlc2VudChzZXNzaW9uRGF0YT8uYmFwVXJpKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJiYXBVcmkgaXMgbWlzc2luZzogb25fc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmxhdGVzdE1lc3NhZ2VfaWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImxhdGVzdE1lc3NhZ2VfaWQgaXMgbWlzc2luZzogb25fc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmJwcElkKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJicHBJZCBpcyBtaXNzaW5nOiBvbl9zZWxlY3RfMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIGlmICghcHJlc2VudChzZXNzaW9uRGF0YT8uYnBwVXJpKSkgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJicHBVcmkgaXMgbWlzc2luZzogb25fc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmNhdGFsb2cpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImNhdGFsb2cgaXMgbWlzc2luZzogb25fc2VhcmNoXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmZvcm1faWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImZvcm1faWQgaXMgbWlzc2luZzogb25fc2VsZWN0XzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICBpZiAoIXByZXNlbnQoc2Vzc2lvbkRhdGE/LmFjdGlvbl9vcmRlcikgJiYgIXByZXNlbnQoc2Vzc2lvbkRhdGE/Lm9yZGVyX3BheWxvYWQpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImFjdGlvbl9vcmRlciBvciBvcmRlcl9wYXlsb2FkIGlzIG1pc3Npbmc6IHNlbGVjdF8xIGhhcyBub3QgY29tcGxldGVkIiB9OwogICAgfQogICAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJSZXF1aXJlbWVudHMgbWV0IiB9OwogIH0gY2F0Y2ggKGVycm9yKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDUwMCwgZGVzY3JpcHRpb246IGByZXF1aXJlbWVudHMgZXJyb3I6ICR7ZXJyb3IubWVzc2FnZX1gIH07CiAgfQp9Cg==
+      defaultPayload:
+        context:
+          domain: ONDC:FIS12:PL
+          location:
+            country:
+              code: IND
+            city:
+              code: '*'
+          action: on_status
+          version: 2.3.0
+          bap_id: bap.credit.becknprotocol.io
+          bap_uri: https://bap.credit.becknprotocol.io/
+          bpp_id: bpp.credit.becknprotocol.org
+          bpp_uri: https://bpp.credit.becknprotocol.org
+          transaction_id: 4179de3c-7088-4732-9786-e1fdba540b56
+          message_id: 58f5f010-0fad-529e-b1ba-43a3a3fed005
+          timestamp: '2026-11-17T10:00:03.443Z'
+          ttl: PT10M
+        message:
+          order:
+            provider:
+              id: PROVIDER_ID
+              descriptor:
+                images:
+                  - url: https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png
+                    size_type: sm
+                name: ICICI Bank
+                short_desc: ICICI Bank Ltd
+                long_desc: ICICI Bank Ltd, India.
+              tags:
+                - descriptor:
+                    code: CONTACT_INFO
+                    name: Contact Info
+                  list:
+                    - descriptor:
+                        code: GRO_NAME
+                        name: Gro name
+                      value: ICICI
+                    - descriptor:
+                        code: GRO_EMAIL
+                        name: Gro email
+                      value: lifeline@iciciprulife.com
+                    - descriptor:
+                        code: GRO_CONTACT_NUMBER
+                        name: Gro contact number
+                      value: 1860 266 7766
+                    - descriptor:
+                        code: GRO_DESIGNATION
+                        name: Gro Designation
+                      value: Nodal Grievance Redressal Officer
+                    - descriptor:
+                        code: GRO_ADDRESS
+                        name: Gro Address
+                      value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+                    - descriptor:
+                        code: CUSTOMER_SUPPORT_LINK
+                        name: Customer support link
+                      value: https://buy.iciciprulife.com/buy/GrievanceRedStep.htm?execution=e1s1
+                    - descriptor:
+                        code: CUSTOMER_SUPPORT_CONTACT_NUMBER
+                        name: Customer support contact number
+                      value: 1800 INR 1080
+                    - descriptor:
+                        code: CUSTOMER_SUPPORT_EMAIL
+                        name: Customer support email
+                      value: customer.care@icicibank.com
+                - descriptor:
+                    code: LSP_INFO
+                    name: Lsp Info
+                  list:
+                    - descriptor:
+                        code: LSP_NAME
+                        name: Lsp name
+                      value: ICICI_LSP
+                    - descriptor:
+                        code: LSP_EMAIL
+                        name: Lsp email
+                      value: lsp@iciciprulife.com
+                    - descriptor:
+                        code: LSP_CONTACT_NUMBER
+                        name: Lsp contact number
+                      value: 1860 266 7766
+                    - descriptor:
+                        code: LSP_ADDRESS
+                        name: Lsp Address
+                      value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+            items:
+              - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                descriptor:
+                  code: LOAN
+                  name: Personal Loan
+                category_ids:
+                  - '101111'
+                  - '101117'
+                  - '101211'
+                fulfillment_ids:
+                  - F2
+                price:
+                  currency: INR
+                  value: '209558.04'
+                xinput:
+                  form:
+                    id: F03
+                  form_response:
+                    status: REJECTED
+                tags:
+                  - descriptor:
+                      code: LOAN_INFO
+                      name: Information
+                    list:
+                      - descriptor:
+                          code: INTEREST_RATE
+                          name: Interest Rate
+                        value: 12 %
+                      - descriptor:
+                          code: TERM
+                          name: Loan Term
+                        value: P6M
+                      - descriptor:
+                          code: INTEREST_RATE_TYPE
+                          name: Interest rate type
+                        value: FIXED
+                      - descriptor:
+                          code: APPLICATION_FEE
+                          name: Application Fees
+                        value: 0 INR
+                      - descriptor:
+                          code: FORECLOSURE_FEE
+                          name: Foreclosure Penalty
+                        value: 0.5 %
+                      - descriptor:
+                          code: INTEREST_RATE_CONVERSION_CHARGE
+                          name: interest rate conversion charges
+                        value: 0 INR
+                      - descriptor:
+                          code: DELAY_PENALTY_FEE
+                          name: Delayed payments penalty
+                        value: 2 %
+                      - descriptor:
+                          code: OTHER_PENALTY_FEE
+                          name: Other Penal Charges
+                        value: 0 %
+                      - descriptor:
+                          code: ANNUAL_PERCENTAGE_RATE
+                          name: Annual Percentage Rate
+                        value: 17.7 %
+                      - descriptor:
+                          code: REPAYMENT_FREQUENCY
+                          name: Repayment Frequency
+                        value: P1M
+                      - descriptor:
+                          code: NUMBER_OF_INSTALLMENTS
+                          name: Number of installments of repayment
+                        value: '6'
+                      - descriptor:
+                          code: TNC_LINK
+                          name: Terms & Conditions
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
+                      - descriptor:
+                          code: COOL_OFF_PERIOD
+                          name: cool off period
+                        value: P3D
+                      - descriptor:
+                          code: INSTALLMENT_AMOUNT
+                          name: Installment amount
+                        value: 34509.67 INR
+                      - descriptor:
+                          code: KFS_LINK
+                          name: Key Facts Statement Link
+                        value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
+            quote:
+              id: LOAN_LEAD_ID_OR_SIMILAR
+              price:
+                currency: INR
+                value: '209558.04'
+              breakup:
+                - title: PRINCIPAL_AMOUNT
+                  price:
+                    value: '200000.00'
+                    currency: INR
+                - title: INTEREST_AMOUNT
+                  price:
+                    value: '7058.04'
+                    currency: INR
+                - title: PROCESSING_FEE
+                  price:
+                    value: '2000.00'
+                    currency: INR
+                - title: OTHER_UPFRONT_CHARGES
+                  price:
+                    value: '0.00'
+                    currency: INR
+                - title: INSURANCE_CHARGES
+                  price:
+                    value: '500.00'
+                    currency: INR
+                - title: NET_DISBURSED_AMOUNT
+                  price:
+                    value: '197500.00'
+                    currency: INR
+                - title: OTHER_CHARGES
+                  price:
+                    value: '0.00'
+                    currency: INR
+              ttl: P15D
+            fulfillments:
+              - id: F2
+                type: SEMI_ONLINE
+                state:
+                  descriptor:
+                    code: REJECTED
+                stops:
+                  - id: '1'
+                    type: PERSONAL_INFORMATION
+                    instructions:
+                      name: Personal Information
+                      code: COMPLETED
+                  - id: '2'
+                    parent_stop_id: '1'
+                    type: LOAN_OFFER
+                    instructions:
+                      name: Loan Offer
+                      code: COMPLETED
+                  - id: '3'
+                    parent_stop_id: '2'
+                    type: JOURNEY_OFFLINE
+                    instructions:
+                      name: Journey Offline
+                      code: IN_PROGRESS
+                  - id: '4'
+                    parent_stop_id: '3'
+                    type: KYC
+                    instructions:
+                      name: OFFLINE
+                      code: COMPLETED
+                  - id: '5'
+                    parent_stop_id: '4'
+                    type: BANK_ACCOUNT_VERIFICATION
+                    instructions:
+                      name: PENNYLESS
+                      code: COMPLETED
+                  - id: '6'
+                    parent_stop_id: '5'
+                    type: REPAYMENT
+                    instructions:
+                      name: SI
+                      code: COMPLETED
+                  - id: '7'
+                    parent_stop_id: '6'
+                    type: LOAN_AGREEMENT
+                    instructions:
+                      name: AADHAR ESIGN
+                      code: FAILED
+        error:
+          code: '80209'
+          message: 'Loan agreement signing failure - Aadhar eSign: the Aadhaar eSign of the loan agreement failed.'
+      saveData:
+        transactionId: $.context.transaction_id
+        latestMessage_id: $.context.message_id
+        latestTimestamp: $.context.timestamp
+        bapId: $.context.bap_id
+        bapUri: $.context.bap_uri
+        bppId: $.context.bpp_id
+        bppUri: $.context.bpp_uri
+        city_code: $.context.location.city.code
+        latest_order: $.message.order
+      inputs: {}
+    examples:
+      - name: example for on_status
+        payload:
+          context:
+            domain: ONDC:FIS12:PL
+            location:
+              country:
+                code: IND
+              city:
+                code: '*'
+            action: on_status
+            version: 2.3.0
+            bap_id: bap.credit.becknprotocol.io
+            bap_uri: https://bap.credit.becknprotocol.io/
+            bpp_id: bpp.credit.becknprotocol.org
+            bpp_uri: https://bpp.credit.becknprotocol.org
+            transaction_id: a9aaecca-10b7-4d19-b640-b047a7d62196
+            message_id: 58f5f010-0fad-529e-b1ba-43a3a3fed005
+            timestamp: '2026-11-17T10:00:03.443Z'
+            ttl: PT10M
+          message:
+            order:
+              provider:
+                id: PROVIDER_ID
+                descriptor:
+                  images:
+                    - url: https://www.icicibank.com/content/dam/icicibank/india/assets/images/header/logo.png
+                      size_type: sm
+                  name: ICICI Bank
+                  short_desc: ICICI Bank Ltd
+                  long_desc: ICICI Bank Ltd, India.
+                tags:
+                  - descriptor:
+                      code: CONTACT_INFO
+                      name: Contact Info
+                    list:
+                      - descriptor:
+                          code: GRO_NAME
+                          name: Gro name
+                        value: ICICI
+                      - descriptor:
+                          code: GRO_EMAIL
+                          name: Gro email
+                        value: lifeline@iciciprulife.com
+                      - descriptor:
+                          code: GRO_CONTACT_NUMBER
+                          name: Gro contact number
+                        value: 1860 266 7766
+                      - descriptor:
+                          code: GRO_DESIGNATION
+                          name: Gro Designation
+                        value: Nodal Grievance Redressal Officer
+                      - descriptor:
+                          code: GRO_ADDRESS
+                          name: Gro Address
+                        value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_LINK
+                          name: Customer support link
+                        value: https://buy.iciciprulife.com/buy/GrievanceRedStep.htm?execution=e1s1
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_CONTACT_NUMBER
+                          name: Customer support contact number
+                        value: 1800 INR 1080
+                      - descriptor:
+                          code: CUSTOMER_SUPPORT_EMAIL
+                          name: Customer support email
+                        value: customer.care@icicibank.com
+                  - descriptor:
+                      code: LSP_INFO
+                      name: Lsp Info
+                    list:
+                      - descriptor:
+                          code: LSP_NAME
+                          name: Lsp name
+                        value: ICICI_LSP
+                      - descriptor:
+                          code: LSP_EMAIL
+                          name: Lsp email
+                        value: lsp@iciciprulife.com
+                      - descriptor:
+                          code: LSP_CONTACT_NUMBER
+                          name: Lsp contact number
+                        value: 1860 266 7766
+                      - descriptor:
+                          code: LSP_ADDRESS
+                          name: Lsp Address
+                        value: One Indiabulls centre, Tower 1, 18th Floor Jupiter mill compound 841, Senapati Bapat Marg, Elphinstone Road, Mumbai 400013
+              items:
+                - id: ITEM_ID_PERSONAL_LOAN_OFFLINE
+                  descriptor:
+                    code: LOAN
+                    name: Personal Loan
+                  category_ids:
+                    - '101111'
+                    - '101117'
+                    - '101211'
+                  fulfillment_ids:
+                    - F2
+                  price:
+                    currency: INR
+                    value: '209558.04'
+                  xinput:
+                    form:
+                      id: F03
+                    form_response:
+                      status: REJECTED
+                  tags:
+                    - descriptor:
+                        code: LOAN_INFO
+                        name: Information
+                      list:
+                        - descriptor:
+                            code: INTEREST_RATE
+                            name: Interest Rate
+                          value: 12 %
+                        - descriptor:
+                            code: TERM
+                            name: Loan Term
+                          value: P6M
+                        - descriptor:
+                            code: INTEREST_RATE_TYPE
+                            name: Interest rate type
+                          value: FIXED
+                        - descriptor:
+                            code: APPLICATION_FEE
+                            name: Application Fees
+                          value: 0 INR
+                        - descriptor:
+                            code: FORECLOSURE_FEE
+                            name: Foreclosure Penalty
+                          value: 0.5 %
+                        - descriptor:
+                            code: INTEREST_RATE_CONVERSION_CHARGE
+                            name: interest rate conversion charges
+                          value: 0 INR
+                        - descriptor:
+                            code: DELAY_PENALTY_FEE
+                            name: Delayed payments penalty
+                          value: 2 %
+                        - descriptor:
+                            code: OTHER_PENALTY_FEE
+                            name: Other Penal Charges
+                          value: 0 %
+                        - descriptor:
+                            code: ANNUAL_PERCENTAGE_RATE
+                            name: Annual Percentage Rate
+                          value: 17.7 %
+                        - descriptor:
+                            code: REPAYMENT_FREQUENCY
+                            name: Repayment Frequency
+                          value: P1M
+                        - descriptor:
+                            code: NUMBER_OF_INSTALLMENTS
+                            name: Number of installments of repayment
+                          value: '6'
+                        - descriptor:
+                            code: TNC_LINK
+                            name: Terms & Conditions
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/tnc.html
+                        - descriptor:
+                            code: COOL_OFF_PERIOD
+                            name: cool off period
+                          value: P3D
+                        - descriptor:
+                            code: INSTALLMENT_AMOUNT
+                            name: Installment amount
+                          value: 34509.67 INR
+                        - descriptor:
+                            code: KFS_LINK
+                            name: Key Facts Statement Link
+                          value: https://bpp.credit.becknprotocol.org/personal-loan/kfs.html
+              quote:
+                id: LOAN_LEAD_ID_OR_SIMILAR
+                price:
+                  currency: INR
+                  value: '209558.04'
+                breakup:
+                  - title: PRINCIPAL_AMOUNT
+                    price:
+                      value: '200000.00'
+                      currency: INR
+                  - title: INTEREST_AMOUNT
+                    price:
+                      value: '7058.04'
+                      currency: INR
+                  - title: PROCESSING_FEE
+                    price:
+                      value: '2000.00'
+                      currency: INR
+                  - title: OTHER_UPFRONT_CHARGES
+                    price:
+                      value: '0.00'
+                      currency: INR
+                  - title: INSURANCE_CHARGES
+                    price:
+                      value: '500.00'
+                      currency: INR
+                  - title: NET_DISBURSED_AMOUNT
+                    price:
+                      value: '197500.00'
+                      currency: INR
+                  - title: OTHER_CHARGES
+                    price:
+                      value: '0.00'
+                      currency: INR
+                ttl: P15D
+              fulfillments:
+                - id: F2
+                  type: SEMI_ONLINE
+                  state:
+                    descriptor:
+                      code: REJECTED
+                  stops:
+                    - id: '1'
+                      type: PERSONAL_INFORMATION
+                      instructions:
+                        name: Personal Information
+                        code: COMPLETED
+                    - id: '2'
+                      parent_stop_id: '1'
+                      type: LOAN_OFFER
+                      instructions:
+                        name: Loan Offer
+                        code: COMPLETED
+                    - id: '3'
+                      parent_stop_id: '2'
+                      type: JOURNEY_OFFLINE
+                      instructions:
+                        name: Journey Offline
+                        code: IN_PROGRESS
+                    - id: '4'
+                      parent_stop_id: '3'
+                      type: KYC
+                      instructions:
+                        name: OFFLINE
+                        code: COMPLETED
+                    - id: '5'
+                      parent_stop_id: '4'
+                      type: BANK_ACCOUNT_VERIFICATION
+                      instructions:
+                        name: PENNYLESS
+                        code: COMPLETED
+                    - id: '6'
+                      parent_stop_id: '5'
+                      type: REPAYMENT
+                      instructions:
+                        name: SI
+                        code: COMPLETED
+                    - id: '7'
+                      parent_stop_id: '6'
+                      type: LOAN_AGREEMENT
+                      instructions:
+                        name: AADHAR ESIGN
+                        code: FAILED
+          error:
+            code: '80209'
+            message: 'Loan agreement signing failure - Aadhar eSign: the Aadhaar eSign of the loan agreement failed.'
+        type: request
+        description: 'The step fails: the lender sends an unsolicited on_status with the failing step FAILED, fulfillment state REJECTED and error.code 80209 (E-sign failure).'
+  - api: dynamic_form
+    action_id: journey_offline
+    owner: BPP
+    responseFor: null
+    unsolicited: false
+    description: The borrower accepts the offer and goes through the steps on the lender's pages, until one of them fails.
+    mock:
+      generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogVGhpcyBmdW5jdGlvbiBhbGxvd3MgY3VzdG9taXphdGlvbiBvZiB0aGUgZGVmYXVsdCBwYXlsb2FkIHVzaW5nIHNlc3Npb24gZGF0YQogKiBmcm9tIHByZXZpb3VzIHN0ZXBzIGFuZCB1c2VyIGlucHV0cy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSBkZWZhdWx0UGF5bG9hZCAtIFRoZSBiYXNlIHBheWxvYWQgb2JqZWN0IHdpdGggY29udGV4dCBhbHJlYWR5IHBvcHVsYXRlZC4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhLnVzZXJfaW5wdXRzIC0gVXNlci1wcm92aWRlZCBpbnB1dCB2YWx1ZXMgZm9yIHRoaXMgc3RlcC4KICogQHBhcmFtIHsqfSBzZXNzaW9uRGF0YS5ba2V5XSAtIEFueSBzYXZlZCBkYXRhIGZyb20gcHJldmlvdXMgc3RlcHMgKGRlZmluZWQgaW4gc2F2ZURhdGEgY29uZmlnKS4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IFRoZSBnZW5lcmF0ZWQgcGF5bG9hZCBvYmplY3QgdG8gYmUgc2VudCBpbiB0aGUgQVBJIHJlcXVlc3QuCiAqLwphc3luYyBmdW5jdGlvbiBnZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICByZXR1cm4gZGVmYXVsdFBheWxvYWQ7Cn0K
+      validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICogCiAqIEBwYXJhbSB7T2JqZWN0fSB0YXJnZXRQYXlsb2FkIC0gVGhlIGluY29taW5nIHJlcXVlc3QgcGF5bG9hZCB0byB2YWxpZGF0ZS4KICogQHBhcmFtIHtPYmplY3R9IHNlc3Npb25EYXRhIC0gRGF0YSBjb2xsZWN0ZWQgZnJvbSBwcmV2aW91cyB0cmFuc2FjdGlvbiBzdGVwcy4KICogCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIHRyeSB7CiAgICBpZiAoIXRhcmdldFBheWxvYWQgfHwgdGFyZ2V0UGF5bG9hZFsibG9hbkFncmVlbWVudFN0YXR1cyJdICE9PSAiRkFJTEVEIikgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJsb2FuQWdyZWVtZW50U3RhdHVzIG11c3QgYmUgRkFJTEVEIHRvIGZpbmlzaCB0aGUgUGVyc29uYWwgTG9hbiBPZmZsaW5lIEpvdXJuZXkiIH07CiAgICB9CiAgICByZXR1cm4geyB2YWxpZDogdHJ1ZSwgY29kZTogMjAwLCBkZXNjcmlwdGlvbjogIlZhbGlkIHJlcXVlc3QiIH07CiAgfSBjYXRjaCAoZXJyb3IpIHsKICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNTAwLCBkZXNjcmlwdGlvbjogIkludGVybmFsIHZhbGlkYXRpb24gZXJyb3IiIH07CiAgfQp9Cg==
+      requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqIAogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiAKICogQHJldHVybnMge09iamVjdH0geyB2YWxpZDogYm9vbGVhbiwgY29kZTogbnVtYmVyLCBkZXNjcmlwdGlvbjogc3RyaW5nIH0KICovCmZ1bmN0aW9uIG1lZXRzUmVxdWlyZW1lbnRzKHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIHZhciBwaWNrID0gZnVuY3Rpb24gKHZhbCkgeyByZXR1cm4gQXJyYXkuaXNBcnJheSh2YWwpID8gdmFsWzBdIDogdmFsOyB9OwogICAgdmFyIGZvcm1faWRWYWx1ZSA9IHBpY2soc2Vzc2lvbkRhdGEgJiYgc2Vzc2lvbkRhdGEuZm9ybV9pZCk7CiAgICBpZiAoZm9ybV9pZFZhbHVlID09PSB1bmRlZmluZWQgfHwgZm9ybV9pZFZhbHVlID09PSBudWxsIHx8IGZvcm1faWRWYWx1ZSA9PT0gIiIpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiZm9ybV9pZCBpcyBtaXNzaW5nIFx1MjAxNCBvbl9zZWxlY3QgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgICB9CiAgICB2YXIgam91cm5leV9vZmZsaW5lVmFsdWUgPSBwaWNrKHNlc3Npb25EYXRhICYmIHNlc3Npb25EYXRhLmpvdXJuZXlfb2ZmbGluZSk7CiAgICBpZiAoam91cm5leV9vZmZsaW5lVmFsdWUgPT09IHVuZGVmaW5lZCB8fCBqb3VybmV5X29mZmxpbmVWYWx1ZSA9PT0gbnVsbCB8fCBqb3VybmV5X29mZmxpbmVWYWx1ZSA9PT0gIiIpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiam91cm5leV9vZmZsaW5lIGlzIG1pc3NpbmcgXHUyMDE0IG9uX3NlbGVjdCBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICAgIH0KICAgIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiUmVxdWlyZW1lbnRzIG1ldCIgfTsKICB9IGNhdGNoIChlcnJvcikgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA1MDAsIGRlc2NyaXB0aW9uOiAiSW50ZXJuYWwgcmVxdWlyZW1lbnRzIGVycm9yIiB9OwogIH0KfQo=
+      defaultPayload: {}
+      saveData: {}
+      inputs:
+        oldInputs:
+          - name: form_submission_id
+            label: Personal Loan Offline Journey
+            type: MANUAL_DYNAMIC_FORM
+            payloadField: form_submission_id
+            reference: $.reference_data.journey_offline
+      formHtml: PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImVuIj4KCjxoZWFkPgogIDxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KICA8bWV0YSBuYW1lPSJ2aWV3cG9ydCIgY29udGVudD0id2lkdGg9ZGV2aWNlLXdpZHRoLCBpbml0aWFsLXNjYWxlPTEuMCI+CiAgPHRpdGxlPlBlcnNvbmFsIExvYW4gT2ZmbGluZSBKb3VybmV5PC90aXRsZT4KPC9oZWFkPgoKPGJvZHk+CiAgPCEtLSBOT1RFIGZvciBtYWludGFpbmVyczoKICAgICAgIFNhbWUgbGF5b3V0IHJ1bGVzIGFzIHRoZSBCdXNpbmVzcyBMb2FuIHNpbmdsZSByZWRpcmVjdGlvbiBwYWdlOiB0aGUgcGxheWdyb3VuZCdzCiAgICAgICBnZXRCZWF1dGlmdWxGb3JtKCkgcGlja3MgdGhlIGZpcnN0IGZvcm0gZWxlbWVudCB3aXRoIGEgcmVnZXggKHNvIHRoaXMgY29tbWVudCBtdXN0CiAgICAgICBuZXZlciBjb250YWluIGEgZm9ybSB0YWcgaW4gYW5nbGUgYnJhY2tldHMpIGFuZCByZWJ1aWxkcyB0aGUgZm9ybSBmcm9tIGl0cyBkaXJlY3QKICAgICAgIGxhYmVsL3NlbGVjdCBjaGlsZHJlbiwgc28gdGhlIGxheW91dCBiZWxvdyBzdGF5cyBmbGF0LiBFYWNoIHN0ZXAgZXhjZXB0IHRoZSBsYXN0CiAgICAgICBmaXJlcyBpdHMgb25fc3RhdHVzIChtYW51YWw6IHRydWUgaW4gdGhlIGZsb3cpIHRocm91Z2ggZmxvd3MvcHJvY2VlZDsgdGhlIGxhc3Qgc3RlcAogICAgICAgZmlyZXMgaXRzIG9uX3N0YXR1cywgc3VibWl0cyB0aGUgZm9ybSBhbmQgc2VuZHMgdGhlIC9jYWxsYmFjayB0byB0aGUgYnV5ZXIgYXBwLiAtLT4KICA8Zm9ybSBpZD0iam91cm5leV9vZmZsaW5lIiBtZXRob2Q9IlBPU1QiIGFjdGlvbj0iPCU9IGFjdGlvblVybCAlPiI+CiAgICA8bGFiZWwgZm9yPSJsb2FuQWdyZWVtZW50U3RhdHVzIiBpZD0ibG9hbkFncmVlbWVudFN0YXR1c0xhYmVsIj5TdGVwIDEgb2YgMSDigJQgTG9hbiBBZ3JlZW1lbnQgKEFhZGhhYXIgZVNpZ24pIFN0YXR1cyA8c3BhbiBjbGFzcz0icmVxdWlyZWQtaW5kaWNhdG9yIj4qPC9zcGFuPjwvbGFiZWw+CiAgICA8c2VsZWN0IGlkPSJsb2FuQWdyZWVtZW50U3RhdHVzIiBuYW1lPSJsb2FuQWdyZWVtZW50U3RhdHVzIiBkYXRhLXRyaWdnZXI9Im9uX3N0YXR1c18xIiByZXF1aXJlZD4KICAgICAgPG9wdGlvbiB2YWx1ZT0iIj4tLSBTZWxlY3QgU3RhdHVzIC0tPC9vcHRpb24+CiAgICAgIDxvcHRpb24gdmFsdWU9IkZBSUxFRCI+RkFJTEVEPC9vcHRpb24+CiAgICA8L3NlbGVjdD4KCiAgICA8YnV0dG9uIHR5cGU9InN1Ym1pdCIgY2xhc3M9InN1Ym1pdC1idG4iPkNvbXBsZXRlIEpvdXJuZXk8L2J1dHRvbj4KCiAgICA8c2NyaXB0PgogICAgICAoZnVuY3Rpb24gKCkgewogICAgICAgIHZhciBzdWJtaXNzaW9uRGF0YSA9IDwlLSBzdWJtaXNzaW9uRGF0YSAlPjsKCiAgICAgICAgLy8gL2Zvcm1zIGFuZCAvZmxvd3Mgc2hhcmUgdGhlIHNhbWUgbW91bnQgcHJlZml4LCBzbyB0aGUgcHJvY2VlZAogICAgICAgIC8vIGVuZHBvaW50IGlzIGRlcml2ZWQgZnJvbSB0aGlzIHBhZ2UncyBvd24gVVJMLgogICAgICAgIHZhciBiYXNlUGF0aCA9IHdpbmRvdy5sb2NhdGlvbi5wYXRobmFtZS5zcGxpdCgnL2Zvcm1zLycpWzBdOwogICAgICAgIHZhciBwcm9jZWVkVXJsID0gd2luZG93LmxvY2F0aW9uLm9yaWdpbiArIGJhc2VQYXRoICsgJy9mbG93cy9wcm9jZWVkJzsKCiAgICAgICAgLy8gYmFwX3VyaSBpcyBjYXJyaWVkIGFzIGEgcXVlcnkgcGFyYW0gb24gdGhlIGZvcm0gVVJMIChhZGRlZCBieSB0aGUKICAgICAgICAvLyBvbl9zZWxlY3QgZ2VuZXJhdG9yIGZyb20gY29udGV4dC5iYXBfdXJpKS4KICAgICAgICB2YXIgYmFwVXJpID0gbmV3IFVSTFNlYXJjaFBhcmFtcyh3aW5kb3cubG9jYXRpb24uc2VhcmNoKS5nZXQoJ2JhcF91cmknKSB8fCAnJzsKICAgICAgICB2YXIgdHJhbnNhY3Rpb25JZCA9IG5ldyBVUkxTZWFyY2hQYXJhbXMod2luZG93LmxvY2F0aW9uLnNlYXJjaCkuZ2V0KCd0cmFuc2FjdGlvbl9pZCcpIHx8ICcnOwoKICAgICAgICBmdW5jdGlvbiBzdWJtaXRGb3JtKGZvcm0pIHsKICAgICAgICAgIHJldHVybiBmZXRjaChmb3JtLmdldEF0dHJpYnV0ZSgnYWN0aW9uJyksIHsKICAgICAgICAgICAgbWV0aG9kOiAnUE9TVCcsCiAgICAgICAgICAgIGhlYWRlcnM6IHsgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi94LXd3dy1mb3JtLXVybGVuY29kZWQnIH0sCiAgICAgICAgICAgIGJvZHk6IG5ldyBVUkxTZWFyY2hQYXJhbXMobmV3IEZvcm1EYXRhKGZvcm0pKS50b1N0cmluZygpCiAgICAgICAgICB9KS50aGVuKGZ1bmN0aW9uIChyZXMpIHsKICAgICAgICAgICAgaWYgKCFyZXMub2spIHsgdGhyb3cgbmV3IEVycm9yKCdmb3JtIHN1Ym1pdCBmYWlsZWQgd2l0aCBIVFRQICcgKyByZXMuc3RhdHVzKTsgfQogICAgICAgICAgICByZXR1cm4gcmVzLnRleHQoKTsKICAgICAgICAgIH0pOwogICAgICAgIH0KCiAgICAgICAgZnVuY3Rpb24gc2VuZENhbGxiYWNrKCkgewogICAgICAgICAgaWYgKCFiYXBVcmkpIHsKICAgICAgICAgICAgcmV0dXJuIFByb21pc2UucmVqZWN0KAogICAgICAgICAgICAgIG5ldyBFcnJvcignYmFwX3VyaSBtaXNzaW5nIGZyb20gdGhlIGZvcm0gVVJMIOKAlCByZS1jb3B5IGl0IGZyb20gdGhlIG9uX3NlbGVjdCBwYXlsb2FkJykKICAgICAgICAgICAgKTsKICAgICAgICAgIH0KICAgICAgICAgIHJldHVybiBmZXRjaChiYXBVcmkucmVwbGFjZSgvXC8rJC8sICcnKSArICcvY2FsbGJhY2s/dHJhbnNhY3Rpb25faWQ9JyArIHRyYW5zYWN0aW9uSWQsIHsKICAgICAgICAgICAgbWV0aG9kOiAnR0VUJwogICAgICAgICAgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICAgIGlmICghcmVzLm9rKSB7IHRocm93IG5ldyBFcnJvcignY2FsbGJhY2sgZmFpbGVkIHdpdGggSFRUUCAnICsgcmVzLnN0YXR1cyk7IH0KICAgICAgICAgIH0pOwogICAgICAgIH0KCiAgICAgICAgLy8gRWFjaCBvbl9zdGF0dXMgc3RlcCBpcyBtYW51YWw6dHJ1ZSBpbiB0aGUgZmxvdyBjb25maWcg4oCUIGl0IGRpc3BhdGNoZXMKICAgICAgICAvLyBvbmx5IHdoZW4gZmxvd3MvcHJvY2VlZCBjYXJyaWVzIGlucHV0cy5pZCA9PT0gYWN0aW9uX2lkLgogICAgICAgIGZ1bmN0aW9uIHByb2NlZWQoYWN0aW9uSWQpIHsKICAgICAgICAgIHJldHVybiBmZXRjaChwcm9jZWVkVXJsLCB7CiAgICAgICAgICAgIG1ldGhvZDogJ1BPU1QnLAogICAgICAgICAgICBoZWFkZXJzOiB7ICdDb250ZW50LVR5cGUnOiAnYXBwbGljYXRpb24vanNvbicgfSwKICAgICAgICAgICAgYm9keTogSlNPTi5zdHJpbmdpZnkoewogICAgICAgICAgICAgIHRyYW5zYWN0aW9uX2lkOiBzdWJtaXNzaW9uRGF0YS50cmFuc2FjdGlvbl9pZCwKICAgICAgICAgICAgICBzZXNzaW9uX2lkOiBzdWJtaXNzaW9uRGF0YS5zZXNzaW9uX2lkLAogICAgICAgICAgICAgIGlucHV0czogeyBpZDogYWN0aW9uSWQgfQogICAgICAgICAgICB9KQogICAgICAgICAgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgICAgIGlmICghcmVzLm9rKSB7IHRocm93IG5ldyBFcnJvcignYnV5ZXIgYXBwIHJlc3BvbmRlZCB3aXRoIEhUVFAgJyArIHJlcy5zdGF0dXMpOyB9CiAgICAgICAgICB9KTsKICAgICAgICB9CgogICAgICAgIGRvY3VtZW50LmFkZEV2ZW50TGlzdGVuZXIoJ0RPTUNvbnRlbnRMb2FkZWQnLCBmdW5jdGlvbiAoKSB7CiAgICAgICAgICB2YXIgZm9ybSA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdqb3VybmV5X29mZmxpbmUnKSB8fCBkb2N1bWVudC5xdWVyeVNlbGVjdG9yKCdmb3JtJyk7CiAgICAgICAgICBpZiAoIWZvcm0pIHsgcmV0dXJuOyB9CiAgICAgICAgICB2YXIgc3RlcHMgPSBbImxvYW5BZ3JlZW1lbnRTdGF0dXMiXS5tYXAoZnVuY3Rpb24gKGlkKSB7IHJldHVybiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7IH0pOwogICAgICAgICAgdmFyIGxhc3QgPSBzdGVwcy5sZW5ndGggLSAxOwogICAgICAgICAgdmFyIHN1Ym1pdEJ0biA9IGZvcm0ucXVlcnlTZWxlY3RvcignYnV0dG9uW3R5cGU9InN1Ym1pdCJdLCBpbnB1dFt0eXBlPSJzdWJtaXQiXScpOwogICAgICAgICAgaWYgKCFzdWJtaXRCdG4gfHwgc3RlcHMuc29tZShmdW5jdGlvbiAocykgeyByZXR1cm4gIXM7IH0pKSB7IHJldHVybjsgfQogICAgICAgICAgdmFyIGxhc3RTdGVwRG9uZSA9IGZhbHNlOwoKICAgICAgICAgIGZ1bmN0aW9uIGxhYmVsKHNlbCkgewogICAgICAgICAgICByZXR1cm4gZG9jdW1lbnQuZ2V0RWxlbWVudEJ5SWQoc2VsLmlkICsgJ0xhYmVsJykgfHwKICAgICAgICAgICAgICBmb3JtLnF1ZXJ5U2VsZWN0b3IoJ2xhYmVsW2Zvcj0iJyArIHNlbC5pZCArICciXScpOwogICAgICAgICAgfQoKICAgICAgICAgIGZ1bmN0aW9uIHNldE5vdGUoc2VsLCB0ZXh0KSB7CiAgICAgICAgICAgIHZhciBsID0gbGFiZWwoc2VsKTsKICAgICAgICAgICAgaWYgKCFsKSByZXR1cm47CiAgICAgICAgICAgIGlmICghbC5kYXRhc2V0LmJhc2UpIHsgbC5kYXRhc2V0LmJhc2UgPSBsLnRleHRDb250ZW50OyB9CiAgICAgICAgICAgIGwudGV4dENvbnRlbnQgPSBsLmRhdGFzZXQuYmFzZSArICh0ZXh0ID8gJyAnICsgdGV4dCA6ICcnKTsKICAgICAgICAgIH0KCiAgICAgICAgICBmdW5jdGlvbiBzZXRFbmFibGVkKGkpIHsKICAgICAgICAgICAgc3RlcHMuZm9yRWFjaChmdW5jdGlvbiAoc2VsLCBqKSB7IHNlbC5kaXNhYmxlZCA9IGogIT09IGk7IH0pOwogICAgICAgICAgICBzdWJtaXRCdG4uZGlzYWJsZWQgPSBpICE9PSBsYXN0OwogICAgICAgICAgfQoKICAgICAgICAgIC8vIEV2ZXJ5IHN0ZXAgYnV0IHRoZSBsYXN0OiBjaG9vc2luZyB0aGUgc3RhdHVzIGZpcmVzIHRoYXQgc3RlcCdzCiAgICAgICAgICAvLyBvbl9zdGF0dXMsIGxvY2tzIHRoZSBzZWxlY3QgYW5kIHVubG9ja3MgdGhlIG5leHQgb25lLgogICAgICAgICAgc3RlcHMuc2xpY2UoMCwgbGFzdCkuZm9yRWFjaChmdW5jdGlvbiAoc2VsLCBpKSB7CiAgICAgICAgICAgIHNlbC5hZGRFdmVudExpc3RlbmVyKCdjaGFuZ2UnLCBmdW5jdGlvbiAoKSB7CiAgICAgICAgICAgICAgaWYgKCFzZWwudmFsdWUpIHJldHVybjsKICAgICAgICAgICAgICBzZWwuZGlzYWJsZWQgPSB0cnVlOwogICAgICAgICAgICAgIHNldE5vdGUoc2VsLCAn4oCUIG5vdGlmeWluZyBidXllciBhcHDigKYnKTsKICAgICAgICAgICAgICBwcm9jZWVkKHNlbC5nZXRBdHRyaWJ1dGUoJ2RhdGEtdHJpZ2dlcicpKS50aGVuKGZ1bmN0aW9uICgpIHsKICAgICAgICAgICAgICAgIHNldE5vdGUoc2VsLCAn4pyTJyk7CiAgICAgICAgICAgICAgICBzZXRFbmFibGVkKGkgKyAxKTsKICAgICAgICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoZXJyKSB7CiAgICAgICAgICAgICAgICBzZWwudmFsdWUgPSAnJzsKICAgICAgICAgICAgICAgIHNlbC5kaXNhYmxlZCA9IGZhbHNlOwogICAgICAgICAgICAgICAgc2V0Tm90ZShzZWwsICfigJQgZmFpbGVkICgnICsgZXJyLm1lc3NhZ2UgKyAnKSwgcGxlYXNlIHJldHJ5Jyk7CiAgICAgICAgICAgICAgfSk7CiAgICAgICAgICAgIH0pOwogICAgICAgICAgfSk7CgogICAgICAgICAgLy8gTGFzdCBzdGVwOiBvbl9zdGF0dXMg4oaSIGZvcm0gc3VibWl0IOKGkiBjYWxsYmFjayDihpIgc3VjY2VzcyBwYWdlLgogICAgICAgICAgLy8gRWFjaCBwaGFzZSBpcyBtZW1vaXplZCwgc28gYSByZXRyeSBvbmx5IHJlZG9lcyB3aGF0IGhhcyBub3Qgc3VjY2VlZGVkLgogICAgICAgICAgdmFyIHN1Ym1pdHRlZEh0bWwgPSBudWxsOwogICAgICAgICAgZm9ybS5hZGRFdmVudExpc3RlbmVyKCdzdWJtaXQnLCBmdW5jdGlvbiAoZSkgewogICAgICAgICAgICBlLnByZXZlbnREZWZhdWx0KCk7CiAgICAgICAgICAgIHZhciBsYXN0U2VsID0gc3RlcHNbbGFzdF07CiAgICAgICAgICAgIGlmICghbGFzdFNlbC52YWx1ZSkgewogICAgICAgICAgICAgIHNldE5vdGUobGFzdFNlbCwgJ+KAlCBwbGVhc2Ugc2VsZWN0IGEgc3RhdHVzJyk7CiAgICAgICAgICAgICAgcmV0dXJuOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHN1Ym1pdEJ0bi5kaXNhYmxlZCA9IHRydWU7CiAgICAgICAgICAgIHNldE5vdGUobGFzdFNlbCwgJ+KAlCBub3RpZnlpbmcgYnV5ZXIgYXBw4oCmJyk7CiAgICAgICAgICAgIChsYXN0U3RlcERvbmUgPyBQcm9taXNlLnJlc29sdmUoKSA6IHByb2NlZWQobGFzdFNlbC5nZXRBdHRyaWJ1dGUoJ2RhdGEtdHJpZ2dlcicpKSkudGhlbihmdW5jdGlvbiAoKSB7CiAgICAgICAgICAgICAgbGFzdFN0ZXBEb25lID0gdHJ1ZTsKICAgICAgICAgICAgICBzZXROb3RlKGxhc3RTZWwsICfinJMgc3VibWl0dGluZ+KApicpOwogICAgICAgICAgICAgIHJldHVybiBzdWJtaXR0ZWRIdG1sICE9PSBudWxsID8gc3VibWl0dGVkSHRtbCA6IHN1Ym1pdEZvcm0oZm9ybSk7CiAgICAgICAgICAgIH0pLnRoZW4oZnVuY3Rpb24gKGh0bWwpIHsKICAgICAgICAgICAgICBzdWJtaXR0ZWRIdG1sID0gaHRtbDsKICAgICAgICAgICAgICBzZXROb3RlKGxhc3RTZWwsICfinJMgbm90aWZ5aW5nIGNvbXBsZXRpb27igKYnKTsKICAgICAgICAgICAgICByZXR1cm4gc2VuZENhbGxiYWNrKCk7CiAgICAgICAgICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICAgICAgICAgIGRvY3VtZW50Lm9wZW4oKTsKICAgICAgICAgICAgICBkb2N1bWVudC53cml0ZShzdWJtaXR0ZWRIdG1sKTsKICAgICAgICAgICAgICBkb2N1bWVudC5jbG9zZSgpOwogICAgICAgICAgICB9KS5jYXRjaChmdW5jdGlvbiAoZXJyKSB7CiAgICAgICAgICAgICAgc3VibWl0QnRuLmRpc2FibGVkID0gZmFsc2U7CiAgICAgICAgICAgICAgc2V0Tm90ZShsYXN0U2VsLCAn4oCUIGZhaWxlZCAoJyArIGVyci5tZXNzYWdlICsgJyksIHBsZWFzZSByZXRyeScpOwogICAgICAgICAgICB9KTsKICAgICAgICAgIH0pOwoKICAgICAgICAgIHNldEVuYWJsZWQoMCk7CiAgICAgICAgfSk7CiAgICAgIH0pKCk7CiAgICA8L3NjcmlwdD4KICA8L2Zvcm0+CjwvYm9keT4KCjwvaHRtbD4K
+    examples:
+      - name: example for dynamic_form
+        payload:
+          loanAgreementStatus: FAILED
+        type: request
+        description: The borrower accepts the offer and goes through the steps on the lender's pages, until one of them fails.
+transaction_history: []
+validationLib: ''
+helperLib: LyoKCUN1c3RvbSBoZWxwZXIgZnVuY3Rpb25zIGF2YWlsYWJsZSBpbiBhbGwgbW9jayBnZW5lcmF0aW9uIGZ1bmN0aW9ucy4KCXRoZXNlIGFyZSBhcHBlbmRlZCBiZWxvdyB0aGUgZ2VuZXJhdGUgZnVuY3Rpb24gZm9yIGVhY2ggc3RlcC4KKi8KCmNvbnN0IGNyZWF0ZUZvcm1VUkwgPSAoZG9tYWluLGZvcm1JZCwgc2Vzc2lvbkRhdGEpID0+IHsKCWNvbnN0IGJhc2VVUkwgPSBzZXNzaW9uRGF0YS5tb2NrQmFzZVVybDsKCWNvbnN0IHRyYW5zYWN0aW9uSWQgPSBzZXNzaW9uRGF0YS50cmFuc2FjdGlvbklkWzBdOwoJY29uc3Qgc2Vzc2lvbklkID0gc2Vzc2lvbkRhdGEuc2Vzc2lvbklkOwoJcmV0dXJuIGAke2Jhc2VVUkx9L2Zvcm1zLyR7ZG9tYWlufS8ke2Zvcm1JZH0vP3RyYW5zYWN0aW9uX2lkPSR7dHJhbnNhY3Rpb25JZH0mc2Vzc2lvbl9pZD0ke3Nlc3Npb25JZH1gOwp9CgovLyBHZW5lcmF0ZXMgYSBVVUlEIHY0CmZ1bmN0aW9uIHV1aWR2NCgpIHsKCXJldHVybiAneHh4eHh4eHgteHh4eC00eHh4LXl4eHgteHh4eHh4eHh4eHh4Jy5yZXBsYWNlKC9beHldL2csIGZ1bmN0aW9uIChjKSB7CgkgIGNvbnN0IHIgPSBNYXRoLnJhbmRvbSgpICogMTYgfCAwOwoJICBjb25zdCB2ID0gYyA9PT0gJ3gnID8gciA6IChyICYgMHgzIHwgMHg4KTsKCSAgcmV0dXJuIHYudG9TdHJpbmcoMTYpOwoJfSk7Cn0KCi8vIEdlbmVyYXRlIGEgNiBkaWdpdCBzdHJpbmcgSUQKZnVuY3Rpb24gZ2VuZXJhdGU2RGlnaXRJZCgpIHsKCXJldHVybiBNYXRoLmZsb29yKDEwMDAwMCArIE1hdGgucmFuZG9tKCkgKiA5MDAwMDApLnRvU3RyaW5nKCk7Cn0KCi8vIFJldHVybnMgdGhlIGN1cnJlbnQgSVNPIHRpbWVzdGFtcApmdW5jdGlvbiBjdXJyZW50VGltZXN0YW1wKCkgewoJcmV0dXJuIG5ldyBEYXRlKCkudG9JU09TdHJpbmcoKTsKfQoKLy8gQ29udmVydHMgSVNPIDg2MDEgZHVyYXRpb24gc3RyaW5nIHRvIHRvdGFsIHNlY29uZHMKY29uc3QgaXNvRHVyVG9TZWMgPSAoZHVyYXRpb24pID0+IHsKICBjb25zdCBkdXJSRSA9IC9QKChkKylZKT8oKGQrKU0pPygoZCspVyk/KChkKylEKT9UPygoZCspSCk/KChkKylNKT8oKGQrKVMpPy87CiAgY29uc3QgcyA9IGR1clJFLmV4ZWMoZHVyYXRpb24pOwogIGlmICghcykgcmV0dXJuIDA7CgogIHJldHVybiAoTnVtYmVyKHM/LlsyXSkgfHwgMCkgKiAzMTUzNjAwMCArCgkoTnVtYmVyKHM/Lls0XSkgfHwgMCkgKiAyNjI4Mjg4ICsKCShOdW1iZXIocz8uWzZdKSB8fCAwKSAqIDYwNDgwMCArCgkoTnVtYmVyKHM/Lls4XSkgfHwgMCkgKiA4NjQwMCArCgkoTnVtYmVyKHM/LlsxMF0pIHx8IDApICogMzYwMCArCgkoTnVtYmVyKHM/LlsxMl0pIHx8IDApICogNjAgKwoJKE51bWJlcihzPy5bMTRdKSB8fCAwKTsKfTsKCmNvbnN0IHNldENpdHlGcm9tSW5wdXRzID0gKHBheWxvYWQsIGlucHV0cykgPT4gewoJaWYgKCFpbnB1dHMpIHJldHVybiAiKiI7CglsZXQgdmVyc2lvbiA9IHBheWxvYWQuY29udGV4dC52ZXJzaW9uIHx8IHBheWxvYWQuY29udGV4dC5jb3JlX3ZlcnNpb24gfHwgIjIuMC4wIjsKCWlmICh2ZXJzaW9uLnN0YXJ0c1dpdGgoIjEiKSkgewoJCXBheWxvYWQuY29udGV4dC5jaXR5ID0gaW5wdXRzLmNpdHlfY29kZSA/PyAiKiI7Cgl9IGVsc2UgewoJCXBheWxvYWQuY29udGV4dC5sb2NhdGlvbi5jaXR5LmNvZGUgPSBpbnB1dHMuY2l0eV9jb2RlID8/ICIqIjsKCX0KfQoKY29uc3QgUExfRE9NQUlOID0gIk9OREM6RklTMTI6UEwiOwoKLy8gRGVlcCBjb3B5IG9mIGEgSlNPTiB2YWx1ZQpjb25zdCBwbENsb25lID0gKHZhbHVlKSA9PiAodmFsdWUgPT09IHVuZGVmaW5lZCA/IHVuZGVmaW5lZCA6IEpTT04ucGFyc2UoSlNPTi5zdHJpbmdpZnkodmFsdWUpKSk7CgovLyBGaXJzdCB2YWx1ZSBvZiBhIHNlc3Npb24gYXJyYXkKY29uc3QgcGxGaXJzdCA9ICh2YWx1ZSkgPT4gKEFycmF5LmlzQXJyYXkodmFsdWUpID8gdmFsdWVbMF0gOiB2YWx1ZSk7CgovLyBVUkwgb2YgYSBtb2NrIGZvcm0gc3RlcCwgd2l0aCBiYXBfdXJpIGZvciB0aGUgY2FsbGJhY2sKZnVuY3Rpb24gcGxGb3JtVXJsKGZvcm1BY3Rpb25JZCwgc2Vzc2lvbkRhdGEsIGRlZmF1bHRQYXlsb2FkKSB7CglyZXR1cm4gKAoJCWNyZWF0ZUZvcm1VUkwoUExfRE9NQUlOLCBmb3JtQWN0aW9uSWQsIHNlc3Npb25EYXRhKSArCgkJIiZiYXBfdXJpPSIgKwoJCWVuY29kZVVSSUNvbXBvbmVudChkZWZhdWx0UGF5bG9hZD8uY29udGV4dD8uYmFwX3VyaSB8fCAiIikKCSk7Cn0KCi8vIENvcGllcyBwcm92aWRlciwgaXRlbSBhbmQgZnVsZmlsbG1lbnQgaWRzIGZyb20gYW4gZWFybGllciBvcmRlcgpmdW5jdGlvbiBwbEFwcGx5T3JkZXJJZHMob3JkZXIsIHNvdXJjZU9yZGVyKSB7CglpZiAoIW9yZGVyIHx8ICFzb3VyY2VPcmRlcikgcmV0dXJuIG9yZGVyOwoJaWYgKG9yZGVyLnByb3ZpZGVyICYmIHNvdXJjZU9yZGVyLnByb3ZpZGVyPy5pZCkgewoJCW9yZGVyLnByb3ZpZGVyLmlkID0gc291cmNlT3JkZXIucHJvdmlkZXIuaWQ7Cgl9Cgljb25zdCBzb3VyY2VJdGVtID0gc291cmNlT3JkZXIuaXRlbXM/LlswXTsKCWlmIChzb3VyY2VJdGVtPy5pZCAmJiBvcmRlci5pdGVtcz8uWzBdKSB7CgkJb3JkZXIuaXRlbXNbMF0uaWQgPSBzb3VyY2VJdGVtLmlkOwoJfQoJY29uc3Qgc291cmNlRnVsZmlsbG1lbnQgPSBzb3VyY2VPcmRlci5mdWxmaWxsbWVudHM/LlswXTsKCWlmIChzb3VyY2VGdWxmaWxsbWVudD8uaWQpIHsKCQlpZiAob3JkZXIuZnVsZmlsbG1lbnRzPy5bMF0pIG9yZGVyLmZ1bGZpbGxtZW50c1swXS5pZCA9IHNvdXJjZUZ1bGZpbGxtZW50LmlkOwoJCWlmIChvcmRlci5pdGVtcz8uWzBdPy5mdWxmaWxsbWVudF9pZHMpIG9yZGVyLml0ZW1zWzBdLmZ1bGZpbGxtZW50X2lkcyA9IFtzb3VyY2VGdWxmaWxsbWVudC5pZF07Cgl9CglyZXR1cm4gb3JkZXI7Cn0KCi8vIFNldHMgdGhlIGpvdXJuZXkgZm9ybSBpZCBhbmQgc3VibWlzc2lvbiBpZApmdW5jdGlvbiBwbEFwcGx5Sm91cm5leUZvcm0ob3JkZXIsIGZvcm1JZCwgc3VibWlzc2lvbklkKSB7Cgljb25zdCB4aW5wdXQgPSBvcmRlcj8uaXRlbXM/LlswXT8ueGlucHV0OwoJaWYgKCF4aW5wdXQpIHJldHVybiBvcmRlcjsKCWlmIChmb3JtSWQgJiYgeGlucHV0LmZvcm0pIHhpbnB1dC5mb3JtLmlkID0gZm9ybUlkOwoJaWYgKHN1Ym1pc3Npb25JZCAmJiB4aW5wdXQuZm9ybV9yZXNwb25zZSAmJiB4aW5wdXQuZm9ybV9yZXNwb25zZS5zdWJtaXNzaW9uX2lkICE9PSB1bmRlZmluZWQpIHsKCQl4aW5wdXQuZm9ybV9yZXNwb25zZS5zdWJtaXNzaW9uX2lkID0gc3VibWlzc2lvbklkOwoJfQoJcmV0dXJuIG9yZGVyOwp9CgovLyBTZXRzIHRoZSBvcmRlciBpZCwgY3JlYXRlZF9hdCBhbmQgdXBkYXRlZF9hdApmdW5jdGlvbiBwbEFwcGx5T3JkZXJNZXRhKG9yZGVyLCBzZXNzaW9uRGF0YSkgewoJaWYgKCFvcmRlcikgcmV0dXJuIG9yZGVyOwoJY29uc3Qgb3JkZXJJZCA9IHBsRmlyc3Qoc2Vzc2lvbkRhdGE/Lm9uX2NvbmZpcm1fb3JkZXJJZCk7CglpZiAob3JkZXJJZCAmJiBvcmRlci5pZCAhPT0gdW5kZWZpbmVkKSBvcmRlci5pZCA9IFN0cmluZyhvcmRlcklkKTsKCWNvbnN0IGNvbmZpcm1lZCA9IHBsRmlyc3Qoc2Vzc2lvbkRhdGE/Lm9uX2NvbmZpcm1fb3JkZXIpOwoJaWYgKG9yZGVyLmNyZWF0ZWRfYXQgIT09IHVuZGVmaW5lZCkgb3JkZXIuY3JlYXRlZF9hdCA9IGNvbmZpcm1lZD8uY3JlYXRlZF9hdCB8fCBjdXJyZW50VGltZXN0YW1wKCk7CglpZiAob3JkZXIudXBkYXRlZF9hdCAhPT0gdW5kZWZpbmVkKSBvcmRlci51cGRhdGVkX2F0ID0gY3VycmVudFRpbWVzdGFtcCgpOwoJcmV0dXJuIG9yZGVyOwp9CgovLyBGaW5kcyBhbiBpdGVtIGFuZCBpdHMgcHJvdmlkZXIgaW4gdGhlIHNhdmVkIGNhdGFsb2cKZnVuY3Rpb24gcGxGaW5kQ2F0YWxvZ0l0ZW0oc2Vzc2lvbkRhdGEsIGl0ZW1JZCkgewoJY29uc3QgY2F0YWxvZyA9IHBsRmlyc3Qoc2Vzc2lvbkRhdGE/LmNhdGFsb2cpOwoJZm9yIChjb25zdCBwcm92aWRlciBvZiBjYXRhbG9nPy5wcm92aWRlcnMgfHwgW10pIHsKCQljb25zdCBpdGVtID0gKHByb3ZpZGVyLml0ZW1zIHx8IFtdKS5maW5kKChpKSA9PiBpLmlkID09PSBpdGVtSWQpOwoJCWlmIChpdGVtKSByZXR1cm4geyBwcm92aWRlciwgaXRlbSB9OwoJfQoJcmV0dXJuIHsgcHJvdmlkZXI6IHVuZGVmaW5lZCwgaXRlbTogdW5kZWZpbmVkIH07Cn0KCi8vIFRoZSBlYXJsaWVyIG9yZGVyIHRvIHRha2UgaWRzIGZyb20KZnVuY3Rpb24gcGxTb3VyY2VPcmRlcihzZXNzaW9uRGF0YSkgewoJcmV0dXJuIHBsRmlyc3Qoc2Vzc2lvbkRhdGE/LmFjdGlvbl9vcmRlcikgfHwgcGxGaXJzdChzZXNzaW9uRGF0YT8ub3JkZXJfcGF5bG9hZCk7Cn0KCi8vIFNldHMgYW4gaW5saW5lIGZvcm0gdmFsdWUgYXMgeyB2YWx1ZSB9CmZ1bmN0aW9uIHBsU2V0Rm9ybVZhbHVlKGRhdGEsIGtleSwgdmFsdWUpIHsKCWNvbnN0IGNlbGwgPSBkYXRhW2tleV07CglpZiAoY2VsbCAmJiB0eXBlb2YgY2VsbCA9PT0gIm9iamVjdCIgJiYgIUFycmF5LmlzQXJyYXkoY2VsbCkpIHsKCQlpZiAodHlwZW9mIGNlbGwudmFsdWUgPT09ICJib29sZWFuIikgewoJCQljZWxsLnZhbHVlID0gdmFsdWUgPT09IHRydWUgfHwgdmFsdWUgPT09ICJ0cnVlIiB8fCB2YWx1ZSA9PT0gIm9uIjsKCQl9IGVsc2UgewoJCQljZWxsLnZhbHVlID0gU3RyaW5nKHZhbHVlKTsKCQl9Cgl9IGVsc2UgewoJCWRhdGFba2V5XSA9IHsgdmFsdWU6IFN0cmluZyh2YWx1ZSkgfTsKCX0KCXJldHVybiBkYXRhOwp9CgovLyBLZWVwcyB0aGUgdGVtcGxhdGUgZnVsZmlsbG1lbnQgd2hlbiB0aGUgaXRlbSBvZmZlcnMgaXQKZnVuY3Rpb24gcGxQaWNrRnVsZmlsbG1lbnQoaXRlbSwgdGVtcGxhdGVJZCkgewoJY29uc3QgaWRzID0gaXRlbT8uZnVsZmlsbG1lbnRfaWRzIHx8IFtdOwoJaWYgKHRlbXBsYXRlSWQgJiYgaWRzLmluY2x1ZGVzKHRlbXBsYXRlSWQpKSByZXR1cm4gdGVtcGxhdGVJZDsKCXJldHVybiBpZHNbMF0gfHwgdGVtcGxhdGVJZDsKfQo=
