@@ -138,5 +138,53 @@ flows:
     description: Covers the end-to-end prepaid fashion order journey from item selection and buyer/seller initialization through payment confirmation, order acceptance, and real-time shipment tracking, culminating in final delivery status updates.
     config:
       $ref: ./FASHION/Order_to_confirm_to_fulfillment__Prepaid_with_IGM(v-2.0.0).yaml
-    
-    
+
+  # _______________IGM seller-raised _______________
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_igm_1.0.0_Seller_Raised
+    usecase: FASHION
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 1.0.0 issue (source type SELLER) against the buyer app (BAP) for a settlement shortfall. The buyer app acknowledges and resolves it, and the seller app closes the issue. Same steps as the IGM 1.0.0 flow with the seller app as the complainant.
+    config:
+      $ref: ./FASHION/Order_to_confirm_to_fulfillment__Prepaid_with_igm_1.0.0_Seller_Raised.yaml
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised(v-2.0.0)
+    usecase: FASHION
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The buyer app asks for more information, proposes resolution options, and resolves the issue once the seller app accepts one; the seller app then closes it. Same steps as the IGM 2.0.0 flow with the seller app as the complainant.
+    config:
+      $ref: ./FASHION/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised(v-2.0.0).yaml
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised_No_Action(v-2.0.0)
+    usecase: FASHION
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The buyer app finds the payout correct and proposes NO_ACTION, which the seller app accepts before closing the issue. Same steps as the IGM 2.0.0 No Action flow with the seller app as the complainant.
+    config:
+      $ref: ./FASHION/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised_No_Action(v-2.0.0).yaml
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised_Rejection(v-2.0.0)
+    usecase: FASHION
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The seller app rejects the first resolution, escalates after the second, accepts the grievance officer's resolution and closes the issue. Same steps as the IGM 2.0.0 Rejection flow with the seller app as the complainant.
+    config:
+      $ref: ./FASHION/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised_Rejection(v-2.0.0).yaml
