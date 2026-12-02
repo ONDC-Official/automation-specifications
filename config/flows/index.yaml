@@ -218,3 +218,53 @@ flows:
     description: A buyer browses an F&B catalog, selects items, and schedules delivery within a preferred time slot before confirming the order; the platform then tracks the complete fulfillment lifecycle through successive status transitions covering order acceptance, preparation, dispatch, out-for-delivery, and final doorstep delivery within the committed slot.
     config:
       $ref: ./F&B/INCREMENTAL_CATALOG_PULL.yaml
+
+  # _______________IGM seller-raised _______________
+
+  - type: playground
+    id: DELIVERY_FLOW_WITH_IGM_Seller_Raised(v-1.0.0)
+    usecase: F&B
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 1.0.0 issue (source type SELLER) against the buyer app (BAP) for a settlement shortfall. The buyer app acknowledges and resolves it, and the seller app closes the issue. Same steps as the IGM 1.0.0 flow with the seller app as the complainant.
+    config:
+      $ref: ./F&B/DELIVERY_FLOW_WITH_IGM_Seller_Raised_v-1_0_0_.yaml
+
+  - type: playground
+    id: DELIVERY_FLOW_WITH_IGM_Seller_Raised(v-2.0.0)
+    usecase: F&B
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The buyer app asks for more information, proposes resolution options, and resolves the issue once the seller app accepts one; the seller app then closes it. Same steps as the IGM 2.0.0 flow with the seller app as the complainant.
+    config:
+      $ref: ./F&B/DELIVERY_FLOW_WITH_IGM_Seller_Raised_v-2_0_0_.yaml
+
+  - type: playground
+    id: DELIVERY_FLOW_WITH_IGM_Seller_Raised_No_Action(v-2.0.0)
+    usecase: F&B
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The buyer app finds the payout correct and proposes NO_ACTION, which the seller app accepts before closing the issue. Same steps as the IGM 2.0.0 No Action flow with the seller app as the complainant.
+    config:
+      $ref: ./F&B/DELIVERY_FLOW_WITH_IGM_Seller_Raised_No_Action_v-2_0_0_.yaml
+
+  - type: playground
+    id: DELIVERY_FLOW_WITH_IGM_Seller_Raised_Rejection(v-2.0.0)
+    usecase: F&B
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The seller app rejects the first resolution, escalates after the second, accepts the grievance officer's resolution and closes the issue. Same steps as the IGM 2.0.0 Rejection flow with the seller app as the complainant.
+    config:
+      $ref: ./F&B/DELIVERY_FLOW_WITH_IGM_Seller_Raised_Rejection_v-2_0_0_.yaml
