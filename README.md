@@ -1,6 +1,6 @@
 # ONDC:LOG10 — version 1.2.0
 
-**Branch:** `draft-logistics-1.2.0`  
+**Branch:** `draft-LOG10-1.2.0`  
 **Use Cases:** Logistics (ONDC:LOG10)
 
 ---
