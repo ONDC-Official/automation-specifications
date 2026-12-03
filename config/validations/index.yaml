@@ -1594,7 +1594,7 @@ _TESTS_:
                 - ^[0-9a-zA-Z\_\-]{1,36}$
               _RETURN_: attr are present
             - _NAME_: FULFILLMENTS_STATE_DESCRIPTOR_CODE
-              attr: $.message.order.fulfillments[*].state.descriptor.code
+              attr: $.message.order.fulfillments[?(@.type!='Return')].state.descriptor.code
               var_enum:
                 - Pending
                 - Packed
@@ -1606,6 +1606,18 @@ _TESTS_:
                 - RTO-Initiated
                 - RTO-Disposed
                 - RTO-Delivered
+              _RETURN_: attr all in var_enum
+            - _NAME_: FULFILLMENTS_RETURN_STATE_DESCRIPTOR_CODE
+              _CONTINUE_: "!(attr are present)"
+              attr: $.message.order.fulfillments[?(@.type=='Return')].state.descriptor.code
+              var_enum:
+                - Return_Initiated
+                - Return_Approved
+                - Return_Pick_Failed
+                - Return_Picked
+                - Return_Delivered
+                - Return_Rejected
+                - Liquidated
               _RETURN_: attr all in var_enum
             - _NAME_: FULFILLMENTS_TYPE
               var_enum:
