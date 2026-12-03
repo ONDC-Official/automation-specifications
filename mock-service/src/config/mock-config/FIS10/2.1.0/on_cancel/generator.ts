@@ -56,7 +56,6 @@ export async function onCancelDefaultGenerator(existingPayload: any, sessionData
             {
               contact: { phone: `999988886${7 + i}`, email: `receiver${i + 1}@test.com` },
               person: { name: `Receiver Name ${i + 1}` },
-              authorization: { type: "CODE", token: "12383235623423467" },
               location: { gps: "28.524596, 77.185577" }
             }
           ]
@@ -80,8 +79,7 @@ export async function onCancelDefaultGenerator(existingPayload: any, sessionData
           stops: [
             {
               contact: { phone: `999988886${7 + i}`, email: `receiver${i + 1}@test.com` },
-              person: { name: `Receiver Name ${i + 1}` },
-              authorization: { type: "CODE", token: "12383235623423467" }
+              person: { name: `Receiver Name ${i + 1}` }
             }
           ]
         }));
@@ -155,10 +153,6 @@ export async function onCancelDefaultGenerator(existingPayload: any, sessionData
           {
             contact: { phone: `999988886${7 + index}`, email: `receiver${index + 1}@test.com` },
             person: { name: `Receiver Name ${index + 1}` },
-            authorization: {
-              type: "CODE",
-              token: "12383235623423467"
-            },
             location: { gps: "28.524596, 77.185577" }
           }
         ]
@@ -227,11 +221,7 @@ export async function onCancelDefaultGenerator(existingPayload: any, sessionData
         stops: [
           {
             contact: { phone: `999988886${7 + index}`, email: `receiver${index + 1}@test.com` },
-            person: { name: `Receiver Name ${index + 1}` },
-            authorization: {
-              type: "CODE",
-              token: "12383235623423467"
-            }
+            person: { name: `Receiver Name ${index + 1}` }
           }
         ]
       }));
@@ -294,6 +284,7 @@ export async function onCancelDefaultGenerator(existingPayload: any, sessionData
           // Handle fulfillments with CANCELLED state
           fulfillments: sessionOrder.fulfillments ? sessionOrder.fulfillments.map((fulfillment: any) => ({
             ...fulfillment,
+            stops: fulfillment.stops?.map(({ authorization, ...stop }: any) => stop),
             state: {
               descriptor: { code: "CANCELLED" }
             }
