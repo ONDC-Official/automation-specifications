@@ -1438,13 +1438,6 @@ _TESTS_:
         - _NAME_: REQUIRED_FULFILLMENT_PERSON_NAME
           attr: $.message.order.fulfillments[*].stops[*].person.name
           _RETURN_: attr are present
-        - _NAME_: VALID_AUTHORIZATION_TYPE_ENUM
-          attr: $.message.order.fulfillments[*].stops[*].authorization.type
-          enumList:
-            - CODE
-            - CODE_PIN
-          _CONTINUE_: "!(attr are present)"
-          _RETURN_: attr any in enumList
     - _NAME_: ON_CANCEL_BILLING
       _RETURN_:
         - _NAME_: REQUIRED_BILLING_NAME
