@@ -150,11 +150,26 @@ paths:
                                   type: string
                                 payment_id:
                                   type: string
-                                status:
+                                collector_status:
                                   type: string
+                                  enum:
+                                  - SETTLED
+                                  - PENDING
+                                  - TO_BE_INITIATED
+                                receiver_status:
+                                  type: string
+                                  enum:
+                                  - SETTLED
+                                  - PENDING
+                                  - TO_BE_INITIATED
+                                remarks:
+                                  type: object
+                                  properties:
+                                    short_desc:
+                                      type: string
+                                    long_desc:
+                                      type: string
                                 due_date:
-                                  type: string
-                                type:
                                   type: string
                                 amount:
                                   type: object
@@ -200,6 +215,27 @@ paths:
                                       type: string
                                 settlement_ref_no:
                                   type: string
+                                adjustment_amount:
+                                  type: array
+                                  items:
+                                    type: object
+                                    required:
+                                    - ref_type
+                                    - currency
+                                    - value
+                                    properties:
+                                      ref_id:
+                                        type: string
+                                      ref_type:
+                                        type: string
+                                        enum:
+                                        - ORDER
+                                        - SETTLEMENT
+                                        - PENALTY
+                                      currency:
+                                        type: string
+                                      value:
+                                        type: string
                                 updated_at:
                                   type: string
       responses:
@@ -375,11 +411,26 @@ paths:
                                   type: string
                                 payment_id:
                                   type: string
-                                status:
+                                collector_status:
                                   type: string
+                                  enum:
+                                  - SETTLED
+                                  - PENDING
+                                  - TO_BE_INITIATED
+                                receiver_status:
+                                  type: string
+                                  enum:
+                                  - SETTLED
+                                  - PENDING
+                                  - TO_BE_INITIATED
+                                remarks:
+                                  type: object
+                                  properties:
+                                    short_desc:
+                                      type: string
+                                    long_desc:
+                                      type: string
                                 due_date:
-                                  type: string
-                                type:
                                   type: string
                                 amount:
                                   type: object
@@ -437,6 +488,29 @@ paths:
                                       type: string
                                 settlement_ref_no:
                                   type: string
+                                adjustment_amount:
+                                  type: array
+                                  items:
+                                    type: object
+                                    required:
+                                    - ref_type
+                                    - currency
+                                    - value
+                                    properties:
+                                      ref_id:
+                                        type: string
+                                      ref_type:
+                                        type: string
+                                        enum:
+                                        - ORDER
+                                        - SETTLEMENT
+                                        - PENALTY
+                                      currency:
+                                        type: string
+                                      value:
+                                        type: string
+                                      diff_value:
+                                        type: string
                                 updated_at:
                                   type: string
                 error:
