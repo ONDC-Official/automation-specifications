@@ -158,5 +158,5 @@ Supported actions and API orchestration properties:
 
   - FASHION
 
-<!-- workflow re-run trigger: no functional change (2026-12-08) -->
+<!-- workflow re-run trigger: no functional change (2026-12-08 #2) -->
 
