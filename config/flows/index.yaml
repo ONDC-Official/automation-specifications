@@ -26,30 +26,3 @@ flows:
     description: "Reconciliation initiated by the receiver for an order that was not paid: the receiver sends an unsolicited on_receiver_recon flagging the missing settlement, the collector settles it and sends receiver_recon, and the receiver confirms with on_receiver_recon."
     config:
       $ref: ./RSF/Settlement_Payment_Not_Received.yaml
-  - type: playground
-    id: Settlement_Paid_In_Full_Seller_Collector
-    usecase: RSF
-    tags:
-      - WORKBENCH
-      - REPORTABLE
-    description: "Seller as collector, reconciliation where the seller (BPP) is the collector and has settled the order amount correctly: the seller sends receiver_recon with the order book and settlement details, and the buyer (BAP) confirms the order as paid with on_receiver_recon."
-    config:
-      $ref: ./RSF/Settlement_Paid_In_Full_Seller_Collector.yaml
-  - type: playground
-    id: Settlement_Underpaid_Or_Overpaid_Seller_Collector
-    usecase: RSF
-    tags:
-      - WORKBENCH
-      - REPORTABLE
-    description: "Seller as collector, where the settled amount deviates from the expected amount: the buyer (BAP) reports an underpaid or overpaid order in on_receiver_recon, the seller (BPP) settles the difference and sends receiver_recon with multiple settlement_details, and the buyer confirms with on_receiver_recon."
-    config:
-      $ref: ./RSF/Settlement_Underpaid_Or_Overpaid_Seller_Collector.yaml
-  - type: playground
-    id: Settlement_Payment_Not_Received_Seller_Collector
-    usecase: RSF
-    tags:
-      - WORKBENCH
-      - REPORTABLE
-    description: "Seller as collector, reconciliation initiated by the buyer (BAP) for an order that was not paid: the buyer sends an unsolicited on_receiver_recon flagging the missing settlement, the seller (BPP) settles it and sends receiver_recon, and the buyer confirms with on_receiver_recon."
-    config:
-      $ref: ./RSF/Settlement_Payment_Not_Received_Seller_Collector.yaml
