@@ -157,3 +157,5 @@ Supported actions and API orchestration properties:
 ## Use Cases in this version
 
   - Logistics (P2H2P)
+
+<!-- redeploy: re-push LOG11 1.2.5 spec to DB (previous push-to-db timed out with HTTP 524) -->
