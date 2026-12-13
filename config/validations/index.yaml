@@ -518,6 +518,7 @@ _TESTS_:
                 - serviceability
                 - order_value
                 - np_fees
+                - cod_policy
               _RETURN_: attr all in var_enum
             - _NAME_: PROVIDERS_FULFILLMENTS
               _RETURN_:
@@ -1334,6 +1335,45 @@ _TESTS_:
                         - percent
                         - amount
                       _RETURN_: attr all in var_enum
+                - _NAME_: TAGS_PROVIDERS_COD_POLICY
+                  _RETURN_:
+                    - _NAME_: TAGS_PROVIDER_COD_POLICY_VALID_TAGS
+                      _CONTINUE_: "!(attr are present)"
+                      attr: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].list[*].code
+                      tag_enum:
+                        - min_order_value
+                        - max_order_value
+                        - flat_fee
+                        - fee_percent
+                      _RETURN_: attr all in tag_enum
+                    - _NAME_: TAGS_PROVIDERS_COD_POLICY_MIN_ORDER_VALUE
+                      _CONTINUE_: "!(cod_policy are present)"
+                      cod_policy: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].code
+                      attr: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].list[?(@.code=='min_order_value')].value
+                      reg:
+                        - ^\\d+(\\.\\d{1,2})?$
+                      _RETURN_: attr are present && attr follow regex reg
+                    - _NAME_: TAGS_PROVIDERS_COD_POLICY_MAX_ORDER_VALUE
+                      _CONTINUE_: "!(cod_policy are present)"
+                      cod_policy: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].code
+                      attr: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].list[?(@.code=='max_order_value')].value
+                      reg:
+                        - ^\\d+(\\.\\d{1,2})?$
+                      _RETURN_: attr are present && attr follow regex reg
+                    - _NAME_: TAGS_PROVIDERS_COD_POLICY_FLAT_FEE
+                      _CONTINUE_: "!(cod_policy are present)"
+                      cod_policy: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].code
+                      attr: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].list[?(@.code=='flat_fee')].value
+                      reg:
+                        - ^\\d+(\\.\\d{1,2})?$
+                      _RETURN_: attr are present && attr follow regex reg
+                    - _NAME_: TAGS_PROVIDERS_COD_POLICY_FEE_PERCENT
+                      _CONTINUE_: "!(cod_policy are present)"
+                      cod_policy: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].code
+                      attr: $.message.catalog['bpp/providers'][*].tags[?(@.code=='cod_policy')].list[?(@.code=='fee_percent')].value
+                      reg:
+                        - ^\\d+(\\.\\d{1,2})?$
+                      _RETURN_: attr are present && attr follow regex reg
         - _NAME_: CATALOG_BPP_FULFILLMENTS
           _RETURN_:
             - _NAME_: BPP_FULFILLMENTS_TYPE
@@ -1610,6 +1650,29 @@ _TESTS_:
                 - yes
                 - no
               _RETURN_: attr all in var_enum
+        - _NAME_: ORDER_TAGS_COD_FEE
+          _RETURN_:
+            - _NAME_: ORDER_TAGS_COD_FEE_VALID_TAGS
+              _CONTINUE_: "!(attr are present)"
+              attr: $.message.order.tags[?(@.code=='cod_fee')].list[*].code
+              tag_enum:
+                - currency
+                - amount
+              _RETURN_: attr all in tag_enum
+            - _NAME_: ORDER_TAGS_COD_FEE_CURRENCY
+              _CONTINUE_: "!(cod_fee are present)"
+              cod_fee: $.message.order.tags[?(@.code=='cod_fee')].code
+              attr: $.message.order.tags[?(@.code=='cod_fee')].list[?(@.code=='currency')].value
+              var_enum:
+                - INR
+              _RETURN_: attr are present && attr all in var_enum
+            - _NAME_: ORDER_TAGS_COD_FEE_AMOUNT
+              _CONTINUE_: "!(cod_fee are present)"
+              cod_fee: $.message.order.tags[?(@.code=='cod_fee')].code
+              attr: $.message.order.tags[?(@.code=='cod_fee')].list[?(@.code=='amount')].value
+              reg:
+                - ^\\d+(\\.\\d{1,2})?$
+              _RETURN_: attr are present && attr follow regex reg
         - _NAME_: ERROR
           _RETURN_:
             - _NAME_: ERROR_TYPE
@@ -1858,6 +1921,7 @@ _TESTS_:
                         - misc
                         - discount
                         - offer
+                        - cod
                       _RETURN_: attr all in var_enum
                     - _NAME_: BREAKUP_ITEM_PRICE_CURRENCY
                       attr: $.message.order.quote.breakup[*].price.currency
@@ -2186,6 +2250,7 @@ _TESTS_:
                 - bap_terms
                 - bnp_receivables_claim
                 - bpp_terms
+                - cod_collection
               _RETURN_: attr all in valid
             - _NAME_: TAGS_BAP_TERMS
               _RETURN_:
@@ -2229,6 +2294,21 @@ _TESTS_:
                     - currency
                     - value
                   _RETURN_: attr all in valid
+            - _NAME_: TAGS_COD_COLLECTION
+              _RETURN_:
+                - _NAME_: TAGS_COD_COLLECTION_VALID_TAGS
+                  _CONTINUE_: "!(attr are present)"
+                  attr: $.message.order.tags[?(@.code=='cod_collection')].list[*].code
+                  valid:
+                    - amount
+                  _RETURN_: attr all in valid
+                - _NAME_: TAGS_COD_COLLECTION_AMOUNT
+                  _CONTINUE_: "!(cod_collection are present)"
+                  cod_collection: $.message.order.tags[?(@.code=='cod_collection')].code
+                  attr: $.message.order.tags[?(@.code=='cod_collection')].list[?(@.code=='amount')].value
+                  reg:
+                    - ^\\d+(\\.\\d{1,2})?$
+                  _RETURN_: attr are present && attr follow regex reg
   on_confirm:
     - _NAME_: ON_CONFIRM_CONTEXT
       _DESCRIPTION_: Validate on_confirm context
@@ -2803,6 +2883,40 @@ _TESTS_:
                   _CONTINUE_: "!(attr are present)"
                   attr: $.message.order.payment['@ondc/org/settlement_details'][*].settlement_status
                   _RETURN_: attr are present
+            - _NAME_: PAYMENT_TIME_TIMESTAMP
+              _CONTINUE_: "!(attr are present)"
+              attr: $.message.order.payment.time.timestamp
+              pattern:
+                - ^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$
+              _RETURN_: attr follow regex pattern
+            - _NAME_: PAYMENT_TIME_TIMESTAMP_ON_COLLECTION
+              _DESCRIPTION_: payment.time.timestamp is the actual time the cash was collected, required once an ON-FULFILLMENT order is PAID
+              attr: $.message.order.payment.time.timestamp
+              payStatus: $.message.order.payment.status
+              payType: $.message.order.payment.type
+              paid:
+                - PAID
+              onFulfillment:
+                - ON-FULFILLMENT
+              _CONTINUE_: "!(payStatus all in paid) || !(payType all in onFulfillment)"
+              _RETURN_: attr are present
+        - _NAME_: ORDER_TAGS
+          _RETURN_:
+            - _NAME_: TAGS_COD_COLLECTION
+              _RETURN_:
+                - _NAME_: TAGS_COD_COLLECTION_VALID_TAGS
+                  _CONTINUE_: "!(attr are present)"
+                  attr: $.message.order.tags[?(@.code=='cod_collection')].list[*].code
+                  valid:
+                    - amount
+                  _RETURN_: attr all in valid
+                - _NAME_: TAGS_COD_COLLECTION_AMOUNT
+                  _CONTINUE_: "!(cod_collection are present)"
+                  cod_collection: $.message.order.tags[?(@.code=='cod_collection')].code
+                  attr: $.message.order.tags[?(@.code=='cod_collection')].list[?(@.code=='amount')].value
+                  reg:
+                    - ^\\d+(\\.\\d{1,2})?$
+                  _RETURN_: attr are present && attr follow regex reg
         - _NAME_: ORDER_DOCUMENTS
           _RETURN_:
             - _NAME_: DOCUMENTS_URL
@@ -3839,6 +3953,7 @@ _TESTS_:
                         - misc
                         - discount
                         - offer
+                        - cod
                       _RETURN_: attr all in var_enum
                     - _NAME_: BREAKUP_ITEM_PRICE_CURRENCY
                       attr: $.message.order.quote.breakup[*].price.currency

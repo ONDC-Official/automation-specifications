@@ -16,10 +16,10 @@ sequenceDiagram
   rect rgb(191, 223, 255)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -28,10 +28,10 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
-## on_select
+## on_select_cod
 
 ```mermaid
 sequenceDiagram
@@ -39,11 +39,11 @@ sequenceDiagram
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
   end
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -52,7 +52,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## init_cod
@@ -62,12 +62,12 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
   rect rgb(191, 223, 255)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -76,7 +76,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_init_cod
@@ -86,12 +86,12 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
   end
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -100,7 +100,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## confirm_cod
@@ -110,11 +110,11 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
   rect rgb(191, 223, 255)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
@@ -124,7 +124,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_confirm_cod
@@ -134,10 +134,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   end
@@ -148,7 +148,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_status_accepted
@@ -158,10 +158,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
@@ -172,7 +172,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_status_packed
@@ -182,10 +182,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   rect rgb(191, 223, 255)
@@ -196,7 +196,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_status_agent_assigned
@@ -206,10 +206,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -220,7 +220,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_status_picked
@@ -230,10 +230,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -244,7 +244,7 @@ sequenceDiagram
   Buyer App (BAP)->>Seller App (BPP): /track
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## track
@@ -254,10 +254,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -268,7 +268,7 @@ sequenceDiagram
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_track
@@ -278,10 +278,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -292,7 +292,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_status_out_for_delivery
@@ -302,10 +302,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -316,7 +316,7 @@ sequenceDiagram
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   end
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
 ```
 
 ## on_status_order_delivered_cod
@@ -326,10 +326,10 @@ sequenceDiagram
   participant Buyer App (BAP)
   participant Seller App (BPP)
   Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
-  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
-  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
-  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
-  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT, cod_fee preview)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing, payment ON-FULFILLMENT)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote with cod charge, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order, cod_collection amount)
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Accepted
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
@@ -339,6 +339,6 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_track (live tracking)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   rect rgb(191, 223, 255)
-  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered, payment PAID
   end
 ```
