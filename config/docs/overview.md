@@ -18,6 +18,7 @@ Compared with version 1.2.0, version 1.2.5 adds:
 - **Payments and commercials**: Cash on Delivery.
 - **Products and sellers**: Seller credentials (for example GI).
 - **Reverse flows**: Replacement with reverse QC, cancelling a return request, forced cancellation, seller cancellation with RTO.
+- **Catalog**: Catalog rejection by the buyer app.
 
 This guide explains the Retail Fashion use case and end-to-end order journey from a business and product perspective, before covering the corresponding technical specifications and API flows. Network interactions in this guide reference the ONDC:RET12 domain, version 1.2.5 (use case `FASHION`).
 
@@ -212,9 +213,9 @@ Version 1.2.5 adds flows that change one part of the standard order: how it is p
 | Buyer instructions | After the order is confirmed and before dispatch, the buyer can send delivery instructions (for example "call on arrival") and correct the delivery address. The seller acknowledges each change through `/on_update`, and sends a delivery OTP through `/on_update` before handover. |
 | Seller credentials | Sellers can share credentials such as a Geographical Indication (GI) certificate in `provider.creds`. These are carried with the order so the buyer app can display them. |
 
-### 7. Catalog Updates
+### 7. Catalog Updates and Rejection
 
-Catalogs are kept fresh without resending them in full.
+Catalogs are kept fresh without resending them in full, and a buyer app can reject a catalog that has errors.
 
 Network interaction:
 
@@ -223,6 +224,7 @@ Network interaction:
 | `/on_search` (unsolicited) | The seller app pushes catalog changes, such as a new price or an item going out of stock, as they happen. |
 | `/search` | The buyer app pulls only the items changed after a given time. |
 | `/on_search` | The seller app returns the changed items. |
+| `/catalog_rejection` | The buyer app rejects a catalog with errors, such as a price above MRP, listing each error's type, code and path. |
 
 ## Order States
 
