@@ -4071,6 +4071,371 @@ steps:
           communicating the current order state, fulfillment progress, and
           payment information for the replacement transaction.
   - api: on_status
+    action_id: on_status_agent_assigned_rep
+    owner: BPP
+    responseFor: null
+    unsolicited: true
+    description: The BPP sends an unsolicited on_status callback to the BAP once a delivery agent has been assigned to the replacement shipment, sharing the agent details along with the current order state, fulfillment progress, payment snapshot and updated timestamps.
+    mock:
+      generate: YXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgZGVmYXVsdFBheWxvYWQuY29udGV4dC5jaXR5ID0gc2Vzc2lvbkRhdGE/LmNpdHlfY29kZVswXTsKICBjb25zdCBnZW5lcmFsUGF5bG9hZCA9IGNyZWF0ZUdlbmVyaWNPblN0YXR1cyhkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpOwogIGNvbnN0IHJlcGxhY2VtZW50SWQgPSBzZXNzaW9uRGF0YS5mdWxmaWxsbWVudHMKICAgID8uZmxhdE1hcChmID0+IGYudGFncyB8fCBbXSkKICAgIC5maW5kKHQgPT4gdC5jb2RlID09PSAicmVwbGFjZV9yZXF1ZXN0IikKICAgID8ubGlzdD8uZmluZChsID0+IGwuY29kZSA9PT0gImlkIik/LnZhbHVlOwogIGdlbmVyYWxQYXlsb2FkLm1lc3NhZ2Uub3JkZXIuZnVsZmlsbG1lbnRzID0gc2Vzc2lvbkRhdGEuZnVsZmlsbG1lbnRzOwogIGNvbnN0IGZ1bGZpbGxtZW50cyA9IGdlbmVyYWxQYXlsb2FkLm1lc3NhZ2U/Lm9yZGVyPy5mdWxmaWxsbWVudHM7CiAgaWYgKEFycmF5LmlzQXJyYXkoZnVsZmlsbG1lbnRzKSkgewogICAgZnVsZmlsbG1lbnRzLmZvckVhY2goKGZ1bGZpbGxtZW50KSA9PiB7CiAgICAgIGlmIChmdWxmaWxsbWVudC5pZCA9PT0gcmVwbGFjZW1lbnRJZCkgewogICAgICAgIGZ1bGZpbGxtZW50LnN0YXRlLmRlc2NyaXB0b3IuY29kZSA9ICJBZ2VudC1hc3NpZ25lZCI7CiAgICAgICAgZnVsZmlsbG1lbnQuYWdlbnQgPSB7IG5hbWU6ICJtb2NrLWFnZW50IiwgcGhvbmU6ICI5ODg2MDk4ODYwIiB9OwogICAgICB9CiAgICB9KTsKICB9CiAgcmV0dXJuIGRlZmF1bHRQYXlsb2FkOwp9
+      validate: ZnVuY3Rpb24gdmFsaWRhdGUodGFyZ2V0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICB0cnkgewogICAgY29uc3Qgb3JkZXIgPSB0YXJnZXRQYXlsb2FkPy5tZXNzYWdlPy5vcmRlcjsKICAgIC8vIFByb3ZpZGVyIElEIHNob3VsZCBtYXRjaCB0aGUgcHJldmlvdXMgc3RlcAogICAgY29uc3QgcHJldmlvdXNQcm92aWRlcklkID0gQXJyYXkuaXNBcnJheShzZXNzaW9uRGF0YT8ucHJvdmlkZXIpCiAgICAgID8gc2Vzc2lvbkRhdGEucHJvdmlkZXJbMF0/LmlkIHx8IHNlc3Npb25EYXRhLnByb3ZpZGVyWzBdCiAgICAgIDogc2Vzc2lvbkRhdGE/LnByb3ZpZGVyPy5pZCB8fCBzZXNzaW9uRGF0YT8ucHJvdmlkZXI7CgogICAgaWYgKHByZXZpb3VzUHJvdmlkZXJJZCAmJiBvcmRlci5wcm92aWRlci5pZCAhPT0gcHJldmlvdXNQcm92aWRlcklkKSB7CiAgICAgIHJldHVybiB7CiAgICAgICAgdmFsaWQ6IGZhbHNlLAogICAgICAgIGNvZGU6IDQwMCwKICAgICAgICBkZXNjcmlwdGlvbjogYFByb3ZpZGVyIElEICgke29yZGVyLnByb3ZpZGVyLmlkfSkgZG9lcyBub3QgbWF0Y2ggcHJldmlvdXMgcHJvdmlkZXIgSUQgKCR7cHJldmlvdXNQcm92aWRlcklkfSlgLAogICAgICB9OwogICAgfQoKICAgIC8vIFNlbGVjdGVkIGl0ZW1zIHNob3VsZCBtYXRjaCB0aGUgcHJldmlvdXMgc3RlcAogICAgY29uc3QgcHJldmlvdXNJdGVtcyA9CiAgICAgIHNlc3Npb25EYXRhPy5vbl9zZWxlY3RfaXRlbXMgfHwKICAgICAgc2Vzc2lvbkRhdGE/Lml0ZW1zIHx8CiAgICAgIHNlc3Npb25EYXRhPy5zZWxlY3RlZF9pdGVtcyB8fAogICAgICBzZXNzaW9uRGF0YT8ub3JkZXJfaXRlbXMgfHwKICAgICAgW107CgogICAgZm9yIChjb25zdCBpdGVtIG9mIG9yZGVyLml0ZW1zKSB7CiAgICAgIGNvbnN0IHByZXZpb3VzSXRlbSA9IHByZXZpb3VzSXRlbXMuZmluZCgKICAgICAgICAoaSkgPT4gaS5pZCA9PT0gaXRlbS5pZAogICAgICApOwoKICAgICAgaWYgKCFwcmV2aW91c0l0ZW0pIHsKICAgICAgICByZXR1cm4gewogICAgICAgICAgdmFsaWQ6IGZhbHNlLAogICAgICAgICAgY29kZTogNDAwLAogICAgICAgICAgZGVzY3JpcHRpb246IGBJdGVtICR7aXRlbS5pZH0gd2FzIG5vdCBwcmVzZW50IGluIHRoZSBwcmV2aW91cyBzdGVwYCwKICAgICAgICB9OwogICAgICB9CiAgICB9CgogICAgLy8gUXVvdGUgYW1vdW50IHNob3VsZCByZW1haW4gdW5jaGFuZ2VkCiAgICBjb25zdCBwcmV2aW91c1F1b3RlID0gQXJyYXkuaXNBcnJheShzZXNzaW9uRGF0YT8ucXVvdGUpCiAgICAgID8gc2Vzc2lvbkRhdGEucXVvdGVbMF0KICAgICAgOiBzZXNzaW9uRGF0YT8ucXVvdGU7CgogICAgaWYgKAogICAgICBwcmV2aW91c1F1b3RlICYmCiAgICAgIG9yZGVyLnF1b3RlICYmCiAgICAgIE51bWJlcihvcmRlci5xdW90ZS5wcmljZT8udmFsdWUpICE9PQogICAgICAgIE51bWJlcihwcmV2aW91c1F1b3RlLnByaWNlPy52YWx1ZSkKICAgICkgewogICAgICByZXR1cm4gewogICAgICAgIHZhbGlkOiBmYWxzZSwKICAgICAgICBjb2RlOiA0MDAsCiAgICAgICAgZGVzY3JpcHRpb246IGBRdW90ZSBhbW91bnQgKCR7b3JkZXIucXVvdGUucHJpY2U/LnZhbHVlfSkgZG9lcyBub3QgbWF0Y2ggdGhlIHByZXZpb3VzIHN0ZXAgKCR7cHJldmlvdXNRdW90ZS5wcmljZT8udmFsdWV9KWAsCiAgICAgIH07CiAgICB9CgogICAgLy8gQ3Jvc3Mtc3RlcCB2YWxpZGF0aW9uOiBvcmRlci5pZCBzaG91bGQgbWF0Y2ggcHJldmlvdXMgQVBJCiAgICBjb25zdCBwcmV2aW91c09yZGVySWQgPSBBcnJheS5pc0FycmF5KHNlc3Npb25EYXRhPy5vcmRlcl9pZCkKICAgICAgPyBzZXNzaW9uRGF0YS5vcmRlcl9pZFswXQogICAgICA6IHNlc3Npb25EYXRhPy5vcmRlcl9pZDsKCiAgICBpZiAocHJldmlvdXNPcmRlcklkICYmIG9yZGVyPy5pZCAhPT0gcHJldmlvdXNPcmRlcklkKSB7CiAgICAgIHJldHVybiB7CiAgICAgICAgdmFsaWQ6IGZhbHNlLAogICAgICAgIGNvZGU6IDQwMCwKICAgICAgICBkZXNjcmlwdGlvbjogYG9yZGVyLmlkICgke29yZGVyPy5pZH0pIGRvZXMgbm90IG1hdGNoIHByZXZpb3VzIG9yZGVyLmlkICgke3ByZXZpb3VzT3JkZXJJZH0pYCwKICAgICAgfTsKICAgIH0KCiAgICByZXR1cm4gewogICAgICB2YWxpZDogdHJ1ZSwKICAgICAgY29kZTogMjAwLAogICAgICBkZXNjcmlwdGlvbjogIlZhbGlkIHJlcXVlc3QiLAogICAgfTsKICB9IGNhdGNoIChlcnIpIHsKICAgIHJldHVybiB7CiAgICAgIHZhbGlkOiBmYWxzZSwKICAgICAgY29kZTogNTAwLAogICAgICBkZXNjcmlwdGlvbjogZXJyLm1lc3NhZ2UgfHwgIkludGVybmFsIHZhbGlkYXRpb24gZXJyb3IiLAogICAgfTsKICB9Cn0=
+      requirements: ZnVuY3Rpb24gbWVldHNSZXF1aXJlbWVudHMoc2Vzc2lvbkRhdGEpIHsKCiAgaWYgKCFzZXNzaW9uRGF0YSkgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiTWlzc2luZyBzZXNzaW9uIGRhdGEiIH07CiAgfQoKICBjb25zdCB0eElkID0gc2Vzc2lvbkRhdGEudHJhbnNhY3Rpb25JZCB8fCBzZXNzaW9uRGF0YS50cmFuc2FjdGlvbl9pZDsKICBpZiAoIXR4SWQpIHsKICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogIk1pc3NpbmcgdHJhbnNhY3Rpb24gSUQgaW4gc2Vzc2lvbiIgfTsKICB9CgogIGNvbnN0IG9yZGVySWQgPSBzZXNzaW9uRGF0YS5vcmRlcl9pZDsKICBpZiAoIW9yZGVySWQgfHwgKEFycmF5LmlzQXJyYXkob3JkZXJJZCkgJiYgb3JkZXJJZC5sZW5ndGggPT09IDApKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIG9yZGVyIElEIGluIHNlc3Npb24gZm9yIHBvc3QtY29uZmlybSBzdGVwIG9uX3N0YXR1cyIgfTsKICB9CgogIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiUmVxdWlyZW1lbnRzIG1ldCIgfTsKfQ==
+      defaultPayload:
+        context:
+          action: on_status
+          bap_id: dev-automation.ondc.org
+          bap_uri: https://dev-automation.ondc.org/api-service/ONDC:RET14/1.2.5/buyer
+          domain: ONDC:RET14
+          city: std:080
+          country: IND
+          message_id: 62537a81-84dd-4b0e-aad5-cfe573706396
+          timestamp: 2025-12-24T05:43:39.256Z
+          transaction_id: 14537ce9-5028-4b92-817c-b0af184fa6b4
+          core_version: 1.2.5
+          ttl: PT30S
+          bpp_id: dev-automation.ondc.org
+          bpp_uri: https://dev-automation.ondc.org/api-service/ONDC:RET14/1.2.5/seller
+        message:
+          order:
+            state: In-progress
+            documents:
+              - url: https://dev-automation.ondc.org
+                label: Invoice
+      saveData:
+        transactionId: $.context.transaction_id
+        latestMessage_id: $.context.message_id
+        latestTimestamp: $.context.timestamp
+        bapId: $.context.bap_id
+        bapUri: $.context.bap_uri
+        bppId: $.context.bpp_id
+        bppUri: $.context.bpp_uri
+        city_code: $.context.city
+        order_state: $.message.order.state
+        on_status_fulfillments: $.message.order.fulfillments[*]
+        fulfillments: $.message.order.fulfillments[*]
+        payment: $.message.order.payment
+        last_updated_at: $.message.order.updated_at
+        quote: $.message.order.quote
+        order_tags: $.message.order.tags[*]
+        order_items: $.message.order.items[*]
+      inputs: {}
+    examples:
+      - name: example for on_status
+        payload:
+          context:
+            domain: ONDC:RET14
+            action: on_status
+            timestamp: 2026-07-30T10:58:50.351Z
+            transaction_id: 5ffcefbd-9e99-455d-aaf5-d2c746e89c62
+            message_id: 03ba517e-b863-4151-a863-4f1a3809035d
+            bap_id: bap.example.com
+            bap_uri: https://bap.example.com
+            ttl: PT30S
+            bpp_id: bpp.example.com
+            bpp_uri: https://bpp.example.com
+            country: IND
+            city: std:011
+            core_version: 1.2.5
+          message:
+            order:
+              state: In-progress
+              documents:
+                - url: https://dev-automation.ondc.org
+                  label: Invoice
+              id: "515681"
+              provider:
+                id: P1
+                locations:
+                  - id: L1
+              items:
+                - quantity:
+                    count: 0
+                  id: I1
+                  fulfillment_id: F1
+                - id: I1
+                  fulfillment_id: id_lb02i8dims7ehwul
+                  quantity:
+                    count: 1
+              billing:
+                address:
+                  building: my building name or house
+                  city: Bengaluru
+                  state: Karnataka
+                  country: IND
+                  area_code: "560027"
+                  locality: my street name
+                  name: my house or door or floor
+                phone: "9898989898"
+                name: ONDC Buyer
+                email: nobody@nomail.com
+                created_at: 2026-07-30T10:58:43.591Z
+                updated_at: 2026-07-30T10:58:43.591Z
+              quote:
+                breakup:
+                  - "@ondc/org/item_id": I1
+                    "@ondc/org/item_quantity":
+                      count: 0
+                    title: Power Bank
+                    "@ondc/org/title_type": item
+                    price:
+                      currency: INR
+                      value: "0.00"
+                    item:
+                      price:
+                        currency: INR
+                        value: "2260"
+                  - "@ondc/org/item_id": F1
+                    title: Delivery charges
+                    "@ondc/org/title_type": delivery
+                    price:
+                      currency: INR
+                      value: "493.75"
+                  - "@ondc/org/item_id": F1
+                    title: Convenience Fee
+                    "@ondc/org/title_type": misc
+                    price:
+                      currency: INR
+                      value: "3.00"
+                price:
+                  currency: INR
+                  value: "496.75"
+                ttl: P1D
+              updated_at: 2026-07-30T10:58:49.351Z
+              created_at: 2026-07-30T10:58:48.656Z
+              payment:
+                params:
+                  amount: "2756.75"
+                  currency: INR
+                  transaction_id: mock_payment_id_279566
+                status: PAID
+                type: ON-ORDER
+                collected_by: BAP
+                uri: https://razorpay.com/
+                tl_method: http/get
+                "@ondc/org/buyer_app_finder_fee_type": percent
+                "@ondc/org/buyer_app_finder_fee_amount": "3"
+                "@ondc/org/settlement_details":
+                  - settlement_counterparty: seller-app
+                    settlement_phase: sale-amount
+                    settlement_type: neft
+                    beneficiary_name: xxxx
+                    settlement_bank_account_no: XXXX
+                    settlement_ifsc_code: XXXX
+                    bank_name: XXXX
+                    branch_name: XXXX
+              fulfillments:
+                - type: Return
+                  tags:
+                    - code: return_request
+                      list:
+                        - code: id
+                          value: id_lb02i8dims7ehwul
+                        - code: item_id
+                          value: I1
+                        - code: parent_item_id
+                          value: "1"
+                        - code: item_quantity
+                          value: "1"
+                        - code: reason_id
+                          value: "001"
+                        - code: reason_desc
+                          value: detailed description for return
+                        - code: images
+                          value: https://sellerNP.com/images/store1.png
+                        - code: ttl_approval
+                          value: PT24H
+                        - code: ttl_reverseqc
+                          value: P3D
+                        - code: replace
+                          value: yes
+                        - code: initiated_by
+                          value: bap.example.com
+                    - code: replace_request
+                      list:
+                        - code: id
+                          value: id_21ejcgf4ms7ehwyt
+                    - code: quote_trail
+                      list:
+                        - code: type
+                          value: item
+                        - code: id
+                          value: I1
+                        - code: currency
+                          value: INR
+                        - code: value
+                          value: "-2260.00"
+                  id: id_lb02i8dims7ehwul
+                  state:
+                    descriptor:
+                      code: Return_Delivered
+                  "@ondc/org/provider_name": mock_lsp_provider
+                  start:
+                    location:
+                      gps: 19.129076,72.825803
+                      address:
+                        building: mock-building
+                        city: mock-city
+                        state: mock-state
+                        country: IND
+                        area_code: "400053"
+                        locality: mock-locality
+                        name: mock-house-name
+                    time:
+                      range:
+                        start: 2026-07-30T10:58:49.205Z
+                        end: 2026-07-31T10:58:49.205Z
+                      timestamp: 2026-07-30T10:58:49.249Z
+                  end:
+                    location:
+                      id: L1
+                      descriptor:
+                        name: ABC Store
+                      gps: 19.129076,72.825803
+                      address:
+                        building: my building name or house
+                        city: Mumbai
+                        state: Maharashtra
+                        country: IND
+                        area_code: "400053"
+                        locality: my street name
+                        name: my house or door or floor
+                    time:
+                      range:
+                        start: 2026-07-31T10:58:49.205Z
+                        end: 2026-08-01T10:58:49.205Z
+                      timestamp: 2026-07-30T10:58:49.298Z
+                - id: F1
+                  type: Delivery
+                  tracking: true
+                  state:
+                    descriptor:
+                      code: Order-delivered
+                  "@ondc/org/TAT": P3D
+                  "@ondc/org/provider_name": mock_provider_name_0
+                  start:
+                    location:
+                      id: L1
+                      descriptor:
+                        name: ABC Store
+                      gps: 19.129076,72.825803
+                      address:
+                        building: my building name or house
+                        city: Mumbai
+                        state: Maharashtra
+                        country: IND
+                        area_code: "400053"
+                        locality: my street name
+                        name: my house or door or floor
+                    contact:
+                      phone: "9594663710"
+                      email: nobody@nomail.com
+                    time:
+                      range:
+                        start: 2026-07-30T11:08:48.770Z
+                        end: 2026-07-30T11:18:48.770Z
+                      timestamp: 2026-07-30T10:58:48.972Z
+                  end:
+                    contact:
+                      email: nobody@nomail.com
+                      phone: "9898989898"
+                    person:
+                      name: mock-person
+                    location:
+                      gps: 19.129076,72.825803
+                      address:
+                        building: mock-building
+                        city: mock-city
+                        state: mock-state
+                        country: IND
+                        area_code: "400053"
+                        locality: mock-locality
+                        name: mock-house-name
+                    time:
+                      range:
+                        start: 2026-07-30T11:18:48.770Z
+                        end: 2026-07-30T11:08:48.770Z
+                      timestamp: 2026-07-30T10:58:49.056Z
+                  tags:
+                    - code: routing
+                      list:
+                        - code: type
+                          value: P2P
+                    - code: tracking
+                      list:
+                        - code: gps_enabled
+                          value: no
+                        - code: url_enabled
+                          value: yes
+                        - code: url
+                          value: https://sellerNP.com/ondc/tracking_url
+                - id: id_21ejcgf4ms7ehwyt
+                  type: Delivery
+                  tracking: true
+                  state:
+                    descriptor:
+                      code: Agent-assigned
+                  "@ondc/org/TAT": P3D
+                  "@ondc/org/provider_name": mock_provider_name_0
+                  start:
+                    location:
+                      id: L1
+                      descriptor:
+                        name: ABC Store
+                      gps: 19.129076,72.825803
+                      address:
+                        building: my building name or house
+                        city: Mumbai
+                        state: Maharashtra
+                        country: IND
+                        area_code: "400053"
+                        locality: my street name
+                        name: my house or door or floor
+                    contact:
+                      phone: "9594663710"
+                      email: nobody@nomail.com
+                    time:
+                      range:
+                        start: 2026-07-30T11:08:49.253Z
+                        end: 2026-07-30T11:18:49.253Z
+                  end:
+                    contact:
+                      email: nobody@nomail.com
+                      phone: "9898989898"
+                    person:
+                      name: mock-person
+                    location:
+                      gps: 19.129076,72.825803
+                      address:
+                        building: mock-building
+                        city: mock-city
+                        state: mock-state
+                        country: IND
+                        area_code: "400053"
+                        locality: mock-locality
+                        name: mock-house-name
+                    time:
+                      range:
+                        start: 2026-07-30T11:18:49.253Z
+                        end: 2026-07-30T11:08:49.253Z
+                  tags:
+                    - code: routing
+                      list:
+                        - code: type
+                          value: P2P
+                    - code: tracking
+                      list:
+                        - code: gps_enabled
+                          value: no
+                        - code: url_enabled
+                          value: yes
+                        - code: url
+                          value: https://sellerNP.com/ondc/tracking_url
+                  agent:
+                    name: mock-agent
+                    phone: "9886098860"
+        type: request
+        description: On-status call which is sent when an agent is assigned to the replacement shipment
+  - api: on_status
     action_id: on_status_picked_rep
     owner: BPP
     responseFor: null
