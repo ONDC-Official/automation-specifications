@@ -23,6 +23,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -44,6 +45,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -65,6 +67,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -86,6 +89,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -107,6 +111,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -128,6 +133,7 @@ sequenceDiagram
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -149,6 +155,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -170,6 +177,29 @@ sequenceDiagram
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
   end
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
+```
+
+## on_status_agent_assigned
+
+```mermaid
+sequenceDiagram
+  participant Buyer App (BAP)
+  participant Seller App (BPP)
+  Buyer App (BAP)->>Seller App (BPP): /select (items, store, delivery location)
+  Seller App (BPP)-->>Buyer App (BAP): /on_select (quote, TAT)
+  Buyer App (BAP)->>Seller App (BPP): /init (address, billing)
+  Seller App (BPP)-->>Buyer App (BAP): /on_init (final quote, payment terms)
+  Buyer App (BAP)->>Seller App (BPP): /confirm (place order)
+  Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  rect rgb(191, 223, 255)
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
+  end
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-delivered
@@ -189,6 +219,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   end
@@ -210,6 +241,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   rect rgb(191, 223, 255)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
@@ -231,6 +263,7 @@ sequenceDiagram
   Seller App (BPP)-->>Buyer App (BAP): /on_confirm (order Created)
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Pending
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Packed
+  Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Agent-assigned
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Order-picked-up
   Seller App (BPP)-->>Buyer App (BAP): /on_status (unsolicited): Out-for-delivery
   rect rgb(191, 223, 255)
