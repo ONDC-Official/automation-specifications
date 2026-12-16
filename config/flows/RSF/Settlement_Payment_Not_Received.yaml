@@ -80,33 +80,33 @@ steps:
           type: object
           additionalProperties: false
           properties:
-            role:
-              type: string
-              description: Role of this app in the transaction. The receiver sends
-                on_receiver_recon; the counterparty is the other party.
-              default: BPP
-              enum:
-                - BAP
-                - BPP
-            subscriber_type:
-              type: string
-              description: Subscriber type of this app (BAP or BPP). When it differs from
-                role, the context ids and uris are reversed so that role decides which
-                side this app is on. When not set it is the same as role.
-              enum:
-                - BAP
-                - BPP
-            counterparty_id:
-              type: string
-              description: Subscriber ID of the counterparty app (the BPP when role is BAP,
-                the BAP when role is BPP)
-              default: "{{SESSION_BAP_ID}}"
-            counterparty_uri:
-              type: string
-              description: Subscriber URL of the counterparty app (the BPP when role is BAP,
-                the BAP when role is BPP)
-              default: "{{SESSION_BAP_URI}}"
-              pattern: ^https?://([a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*|localhost)(:\d+)?(/.*)?$
+            # role:
+            #   type: string
+            #   description: Role of this app in the transaction. The receiver sends
+            #     on_receiver_recon; the counterparty is the other party.
+            #   default: BPP
+            #   enum:
+            #     - BAP
+            #     - BPP
+            # subscriber_type:
+            #   type: string
+            #   description: Subscriber type of this app (BAP or BPP). When it differs from
+            #     role, the context ids and uris are reversed so that role decides which
+            #     side this app is on. When not set it is the same as role.
+            #   enum:
+            #     - BAP
+            #     - BPP
+            # counterparty_id:
+            #   type: string
+            #   description: Subscriber ID of the counterparty app (the BPP when role is BAP,
+            #     the BAP when role is BPP)
+            #   default: "{{SESSION_BAP_ID}}"
+            # counterparty_uri:
+            #   type: string
+            #   description: Subscriber URL of the counterparty app (the BPP when role is BAP,
+            #     the BAP when role is BPP)
+            #   default: "{{SESSION_BAP_URI}}"
+            #   pattern: ^https?://([a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*|localhost)(:\d+)?(/.*)?$
             order_id:
               type: string
               description: ID of the order that was not paid
@@ -121,8 +121,8 @@ steps:
               default: "500"
               pattern: ^(?!0+(\.0+)?$)\d+(\.\d{1,2})?$
           required:
-            - counterparty_id
-            - counterparty_uri
+            # - counterparty_id
+            # - counterparty_uri
             - transaction_id
             - diff_amount
     examples:
