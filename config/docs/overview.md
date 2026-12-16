@@ -17,6 +17,7 @@ Compared with version 1.2.0, version 1.2.5 adds:
 - **Payments and commercials**: Payment collected by the seller app, purchase finance (EMI).
 - **Products and sellers**: Custom text input on items.
 - **Reverse flows**: Replacement with reverse QC, forced cancellation, seller cancellation with RTO.
+- **Catalog**: Catalog rejection by the buyer app.
 
 This guide explains the Retail Electronics use case and end-to-end order journey from a business and product perspective, before covering the corresponding technical specifications and API flows. Network interactions in this guide reference the ONDC:RET14 domain, version 1.2.5 (use case `ELECTRONICS`).
 
@@ -209,9 +210,9 @@ Version 1.2.5 adds flows that change one part of the standard order: how it is p
 | Purchase finance | The buyer buys using a purchase finance option such as EMI. The finance and offer terms are carried in `/init` and `/on_init` and fixed at `/confirm`, after which the order is fulfilled as usual. |
 | Custom text | For items that support it, the buyer enters custom text (for example a name to print or engrave) during `/select`. The seller includes the customisation in the quote and fulfills the customised item. |
 
-### 7. Catalog Updates
+### 7. Catalog Updates and Rejection
 
-Catalogs are kept fresh without resending them in full.
+Catalogs are kept fresh without resending them in full, and a buyer app can reject a catalog that has errors.
 
 Network interaction:
 
@@ -220,6 +221,7 @@ Network interaction:
 | `/on_search` (unsolicited) | The seller app pushes catalog changes, such as a new price or an item going out of stock, as they happen. |
 | `/search` | The buyer app pulls only the items changed after a given time. |
 | `/on_search` | The seller app returns the changed items. |
+| `/catalog_rejection` | The buyer app rejects a catalog with errors, such as a price above MRP, listing each error's type, code and path. |
 
 ## Order States
 
