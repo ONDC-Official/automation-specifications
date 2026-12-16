@@ -200,9 +200,9 @@ Network interaction:
 | `/update` | The buyer app reports each delivery state to the seller app. |
 | `/on_update` | The seller app acknowledges each state and marks the order complete once it is delivered. |
 
-### 7. Catalog Updates
+### 7. Catalog Updates and Rejection
 
-Catalogs are kept fresh without resending them in full.
+Catalogs are kept fresh without resending them in full, and a buyer app can reject a catalog that has errors.
 
 Network interaction:
 
@@ -211,6 +211,7 @@ Network interaction:
 | `/on_search` (unsolicited) | The seller app pushes catalog changes, such as a new price or an item going out of stock, as they happen. |
 | `/search` | The buyer app pulls only the items changed after a given time. |
 | `/on_search` | The seller app returns the changed items. |
+| `/catalog_rejection` | The buyer app rejects a catalog with errors, such as a price above MRP, listing each error's type, code and path. |
 
 ## Order States
 

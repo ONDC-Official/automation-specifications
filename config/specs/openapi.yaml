@@ -272,6 +272,58 @@ paths:
                         type: string
                         description: Human readable message describing the error. Used mainly for
                           logging. Not recommended to be shown to the user.
+  /catalog_rejection:
+    post:
+      operationId: catalog_rejection
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                context:
+                  type: object
+                  properties:
+                    domain:
+                      type: string
+                    action:
+                      type: string
+                    country:
+                      type: string
+                    city:
+                      type: string
+                    core_version:
+                      type: string
+                    bap_id:
+                      type: string
+                    bap_uri:
+                      type: string
+                    transaction_id:
+                      type: string
+                    message_id:
+                      type: string
+                    timestamp:
+                      type: string
+                    ttl:
+                      type: string
+                message:
+                  type: object
+                  properties:
+                    errors:
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          type:
+                            type: string
+                          code:
+                            type: string
+                          path:
+                            type: string
+                          message:
+                            type: string
+      responses: *responses
   /confirm:
     post:
       operationId: confirm
