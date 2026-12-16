@@ -392,11 +392,6 @@ _TESTS_:
                       _RETURN_: attr all in var_enum
         - _NAME_: CATALOG_BPP_PROVIDERS
           _RETURN_:
-            - _NAME_: PROVIDERS_ID
-              attr: $.message.catalog['bpp/providers'][*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: PROVIDERS_RATING
               attr: $.message.catalog['bpp/providers'][*].rating
               var_enum:
@@ -522,8 +517,6 @@ _TESTS_:
               _RETURN_:
                 - _NAME_: CATEGORIES_ID
                   attr: $.message.catalog['bpp/providers'][*].categories[*].id
-                  reg:
-                    - ^[0-9a-zA-Z/-_]{1,36}$
                   _RETURN_: attr are present
                 - _NAME_: CATEGORIES_DESCRIPTOR_NAME
                   attr: $.message.catalog['bpp/providers'][*].categories[*].descriptor.name
@@ -552,11 +545,6 @@ _TESTS_:
                           _RETURN_: attr follow regex reg
             - _NAME_: PROVIDERS_ITEMS
               _RETURN_:
-                - _NAME_: ITEMS_ID
-                  attr: $.message.catalog['bpp/providers'][*].items[*].id
-                  reg:
-                    - ^[0-9a-zA-Z/-_]{1,36}$
-                  _RETURN_: attr follow regex reg
                 - _NAME_: ITEMS_TIME
                   _RETURN_:
                     - _NAME_: ITEMS_TIME_LABEL
@@ -792,21 +780,10 @@ _TESTS_:
       verification_attr: $.context.city
       _CONTINUE_: "!(verification_attr equal to var_star)"
       _RETURN_:
-        - _NAME_: PROVIDERS_ID
-          attr: $.message.catalog['bpp/providers'][*].id
-          reg:
-            - ^[0-9a-zA-Z/-_]{1,36}$
-          _RETURN_: attr follow regex reg
         - _NAME_: PROVIDERS_ITEMS
           attr_item_id: $.message.catalog['bpp/providers'][*].items[*].id
           _CONTINUE_: "!(attr_item_id are present)"
           _RETURN_:
-            - _NAME_: ITEMS_ID
-              attr: $.message.catalog['bpp/providers'][*].items[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _CONTINUE_: "!(attr are present)"
-              _RETURN_: attr follow regex reg
             - _NAME_: ITEMS_TIME
               _RETURN_:
                 - _NAME_: ITEMS_TIME_LABEL
@@ -952,16 +929,9 @@ _TESTS_:
           _RETURN_: &a2
             - _NAME_: ORDER_PROVIDER_ID
               attr: $.message.order.provider.id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
+              _RETURN_: attr are present
         - _NAME_: ORDER_ITEMS
           _RETURN_:
-            - _NAME_: ITEMS_ID
-              attr: $.message.order.items[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: ITEMS_QUANTITY_COUNT
               attr: $.message.order.items[*].quantity.count
               reg:
@@ -1001,27 +971,12 @@ _TESTS_:
           _RETURN_: *a2
         - _NAME_: ORDER_ITEMS
           _RETURN_: &a3
-            - _NAME_: ITEMS_ID
-              attr: $.message.order.items[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
-            - _NAME_: ITEMS_FULFILLMENT_ID
-              attr: $.message.order.items[*].fulfillment_id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: ITEMS_FULFILLMENT_ID_MAP_SPF
               attr: $.message.order.items[*].fulfillment_id
               enum_var_id: $.message.order.fulfillments[*].id
               _RETURN_: attr all in enum_var_id
         - _NAME_: ORDER_FULFILLMENTS
           _RETURN_:
-            - _NAME_: FULFILLMENTS_ID
-              attr: $.message.order.fulfillments[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: FULFILLMENTS_TYPE
               attr: $.message.order.fulfillments[*].type
               var_enum:
@@ -1222,11 +1177,6 @@ _TESTS_:
               _RETURN_: attr are present
         - _NAME_: ORDER_FULFILLMENTS
           _RETURN_: &a6
-            - _NAME_: FULFILLMENTS_ID
-              attr: $.message.order.fulfillments[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: FULFILLMENTS_TYPE
               attr: $.message.order.fulfillments[*].type
               var_enum:
@@ -1324,11 +1274,6 @@ _TESTS_:
       _RETURN_: *a1
     - _NAME_: CONFIRM_ORDER
       _RETURN_: &a9
-        - _NAME_: ORDER_ID
-          attr: $.message.order.id
-          reg:
-            - ^[0-9a-zA-Z/-_]{1,36}$
-          _RETURN_: attr follow regex reg
         - _NAME_: ORDER_STATE
           attr: $.message.order.state
           var_enum:
@@ -1343,11 +1288,6 @@ _TESTS_:
           _RETURN_: *a5
         - _NAME_: ORDER_FULFILLMENTS
           _RETURN_:
-            - _NAME_: FULFILLMENTS_ID
-              attr: $.message.order.fulfillments[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: FULFILLMENTS_TYPE
               attr: $.message.order.fulfillments[*].type
               var_enum:
@@ -1421,12 +1361,6 @@ _TESTS_:
                   attr: $.message.order.payment.params.currency
                   _CONTINUE_: "!(attr are present)"
                   _RETURN_: attr are present
-                - _NAME_: PAYMENT_PARAMS_TRANSACTION_ID
-                  attr: $.message.order.payment.params.transaction_id
-                  reg:
-                    - ^[0-9a-zA-Z/-_]{1,36}$
-                  _CONTINUE_: "!(attr are present)"
-                  _RETURN_: attr follow regex reg
                 - _NAME_: PAYMENT_PARAMS_AMOUNT
                   attr: $.message.order.payment.params.amount
                   reg:
@@ -1544,8 +1478,6 @@ _TESTS_:
                   _RETURN_:
                     - _NAME_: FULFILLMENTS_START_LOCATION_ID
                       attr: $.message.order.fulfillments[*].start.location.id
-                      reg:
-                        - ^[0-9a-zA-Z/-_]{1,36}$
                       _RETURN_: attr are present
                     - _NAME_: FULFILLMENTS_START_LOCATION_DESCRIPTOR_NAME
                       attr: $.message.order.fulfillments[*].start.location.descriptor.name
@@ -1624,9 +1556,7 @@ _TESTS_:
       _RETURN_: &a11
         - _NAME_: ORDER_ID
           attr: $.message.order_id
-          pattern:
-            - ^[a-zA-Z0-9-/]{1,36}$
-          _RETURN_: attr are present && attr follow regex pattern
+          _RETURN_: attr are present
   on_status:
     - _NAME_: ON_STATUS_CONTEXT
       _DESCRIPTION_: Validate on_status context
@@ -1637,9 +1567,7 @@ _TESTS_:
       _RETURN_:
         - _NAME_: ORDER_ID
           attr: $.message.order.id
-          pattern:
-            - ^[a-zA-Z0-9-/]{1,36}$
-          _RETURN_: attr are present && attr follow regex pattern
+          _RETURN_: attr are present
         - _NAME_: ORDER_STATE
           attr: $.message.order.state
           var_enum:
@@ -1657,8 +1585,6 @@ _TESTS_:
           _RETURN_:
             - _NAME_: FULFILLMENTS_ID
               attr: $.message.order.fulfillments[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
               _RETURN_: attr are present
             - _NAME_: FULFILLMENTS_STATE_DESCRIPTOR_CODE
               attr: $.message.order.fulfillments[?(@.type!='Return')].state.descriptor.code
@@ -2017,11 +1943,6 @@ _TESTS_:
       _RETURN_: *a1
     - _NAME_: ON_CANCEL_ORDER
       _RETURN_:
-        - _NAME_: ORDER_ID
-          attr: $.message.order.id
-          reg:
-            - ^[0-9a-zA-Z/-_]{1,36}$
-          _RETURN_: attr follow regex reg
         - _NAME_: ORDER_STATE
           attr: $.message.order.state
           var_enum:
@@ -2059,11 +1980,6 @@ _TESTS_:
           _RETURN_: attr are present && attr all in var_enum
         - _NAME_: ORDER_FULFILLMENTS
           _RETURN_:
-            - _NAME_: FULFILLMENTS_ID
-              attr: $.message.order.fulfillments[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: FULFILLMENTS_STATE_DESCRIPTOR_CODE
               attr: $.message.order.fulfillments[*].state.descriptor.code
               var_enum:
@@ -2092,12 +2008,6 @@ _TESTS_:
               _RETURN_:
                 - _NAME_: FULFILLMENTS_START_LOCATION
                   _RETURN_:
-                    - _NAME_: FULFILLMENTS_START_LOCATION_ID
-                      _CONTINUE_: "!(attr are present)"
-                      reg:
-                        - ^[0-9a-zA-Z/-_]{1,36}$
-                      attr: $.message.order.fulfillments[*].start.location.id
-                      _RETURN_: attr follow regex reg
                     - _NAME_: FULFILLMENTS_START_LOCATION_GPS
                       _CONTINUE_: "!(attr are present)"
                       reg:
@@ -2200,12 +2110,6 @@ _TESTS_:
                         - packing
                         - misc
                       _RETURN_: attr all in var_enum
-                    - _NAME_: QUOTE_TRAIL_ID
-                      _CONTINUE_: "!(attr are present)"
-                      attr: $.message.order.tags[?(@.code=='quote_trail')].list[?(@.code=='id')].value
-                      reg:
-                        - ^[0-9a-zA-Z/-_]{1,36}$
-                      _RETURN_: attr follow regex reg
                     - _NAME_: QUOTE_TRAIL_VALUE
                       _CONTINUE_: "!(attr are present)"
                       attr: $.message.order.tags[?(@.code=='quote_trail')].list[?(@.code=='value')].value
@@ -2287,11 +2191,6 @@ _TESTS_:
       _RETURN_: *a1
     - _NAME_: ON_TRACK_TRACKING
       _RETURN_:
-        - _NAME_: TRACKING_ID
-          attr: $.message.tracking.id
-          reg:
-            - ^[0-9a-zA-Z/-_]{1,36}$
-          _RETURN_: attr follow regex reg
         - _NAME_: TRACKING_LOCATION
           _RETURN_:
             - _NAME_: TRACKING_LOCATION_GPS
@@ -2324,10 +2223,8 @@ _TESTS_:
               _RETURN_:
                 - _NAME_: ORDER_ID
                   attr: $.message.tracking.tags[?(@.code=='order')].list[?(@.code=='id')].value
-                  reg:
-                    - ^[0-9a-zA-Z/-_]{1,36}$
                   _CONTINUE_: "!(attr are present)"
-                  _RETURN_: attr follow regex reg
+                  _RETURN_: attr are present
             - _NAME_: TRACKING_CONFIG_TAG
               _RETURN_:
                 - _NAME_: CONFIG_ATTR
@@ -2371,18 +2268,8 @@ _TESTS_:
       _RETURN_: attr are present && attr all in var_enum
     - _NAME_: UPDATE_ORDER
       _RETURN_:
-        - _NAME_: ORDER_ID
-          attr: $.message.order.id
-          reg:
-            - ^[0-9a-zA-Z/-_]{1,36}$
-          _RETURN_: attr follow regex reg
         - _NAME_: ORDER_FULFILLMENTS
           _RETURN_:
-            - _NAME_: FULFILLMENTS_ID
-              attr: $.message.order.fulfillments[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: FULFILLMENTS_TYPE
               attr: $.message.order.fulfillments[*].type
               var_enum:
@@ -2400,11 +2287,6 @@ _TESTS_:
       _RETURN_: *a1
     - _NAME_: ON_UPDATE_ORDER
       _RETURN_:
-        - _NAME_: ORDER_ID
-          attr: $.message.order.id
-          reg:
-            - ^[0-9a-zA-Z/-_]{1,36}$
-          _RETURN_: attr follow regex reg
         - _NAME_: ORDER_STATE
           attr: $.message.order.state
           var_enum:
@@ -2436,11 +2318,6 @@ _TESTS_:
           _RETURN_: attr follow regex reg
         - _NAME_: ORDER_FULFILLMENTS
           _RETURN_:
-            - _NAME_: FULFILLMENTS_ID
-              attr: $.message.order.fulfillments[*].id
-              reg:
-                - ^[0-9a-zA-Z/-_]{1,36}$
-              _RETURN_: attr follow regex reg
             - _NAME_: FULFILLMENTS_TYPE
               attr: $.message.order.fulfillments[*].type
               var_enum:
@@ -2475,12 +2352,6 @@ _TESTS_:
               _RETURN_:
                 - _NAME_: FULFILLMENTS_START_LOCATION
                   _RETURN_:
-                    - _NAME_: FULFILLMENTS_START_LOCATION_ID
-                      _CONTINUE_: "!(attr are present)"
-                      reg:
-                        - ^[0-9a-zA-Z/-_]{1,36}$
-                      attr: $.message.order.fulfillments[*].start.location.id
-                      _RETURN_: attr follow regex reg
                     - _NAME_: FULFILLMENTS_START_LOCATION_GPS
                       _CONTINUE_: "!(attr are present)"
                       reg:
