@@ -1,303 +1,593 @@
 flows:
   - type: playground
-    id: Buyer_Delivery_Flow
-    usecase: GROCERY
+    id: GCR_S01_GENERIC_FULL_CATALOG
+    usecase: GCR_SELLER
     tags:
-      - WORKBENCH
-      - OPTIONAL
-      - REPORTABLE
-    description: A complete end-to-end grocery purchase sequence encompassing product selection, order initialization, confirmation, and shipment tracking through to final delivery updates.
-    config:
-      $ref: ./GROCERY/Buyer_Delivery_Flow.yaml
-  - type: playground
-    id: Buyer_Instructions_And_Delivery_Update_Flow
-    usecase: GROCERY
-    tags:
-      - WORKBENCH
-      - OPTIONAL
-      - REPORTABLE
-    description: A grocery transaction flow covering the complete lifecycle from order selection and initialization to delivery, including the exchange of buyer-specific instructions and multiple status updates.
-    config:
-      $ref: ./GROCERY/Buyer_Instructions_And_Delivery_Update_Flow.yaml
-  - type: playground
-    id: Cancellation_Flow
-    usecase: GROCERY
-    tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: End-to-end grocery order cancellation process where a buyer initiates a cancellation request and the seller confirms the cancellation to finalize the transaction.
+    description: GCR pulls the full catalogue. The seller app ACKs and sends its generic catalogue with bap_id of GCR.
+    meta:
+      order: 1
+      case: S1
+      title: Generic full catalogue to GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Cancellation_Flow.yaml
+      $ref: ./GCR_SELLER/GCR_S01_GENERIC_FULL_CATALOG.yaml
   - type: playground
-    id: Cash_On_Delivery_Flow
-    usecase: GROCERY
+    id: GCR_S02_BUYER_SPECIFIC_CATALOG
+    usecase: GCR_SELLER
     tags:
-      - PRAMAAN
-      - OPTIONAL
-      - REPORTABLE
-      - WORKBENCH
-    description: A grocery order lifecycle where the customer selects items and completes the checkout process using Cash on Delivery, followed by order tracking and multiple status updates until final delivery.
-    config:
-      $ref: ./GROCERY/Cash_On_Delivery_Flow.yaml
-  - type: playground
-    id: Commercial_Model_For_BNP/SNP_Flow
-    usecase: GROCERY
-    tags:
-      - PRAMAAN
-      - OPTIONAL
-      - REPORTABLE
-      - WORKBENCH
-    description: A grocery transaction flow that implements the commercial model for Buyer Network Participants and Seller Network Participants to facilitate a full order lifecycle from item selection to order confirmation.
-    config:
-      $ref: ./GROCERY/Commercial_Model_For_BNP_SNP_Flow.yaml
-  - type: playground
-    id: Delivery_Flow
-    usecase: GROCERY
-    tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: An end-to-end grocery delivery transaction flow covering item selection, order initialization, confirmation, and repeated status polling through to final delivery tracking.
+    description: After the generic catalogue, the seller app sends a buyer-specific full catalogue with bap_id of the test buyer app.
+    meta:
+      order: 2
+      case: S2
+      title: Buyer-specific catalogue to GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow.yaml
+      $ref: ./GCR_SELLER/GCR_S02_BUYER_SPECIFIC_CATALOG.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM(v-1.0.0)
-    usecase: GROCERY
+    id: GCR_S03_ON_DEMAND_PULL
+    usecase: GCR_SELLER
     tags:
-      - WORKBENCH
+      - GCR
       - MANDATORY
       - REPORTABLE
-    description: A complete grocery delivery transaction lifecycle covering order placement and confirmation, integrated with an Item Group Management (IGM) process for handling order issues and resolution.
+    description: The seller app calls the on-demand pull API. GCR responds by sending a full-catalogue search.
+    meta:
+      order: 3
+      case: S3
+      title: On-demand pull request
+      trigger: NP_PULL
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_v-1_0_0_.yaml
+      $ref: ./GCR_SELLER/GCR_S03_ON_DEMAND_PULL.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM(v-2.0.0)
-    usecase: GROCERY
+    id: GCR_S04_INCREMENTAL_SUBSCRIPTION
+    usecase: GCR_SELLER
     tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: A grocery delivery transaction flow incorporating Inter-Gateway Messaging (IGM) for mandatory reporting, encompassing search, order placement, and multiple status and issue lifecycle updates.
+    description: GCR subscribes to incremental updates. The seller app ACKs.
+    meta:
+      order: 4
+      case: S4
+      title: Incremental subscription from GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_v-2_0_0_.yaml
+      $ref: ./GCR_SELLER/GCR_S04_INCREMENTAL_SUBSCRIPTION.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM_No_Action(v-2.0.0)
-    usecase: GROCERY
+    id: GCR_S05_INCREMENTAL_UPDATE
+    usecase: GCR_SELLER
     tags:
-      - WORKBENCH
+      - GCR
       - MANDATORY
       - REPORTABLE
-    description: Standard grocery delivery transaction flow featuring order initiation, confirmation, real-time tracking, and multi-stage issue resolution via the IGM framework.
+    description: With GCR subscribed, the seller app pushes an incremental on_search for a modified provider with a modified or added item.
+    meta:
+      order: 5
+      case: S5
+      title: 'Incremental update: provider and items'
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_No_Action_v-2_0_0_.yaml
+      $ref: ./GCR_SELLER/GCR_S05_INCREMENTAL_UPDATE.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM_Rejection(v-2.0.0)
-    usecase: GROCERY
+    id: GCR_S06_INCREMENTAL_NEW_PROVIDER
+    usecase: GCR_SELLER
     tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: A grocery delivery transaction flow that involves order placement and fulfillment, featuring a sequence of IGM rejections and subsequent updates to the order status.
+    description: With GCR subscribed, the seller app pushes an incremental on_search that adds a new provider.
+    meta:
+      order: 6
+      case: S6
+      title: 'Incremental update: new provider'
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_Rejection_v-2_0_0_.yaml
+      $ref: ./GCR_SELLER/GCR_S06_INCREMENTAL_NEW_PROVIDER.yaml
   - type: playground
-    id: Discovery_Flow_full_catalog
-    usecase: GROCERY
+    id: GCR_S07_NACK_AND_RESEND
+    usecase: GCR_SELLER
     tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: A grocery retail discovery process where a buyer searches for products and the seller returns a full catalog of available items.
+    description: The seller app sends an on_search with a schema error and receives a NACK, then sends a valid on_search.
+    meta:
+      order: 7
+      case: S7
+      title: NACK on schema error, then a valid catalogue
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
+      expectNack:
+        - on_search_invalid
     config:
-      $ref: ./GROCERY/Discovery_Flow_full_catalog.yaml
+      $ref: ./GCR_SELLER/GCR_S07_NACK_AND_RESEND.yaml
   - type: playground
-    id: Discovery_Flow_incremental_catalog
-    usecase: GROCERY
+    id: GCR_S08_REJECTION_FROM_GCR
+    usecase: GCR_SELLER
     tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: A grocery discovery scenario where a buyer performs a search and receives incremental catalog updates through successive search responses to refine product availability.
+    description: GCR sends its catalogue rejection report with bap_id of GCR. The seller app ACKs.
+    meta:
+      order: 8
+      case: S8
+      title: Catalogue rejection from GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Discovery_Flow_incremental_catalog.yaml
+      $ref: ./GCR_SELLER/GCR_S08_REJECTION_FROM_GCR.yaml
   - type: playground
-    id: Discovery_Flow_incremental_catalog_refresh_pull
-    usecase: GROCERY
+    id: GCR_S09_REJECTION_FROM_BUYER
+    usecase: GCR_SELLER
     tags:
-      - WORKBENCH
-      - OPTIONAL
-      - REPORTABLE
-    description: A grocery retail scenario exercising the incremental catalog refresh pull mechanism through repeated search requests and responses to ensure the BPP's product availability and pricing are synchronized.
-    config:
-      $ref: ./GROCERY/Discovery_Flow_incremental_catalog_refresh_pull.yaml
-  - type: playground
-    id: Forced_Cancellation_Flow
-    usecase: GROCERY
-    tags:
-      - WORKBENCH
+      - GCR
       - MANDATORY
       - REPORTABLE
-    description: A comprehensive grocery order lifecycle covering selection and confirmation, followed by repeated status monitoring and a final forced cancellation to update the order state.
+    description: 'GCR forwards a buyer app''s catalogue rejection: bap_id of the buyer app, signed by GCR. The seller app ACKs.'
+    meta:
+      order: 9
+      case: S9
+      title: Catalogue rejection from a buyer app via GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Forced_Cancellation_Flow.yaml
+      $ref: ./GCR_SELLER/GCR_S09_REJECTION_FROM_BUYER.yaml
   - type: playground
-    id: Multi_Option_Fulfillment_Flow
-    usecase: GROCERY
+    id: GCR_B01_FULL_CATALOG_SEARCH
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
-      - OPTIONAL
-      - REPORTABLE
-    description: A complete grocery order lifecycle incorporating multi-option fulfillment selection, order initiation, confirmation, and a comprehensive tracking sequence through multiple status updates.
-    config:
-      $ref: ./GROCERY/Multi_Option_Fulfillment_Flow.yaml
-  - type: playground
-    id: Offers_Flow
-    usecase: GROCERY
-    tags:
-      - WORKBENCH
+      - GCR
       - MANDATORY
       - REPORTABLE
-    description: "End-to-end grocery order with offers: the seller publishes discount, buyXgetY, freebie and slab offers in its catalog, the buyer selects or opts out of them, and the quote carries the applied offers from on_select to on_confirm."
+    description: The buyer app sends a full-catalogue search to GCR and consumes the GCR-signed, gzipped on_search responses.
+    meta:
+      order: 10
+      case: B1
+      title: Full catalogue from GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Offers_Flow.yaml
+      $ref: ./GCR_BUYER/GCR_B01_FULL_CATALOG_SEARCH.yaml
   - type: playground
-    id: Out_Of_Stock_Flow
-    usecase: GROCERY
+    id: GCR_B02_INCREMENTAL_SUBSCRIPTION
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
+      - GCR
       - MANDATORY
       - REPORTABLE
-    description: A transaction flow managing grocery order fulfillment where an item becomes unavailable post-selection, requiring status updates and tracking to handle the out-of-stock scenario through to completion.
+    description: The buyer app subscribes to incremental catalogue updates from GCR.
+    meta:
+      order: 11
+      case: B2
+      title: Incremental subscription to GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Out_Of_Stock_Flow.yaml
+      $ref: ./GCR_BUYER/GCR_B02_INCREMENTAL_SUBSCRIPTION.yaml
   - type: playground
-    id: Out_Of_Stock_Flow(Error-code)
-    usecase: GROCERY
+    id: GCR_B03_INCREMENTAL_UPDATE
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
+      - GCR
       - MANDATORY
       - REPORTABLE
-    description: Handles the scenario where a grocery item is identified as out of stock after selection, triggering an error notification and a redirection for the consumer to modify their order.
+    description: GCR pushes an incremental on_search on the transaction_id of the buyer app's subscription. The buyer app ACKs.
+    meta:
+      order: 12
+      case: B3
+      title: Incremental update from GCR
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Out_Of_Stock_Flow_Error-code_.yaml
+      $ref: ./GCR_BUYER/GCR_B03_INCREMENTAL_UPDATE.yaml
   - type: playground
-    id: RTO_And_Part_Cancellation_Flow
-    usecase: GROCERY
+    id: GCR_B04_REJECTION_PROVIDER_ERROR
+    usecase: GCR_BUYER
     tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: A multi-step grocery order lifecycle encompassing selection, initialization, and confirmation, extending through status updates to handle return-to-origin (RTO) and partial cancellation scenarios.
+    description: GCR serves a catalogue with a provider-level error. The buyer app sends a catalog_rejection naming that provider.
+    meta:
+      order: 13
+      case: B4
+      title: Catalogue rejection for a provider error
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/RTO_And_Part_Cancellation_Flow.yaml
+      $ref: ./GCR_BUYER/GCR_B04_REJECTION_PROVIDER_ERROR.yaml
   - type: playground
-    id: Return_Flow
-    usecase: GROCERY
+    id: GCR_B06_CATALOG_FULL_TAG
+    usecase: GCR_BUYER
     tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: A comprehensive grocery return request workflow covering the end-to-end lifecycle from initial item selection and request initiation to final status synchronization and multi-stage order updates.
+    description: The buyer app sends a search carrying catalog_full with an auto value. GCR ACKs with the bpps_notified tag.
+    meta:
+      order: 14
+      case: B6
+      title: Search with the catalog_full tag
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Return_Flow.yaml
+      $ref: ./GCR_BUYER/GCR_B06_CATALOG_FULL_TAG.yaml
   - type: playground
-    id: Self_Pickup_Flow
-    usecase: GROCERY
+    id: GCR_B07_INDEX_AUTO_FALSE
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
-      - OPTIONAL
-      - REPORTABLE
-    description: A mandatory grocery transaction flow where a customer selects items and completes the order for self-pickup at a retail store location.
-    config:
-      $ref: ./GROCERY/Self_Pickup_Flow.yaml
-  - type: playground
-    id: Slotted_Delivery_Flow
-    usecase: GROCERY
-    tags:
-      - WORKBENCH
-      - OPTIONAL
-      - REPORTABLE
-    description: A grocery delivery transaction flow where the customer selects a specific delivery time slot and tracks the order status through to final fulfillment.
-    config:
-      $ref: ./GROCERY/Slotted_Delivery_Flow.yaml
-  - type: playground
-    id: Replacement_Flow
-    usecase: GROCERY
-    tags:
-      - PRAMAAN
-      - OPTIONAL
-      - REPORTABLE
-      - WORKBENCH
-    description: A grocery replacement flow where a customer selects a replacement item for an unavailable product, initializes and confirms the request, and monitors the order status updates through to finalization.
-    config:
-      $ref: ./GROCERY/Replacement_Flow.yaml
-  - type: playground
-    id: Catalog_Rejection_Flow
-    usecase: GROCERY
-    tags:
-      - PRAMAAN
+      - GCR
       - MANDATORY
       - REPORTABLE
-      - WORKBENCH
-    description: A grocery catalog validation scenario where a search request is processed and subsequently rejected due to catalog discrepancies or compliance failures.
+    description: For catalog_full auto = false, GCR ACKs with bpps_notified and sends one index on_search per seller app.
+    meta:
+      order: 15
+      case: B7
+      title: Index only (auto = false)
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Catalog_Rejection_Flow.yaml
-
-  # _______________IGM seller-raised _______________
-
+      $ref: ./GCR_BUYER/GCR_B07_INDEX_AUTO_FALSE.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM_Seller_Raised(v-1.0.0)
-    usecase: GROCERY
+    id: GCR_B08A_PAGES_AUTO_TRUE
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
-      # - PRAMAAN
-      # - MANDATORY
-      # - REPORTABLE
-    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 1.0.0 issue (source type SELLER) against the buyer app (BAP) for a settlement shortfall. The buyer app acknowledges and resolves it, and the seller app closes the issue. Same steps as the IGM 1.0.0 flow with the seller app as the complainant.
+      - GCR
+      - MANDATORY
+      - REPORTABLE
+    description: For catalog_full auto = true, GCR sends the index and then one unsolicited page per provider.
+    meta:
+      order: 16
+      case: B8a
+      title: Index and pages (auto = true)
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_Seller_Raised_v-1_0_0_.yaml
-
+      $ref: ./GCR_BUYER/GCR_B08A_PAGES_AUTO_TRUE.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM_Seller_Raised(v-2.0.0)
-    usecase: GROCERY
+    id: GCR_B08B_PROVIDER_PULL
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
-      # - PRAMAAN
-      # - MANDATORY
-      # - REPORTABLE
-    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The buyer app asks for more information, proposes resolution options, and resolves the issue once the seller app accepts one; the seller app then closes it. Same steps as the IGM 2.0.0 flow with the seller app as the complainant.
+      - GCR
+      - MANDATORY
+      - REPORTABLE
+    description: The buyer app pulls a single provider from the index, using context.bpp_id and message.intent.provider.id.
+    meta:
+      order: 17
+      case: B8b
+      title: Pull one provider's catalogue
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_Seller_Raised_v-2_0_0_.yaml
-
+      $ref: ./GCR_BUYER/GCR_B08B_PROVIDER_PULL.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM_Seller_Raised_No_Action(v-2.0.0)
-    usecase: GROCERY
+    id: GCR_B09_SELLER_PULL
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
-      # - PRAMAAN
-      # - MANDATORY
-      # - REPORTABLE
-    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The buyer app finds the payout correct and proposes NO_ACTION, which the seller app accepts before closing the issue. Same steps as the IGM 2.0.0 No Action flow with the seller app as the complainant.
+      - GCR
+      - MANDATORY
+      - REPORTABLE
+    description: The buyer app pulls one seller app with context.bpp_id and catalog_full auto = true. GCR sends that seller's index and pages.
+    meta:
+      order: 18
+      case: B9
+      title: Pull one seller app's catalogue
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_Seller_Raised_No_Action_v-2_0_0_.yaml
-
+      $ref: ./GCR_BUYER/GCR_B09_SELLER_PULL.yaml
   - type: playground
-    id: Delivery_Flow_With_IGM_Seller_Raised_Rejection(v-2.0.0)
-    usecase: GROCERY
+    id: GCR_B10_FEATURE_DISCOVERY
+    usecase: GCR_BUYER
     tags:
-      - WORKBENCH
-      # - PRAMAAN
-      # - MANDATORY
-      # - REPORTABLE
-    description: A prepaid order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue against the buyer app (BAP) for a settlement shortfall. The seller app rejects the first resolution, escalates after the second, accepts the grievance officer's resolution and closes the issue. Same steps as the IGM 2.0.0 Rejection flow with the seller app as the complainant.
+      - GCR
+      - MANDATORY
+      - REPORTABLE
+    description: 'The buyer app sends a feature discovery search: no context.city, with the bap_features tag. GCR ACKs.'
+    meta:
+      order: 19
+      case: B10
+      title: Feature discovery search
+      catalogues:
+        - ONDC:RET10@1.2.0
+        - ONDC:RET10@1.2.5
+        - ONDC:RET11@1.2.0
+        - ONDC:RET11@1.2.5
+        - ONDC:RET12@1.2.0
+        - ONDC:RET12@1.2.5
+        - ONDC:RET13@1.2.0
+        - ONDC:RET13@1.2.5
+        - ONDC:RET14@1.2.0
+        - ONDC:RET14@1.2.5
+        - ONDC:RET15@1.2.0
+        - ONDC:RET15@1.2.5
+        - ONDC:RET16@1.2.0
+        - ONDC:RET16@1.2.5
+        - ONDC:RET18@1.2.0
+        - ONDC:RET18@1.2.5
     config:
-      $ref: ./GROCERY/Delivery_Flow_With_IGM_Seller_Raised_Rejection_v-2_0_0_.yaml
+      $ref: ./GCR_BUYER/GCR_B10_FEATURE_DISCOVERY.yaml

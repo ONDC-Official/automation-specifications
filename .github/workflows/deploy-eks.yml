@@ -1,40 +1,66 @@
-name: Build and Deploy ONIX Service
+name: Publish GCR compliance flows
+
+# This branch carries flows only. They run on the ONIX build of the participant's
+# retail domain, so nothing is built or deployed here: the build is validated,
+# pushed to the db service, and the mock services drop their cached GCR flows.
 
 on:
   push:
     branches:
-      - "draft-*"
-      - "release-*"
+      - "draft-gcr-*"
+      - "release-gcr-*"
 
 jobs:
-  deploy-draft:
-    if: startsWith(github.ref_name, 'draft-')
-    uses: ONDC-Official/automation-specifications/.github/workflows/_onix-deploy-reusable.yml@main
+  publish:
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-      packages: write
-    with:
-      source_ref: ${{ github.sha }}
-      image_tag_prefix: dev
-      deploy_values_file: k8/aws/helm/domain-layer/values.yaml
-    secrets:
-      db_api_key: ${{ secrets.EKS_DB_SERVICE_API_KEY }}
-      db_api_base_url: ${{ secrets.EKS_DB_SERVICE_BASE_URL }}
-      redis_password: ${{ secrets.REDIS_PASSWORD }}
-      iac_repo_pat: ${{ secrets.IAC_REPO_PAT }}
+    env:
+      IS_RELEASE: ${{ startsWith(github.ref_name, 'release-') }}
+    steps:
+      - name: Checkout specification repo
+        uses: actions/checkout@v4
 
-  deploy-release:
-    if: startsWith(github.ref_name, 'release-')
-    uses: ONDC-Official/automation-specifications/.github/workflows/_onix-deploy-reusable.yml@main
-    permissions:
-      contents: read
-      packages: write
-    with:
-      source_ref: ${{ github.sha }}
-      image_tag_prefix: prod
-      db_api_base_url: ${{ vars.STAGING_EKS_DB_SERVICE_BASE_URL }}
-      deploy_values_file: k8/aws/helm/domain-layer/values-staging.yaml
-    secrets:
-      db_api_key: ${{ secrets.STAGING_EKS_DB_SERVICE_API_KEY }}
-      redis_password: ${{ secrets.REDIS_PASSWORD }}
-      iac_repo_pat: ${{ secrets.IAC_REPO_PAT }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check generated flows are up to date
+        working-directory: gcr-flows
+        run: |
+          npm install --no-package-lock
+          npm run check
+
+      - name: Parse spec config
+        run: npx -y @ondc/build-tools@latest parse -i config -o build.yaml
+
+      - name: Validate build.yaml
+        run: npx -y @ondc/build-tools@latest validate -i build.yaml
+
+      - name: Generate RAG Table
+        run: npx -y @ondc/build-tools@latest gen-rag-table -i build.yaml -o generated
+
+      - name: Push to DB
+        env:
+          API_KEY: ${{ startsWith(github.ref_name, 'release-') && secrets.STAGING_EKS_DB_SERVICE_API_KEY || secrets.EKS_DB_SERVICE_API_KEY }}
+          API_BASE_URL: ${{ startsWith(github.ref_name, 'release-') && vars.STAGING_EKS_DB_SERVICE_BASE_URL || secrets.EKS_DB_SERVICE_BASE_URL }}
+        run: |
+          npx -y @ondc/build-tools@latest push-to-db -f build.yaml -t generated/raw_table.json -u "$API_BASE_URL" -k "$API_KEY"
+
+      - name: Clear cached GCR flows in the mock services
+        working-directory: gcr-flows
+        run: |
+          if [[ "${IS_RELEASE}" == "true" ]]; then
+            BASE_URL="https://workbench.ondc.tech"
+          else
+            BASE_URL="https://dev-workbench.ondc.tech"
+          fi
+          # every retail domain/version GCR has a catalogue for; one not deployed is skipped
+          BUILDS=$(node -e 'console.log(Object.keys(require("./build").loadTemplates()).join(" "))')
+          for build in ${BUILDS}; do
+            domain="${build%@*}"
+            version="${build#*@}"
+            curl --fail --location --request DELETE \
+              "${BASE_URL}/mock/${domain}/${version}/backdoor/clear-flows?domain=ONDC%3AGCR*" || true
+          done
