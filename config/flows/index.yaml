@@ -26,6 +26,33 @@ flows:
     description: "Reconciliation where the receiver cannot match the order: the collector sends recon and the receiver responds with on_recon carrying error 70030 (Invalid Order Id)."
     config:
       $ref: ./RSF/Settlement_Order_Mismatch.yaml
+  - type: playground
+    id: Settlement_Full_Paid_Seller_Initiated
+    usecase: RSF
+    tags:
+      - WORKBENCH
+      - REPORTABLE
+    description: "Seller-initiated reconciliation of a fully paid settlement: the seller sends recon with all settlements SETTLED, and the buyer responds with on_recon agreeing (recon_accord true) with no difference in amount."
+    config:
+      $ref: ./RSF/Settlement_Full_Paid_Seller_Initiated.yaml
+  - type: playground
+    id: Settlement_Order_Mismatch_Seller_Initiated
+    usecase: RSF
+    tags:
+      - WORKBENCH
+      - REPORTABLE
+    description: "Seller-initiated reconciliation where the buyer cannot match the order: the seller sends recon and the buyer responds with on_recon carrying error 70030 (Invalid Order Id)."
+    config:
+      $ref: ./RSF/Settlement_Order_Mismatch_Seller_Initiated.yaml
+  - type: playground
+    id: Settlement_Underpaid_Or_Overpaid_Seller_Initiated
+    usecase: RSF
+    tags:
+      - WORKBENCH
+      - REPORTABLE
+    description: "Seller-initiated reconciliation through recon and on_recon: the seller sends recon, the buyer responds with on_recon expressing disagreement (recon_accord false) with the difference per unsettled settlement, the seller sends recon again agreeing to the buyer's values, and the buyer responds with on_recon agreeing (recon_accord true)."
+    config:
+      $ref: ./RSF/Settlement_Underpaid_Or_Overpaid_Seller_Initiated.yaml
   # - type: playground
   #   id: RECON_seller_initiated
   #   usecase: RSF

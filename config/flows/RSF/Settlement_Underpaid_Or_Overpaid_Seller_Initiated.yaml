@@ -1,0 +1,894 @@
+meta:
+  domain: ONDC:NTS10
+  version: 2.1.0
+  flowId: Settlement_Underpaid_Or_Overpaid_Seller_Initiated
+  flowName: Settlement Underpaid Or Overpaid (RECON seller initiated)
+  config_version: 0.0.0001
+  description: Reconciliation through the recon and on_recon APIs. The seller (BPP) sends /recon with the order and settlement details, the buyer (BAP) responds with on_recon expressing disagreement (recon_accord false) with the difference (diff_value) for the unsettled settlements, the seller (BPP) sends /recon again agreeing to the counterparty values, and the buyer (BAP) responds with on_recon agreeing (recon_accord true) and the due date for the settlement in the next cycle.
+  use_case_id: RSF
+transaction_data:
+  transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+  latest_timestamp: '1970-01-01T00:00:00.000Z'
+  bap_id: collector-app.com
+  bap_uri: https://collector-app.com/ondc/1.0/
+  bpp_id: receiver-app.com
+  bpp_uri: https://receiver-app.com/ondc/
+steps:
+- api: recon
+  action_id: recon_1
+  owner: BPP
+  responseFor: null
+  unsolicited: false
+  description: The seller (BPP) sends /recon to the buyer (BAP) with the order, its quote breakup and the settlements it holds, to understand the discrepancy in the settlement instructions.
+  mock:
+    generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICoKICogQHBhcmFtIHtPYmplY3R9IGRlZmF1bHRQYXlsb2FkIC0gVGhlIGJhc2UgcGF5bG9hZCBvYmplY3Qgd2l0aCBjb250ZXh0IGFscmVhZHkgcG9wdWxhdGVkLgogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiBAcmV0dXJucyB7T2JqZWN0fSBUaGUgZ2VuZXJhdGVkIHBheWxvYWQgb2JqZWN0IHRvIGJlIHNlbnQgaW4gdGhlIEFQSSByZXF1ZXN0LgogKi8KYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IGkgPSBzZXNzaW9uRGF0YS51c2VyX2lucHV0cyB8fCB7fTsKICAgIGNvbnN0IG5vdyA9IGN1cnJlbnRUaW1lc3RhbXAoKTsKICAgIGNvbnN0IGN0eCA9IGRlZmF1bHRQYXlsb2FkLmNvbnRleHQ7CiAgICBjdHgudGltZXN0YW1wID0gbm93OwogICAgY3R4Lm1lc3NhZ2VfaWQgPSB1dWlkdjQoKTsKICAgIGN0eC50dGwgPSBpLnR0bCA/PyBjdHgudHRsOwoKICAgIGNvbnN0IG9yZGVyID0gZGVmYXVsdFBheWxvYWQubWVzc2FnZS5vcmRlcnNbMF07CiAgICBjb25zdCBjdXJyZW5jeSA9IGkuY3VycmVuY3kgPz8gb3JkZXIucXVvdGUucHJpY2UuY3VycmVuY3k7CiAgICBjb25zdCBtb25leSA9ICh2YWx1ZSkgPT4gKHsgY3VycmVuY3ksIHZhbHVlOiBTdHJpbmcodmFsdWUpIH0pOwogICAgY29uc3QgaGFzID0gKHYpID0+IHYgIT09IHVuZGVmaW5lZCAmJiB2ICE9PSBudWxsICYmIHYgIT09ICIiOwoKICAgIGNvbnN0IHRvQnJlYWt1cCA9IChiKSA9PiB7CiAgICAgIGNvbnN0IGxpbmUgPSB7ICJAb25kYy9vcmcvaXRlbV9pZCI6IGIuaXRlbV9pZCB9OwogICAgICBpZiAoaGFzKGIucXVhbnRpdHlfY291bnQpKSBsaW5lWyJAb25kYy9vcmcvaXRlbV9xdWFudGl0eSJdID0geyBjb3VudDogTnVtYmVyKGIucXVhbnRpdHlfY291bnQpIH07CiAgICAgIGxpbmUudGl0bGUgPSBiLnRpdGxlOwogICAgICBsaW5lWyJAb25kYy9vcmcvdGl0bGVfdHlwZSJdID0gYi50aXRsZV90eXBlOwogICAgICBsaW5lLnByaWNlID0gbW9uZXkoYi5wcmljZSk7CiAgICAgIGNvbnN0IGl0ZW0gPSB7fTsKICAgICAgaWYgKGhhcyhiLmF2YWlsYWJsZV9jb3VudCkgfHwgaGFzKGIubWF4aW11bV9jb3VudCkpIHsKICAgICAgICBpdGVtLnF1YW50aXR5ID0ge307CiAgICAgICAgaWYgKGhhcyhiLmF2YWlsYWJsZV9jb3VudCkpIGl0ZW0ucXVhbnRpdHkuYXZhaWxhYmxlID0geyBjb3VudDogU3RyaW5nKGIuYXZhaWxhYmxlX2NvdW50KSB9OwogICAgICAgIGlmIChoYXMoYi5tYXhpbXVtX2NvdW50KSkgaXRlbS5xdWFudGl0eS5tYXhpbXVtID0geyBjb3VudDogU3RyaW5nKGIubWF4aW11bV9jb3VudCkgfTsKICAgICAgfQogICAgICBpZiAoaGFzKGIuaXRlbV9wcmljZSkpIGl0ZW0ucHJpY2UgPSBtb25leShiLml0ZW1fcHJpY2UpOwogICAgICBpZiAoaGFzKGIucXVvdGVfdHlwZV90YWcpKSBpdGVtLnRhZ3MgPSBbeyBjb2RlOiAicXVvdGUiLCBsaXN0OiBbeyBjb2RlOiAidHlwZSIsIHZhbHVlOiBiLnF1b3RlX3R5cGVfdGFnIH1dIH1dOwogICAgICBpZiAoT2JqZWN0LmtleXMoaXRlbSkubGVuZ3RoKSBsaW5lLml0ZW0gPSBpdGVtOwogICAgICByZXR1cm4gbGluZTsKICAgIH07CgogICAgY29uc3Qgb3JkZXJJZCA9IGkub3JkZXJfaWQgPz8gb3JkZXIuaWQ7CgogICAgLy8gT25lIGFkanVzdG1lbnRfYW1vdW50IG9iamVjdCBwZXIgc2V0dGxlbWVudDsgcmVmX2lkIGlzIG9wdGlvbmFsIG9ubHkgZm9yIFBFTkFMVFkKICAgIC8vIChPUkRFUiBkZWZhdWx0cyB0byB0aGUgb3JkZXIgaWQsIFNFVFRMRU1FTlQgdG8gdGhlIHNldHRsZW1lbnQncyBvd24gaWQpCiAgICBjb25zdCB0b0FkanVzdG1lbnQgPSAocykgPT4gewogICAgICBjb25zdCByZWZUeXBlID0gcy5hZGp1c3RtZW50X3JlZl90eXBlIHx8ICJPUkRFUiI7CiAgICAgIGNvbnN0IHJlZklkID0gaGFzKHMuYWRqdXN0bWVudF9yZWZfaWQpCiAgICAgICAgPyBzLmFkanVzdG1lbnRfcmVmX2lkCiAgICAgICAgOiByZWZUeXBlID09PSAiT1JERVIiID8gb3JkZXJJZCA6IHJlZlR5cGUgPT09ICJTRVRUTEVNRU5UIiA/IHMuc2V0dGxlbWVudF9pZCA6IHVuZGVmaW5lZDsKICAgICAgY29uc3QgYWRqID0ge307CiAgICAgIGlmIChoYXMocmVmSWQpKSBhZGoucmVmX2lkID0gcmVmSWQ7CiAgICAgIGFkai5yZWZfdHlwZSA9IHJlZlR5cGU7CiAgICAgIGFkai5jdXJyZW5jeSA9IGN1cnJlbmN5OwogICAgICBhZGoudmFsdWUgPSBTdHJpbmcocy5hZGp1c3RtZW50X3ZhbHVlKTsKICAgICAgcmV0dXJuIGFkajsKICAgIH07CgogICAgLy8gUlNGIDIuMS4wOiByZWNvbiBjYXJyaWVzIG9uZSBzZXR0bGVtZW50IHN0YXR1cyAtIGNvbGxlY3Rvcl9zdGF0dXMgb3IgcmVjZWl2ZXJfc3RhdHVzLCBhcyBjaG9zZW4gaW4gdGhlIGZvcm0gLQogICAgLy8gKG5vIHNldHRsZW1lbnQgc3RhdHVzIC8gdHlwZSksIGZvbGxvd2VkIGJ5IHJlbWFya3MgYW5kIGFkanVzdG1lbnRfYW1vdW50CiAgICBjb25zdCB0b1NldHRsZW1lbnQgPSAocykgPT4gewogICAgICBjb25zdCBzdGF0dXNGaWVsZCA9IHMuc3RhdHVzX2ZpZWxkID09PSAiY29sbGVjdG9yX3N0YXR1cyIgPyAiY29sbGVjdG9yX3N0YXR1cyIgOiAicmVjZWl2ZXJfc3RhdHVzIjsKICAgICAgY29uc3Qgb3V0ID0gewogICAgICAgIGlkOiBzLnNldHRsZW1lbnRfaWQsCiAgICAgICAgY291bnRlcnBhcnR5X2lkOiBzLmNvdW50ZXJwYXJ0eV9pZCA/PyBjdHguYmFwX2lkLAogICAgICAgIHBheW1lbnRfaWQ6IHMucGF5bWVudF9pZCwKICAgICAgICBbc3RhdHVzRmllbGRdOiBzLnNldHRsZW1lbnRfc3RhdHVzLAogICAgICB9OwogICAgICBpZiAoaGFzKHMucmVtYXJrc19zaG9ydF9kZXNjKSB8fCBoYXMocy5yZW1hcmtzX2xvbmdfZGVzYykpIHsKICAgICAgICBvdXQucmVtYXJrcyA9IHt9OwogICAgICAgIGlmIChoYXMocy5yZW1hcmtzX3Nob3J0X2Rlc2MpKSBvdXQucmVtYXJrcy5zaG9ydF9kZXNjID0gcy5yZW1hcmtzX3Nob3J0X2Rlc2M7CiAgICAgICAgaWYgKGhhcyhzLnJlbWFya3NfbG9uZ19kZXNjKSkgb3V0LnJlbWFya3MubG9uZ19kZXNjID0gcy5yZW1hcmtzX2xvbmdfZGVzYzsKICAgICAgfQogICAgICBvdXQuYW1vdW50ID0gbW9uZXkocy5hbW91bnQpOwogICAgICBmb3IgKGNvbnN0IGtleSBvZiBbImNvbW1pc3Npb24iLCAid2l0aGhvbGRpbmdfYW1vdW50IiwgInRjcyIsICJ0ZHMiLCAiZGVsYXlfYW1vdW50Il0pIHsKICAgICAgICBpZiAoaGFzKHNba2V5XSkpIG91dFtrZXldID0gbW9uZXkoc1trZXldKTsKICAgICAgfQogICAgICBpZiAocy5zZXR0bGVtZW50X3N0YXR1cyA9PT0gIlNFVFRMRUQiICYmIGhhcyhzLnNldHRsZW1lbnRfcmVmX25vKSkgb3V0LnNldHRsZW1lbnRfcmVmX25vID0gcy5zZXR0bGVtZW50X3JlZl9ubzsKICAgICAgaWYgKGhhcyhzLmFkanVzdG1lbnRfdmFsdWUpKSBvdXQuYWRqdXN0bWVudF9hbW91bnQgPSBbdG9BZGp1c3RtZW50KHMpXTsKICAgICAgb3V0LnVwZGF0ZWRfYXQgPSBzLnVwZGF0ZWRfYXQgPz8gbm93OwogICAgICByZXR1cm4gb3V0OwogICAgfTsKCiAgICBvcmRlci5pZCA9IG9yZGVySWQ7CiAgICBvcmRlci5zdGF0dXMgPSBpLm9yZGVyX3N0YXR1cyA/PyBvcmRlci5zdGF0dXM7CiAgICBvcmRlci5xdW90ZSA9IHsKICAgICAgcHJpY2U6IG1vbmV5KGkucXVvdGVfdmFsdWUgPz8gb3JkZXIucXVvdGUucHJpY2UudmFsdWUpLAogICAgICBicmVha3VwOiBpLnF1b3RlX2JyZWFrdXAgPyBpLnF1b3RlX2JyZWFrdXAubWFwKHRvQnJlYWt1cCkgOiBvcmRlci5xdW90ZS5icmVha3VwLAogICAgICB0dGw6IGkucXVvdGVfdHRsID8/IG9yZGVyLnF1b3RlLnR0bCwKICAgIH07CiAgICBvcmRlci5zZXR0bGVtZW50cyA9IGkuc2V0dGxlbWVudHMgPyBpLnNldHRsZW1lbnRzLm1hcCh0b1NldHRsZW1lbnQpIDogb3JkZXIuc2V0dGxlbWVudHM7CiAgICByZXR1cm4gZGVmYXVsdFBheWxvYWQ7CiAgfSBjYXRjaCAoZXJyb3IpIHsKICAgIGNvbnNvbGUuZXJyb3IoInJlY29uIGdlbmVyYXRlIGZhaWxlZDoiLCBlcnJvcik7CiAgICByZXR1cm4gZGVmYXVsdFBheWxvYWQ7CiAgfQp9Cg==
+    validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGFnYWluc3QgZGF0YSBzYXZlZCBmcm9tIHByZXZpb3VzIHN0ZXBzLgogKgogKiBAcGFyYW0ge09iamVjdH0gdGFyZ2V0UGF5bG9hZCAtIFRoZSBpbmNvbWluZyByZXF1ZXN0IHBheWxvYWQgdG8gdmFsaWRhdGUuCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIGNvbnN0IG9yZGVyID0gdGFyZ2V0UGF5bG9hZD8ubWVzc2FnZT8ub3JkZXJzPy5bMF07CgogIC8vIFJTRiAyLjEuMCBzZXR0bGVtZW50czogb25lIG9mIGNvbGxlY3Rvcl9zdGF0dXMgLyByZWNlaXZlcl9zdGF0dXMgcmVwbGFjZSB0aGUgc2V0dGxlbWVudCBzdGF0dXMsIHR5cGUgaXMgcmVtb3ZlZCwKICAvLyByZW1hcmtzIChzaG9ydF9kZXNjLCBsb25nX2Rlc2MpIGFuZCBhZGp1c3RtZW50X2Ftb3VudCAocmVmX2lkLCByZWZfdHlwZSwgY3VycmVuY3ksIHZhbHVlKSBhcmUgYWRkZWQKICBjb25zdCBTVEFUVVNFUyA9IFsiU0VUVExFRCIsICJQRU5ESU5HIiwgIlRPX0JFX0lOSVRJQVRFRCJdOwogIGNvbnN0IFJFRl9UWVBFUyA9IFsiT1JERVIiLCAiU0VUVExFTUVOVCIsICJQRU5BTFRZIl07CiAgY29uc3QgU1RBVFVTX0tFWVMgPSBbImNvbGxlY3Rvcl9zdGF0dXMiLCAicmVjZWl2ZXJfc3RhdHVzIl07CiAgY29uc3QgQU1PVU5UID0gL14tP1xkKyhcLlxkezEsMn0pPyQvOwogIGZvciAoY29uc3QgW2ksIHNdIG9mIChvcmRlcj8uc2V0dGxlbWVudHMgPz8gW10pLmVudHJpZXMoKSkgewogICAgZm9yIChjb25zdCBrZXkgb2YgWyJzdGF0dXMiLCAidHlwZSJdKSB7CiAgICAgIGlmIChzICYmIGtleSBpbiBzKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS4ke2tleX0gbXVzdCBub3QgYmUgc2VudCBpbiByZWNvbmAgfTsKICAgIH0KICAgIGNvbnN0IHNlbnQgPSBTVEFUVVNfS0VZUy5maWx0ZXIoKGtleSkgPT4gcyAmJiBrZXkgaW4gcyk7CiAgICBpZiAoc2VudC5sZW5ndGggIT09IDEpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dIG11c3QgY2FycnkgZXhhY3RseSBvbmUgb2YgY29sbGVjdG9yX3N0YXR1cyAvIHJlY2VpdmVyX3N0YXR1cyBpbiByZWNvbmAgfTsKICAgIGZvciAoY29uc3Qga2V5IG9mIHNlbnQpIHsKICAgICAgaWYgKCFTVEFUVVNFUy5pbmNsdWRlcyhzPy5ba2V5XSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLiR7a2V5fSBtdXN0IGJlIG9uZSBvZiAke1NUQVRVU0VTLmpvaW4oIiwgIil9YCB9OwogICAgfQogICAgY29uc3Qgc2V0dGxlZCA9IHNlbnQuc29tZSgoa2V5KSA9PiBzW2tleV0gPT09ICJTRVRUTEVEIik7CiAgICAvLyBzZXR0bGVtZW50X3JlZl9ubyBpcyByZXF1aXJlZCBvbmx5IHdoZW4gdGhlIHNldHRsZW1lbnQgaXMgU0VUVExFRAogICAgaWYgKHNldHRsZWQgJiYgKHR5cGVvZiBzLnNldHRsZW1lbnRfcmVmX25vICE9PSAic3RyaW5nIiB8fCBzLnNldHRsZW1lbnRfcmVmX25vLnRyaW0oKSA9PT0gIiIpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLnNldHRsZW1lbnRfcmVmX25vIGlzIHJlcXVpcmVkIHdoZW4gdGhlIHNldHRsZW1lbnQgc3RhdHVzIGlzIFNFVFRMRURgIH07CiAgICB9CiAgICBpZiAocz8ucmVtYXJrcyAhPT0gdW5kZWZpbmVkKSB7CiAgICAgIGlmICh0eXBlb2Ygcy5yZW1hcmtzICE9PSAib2JqZWN0IiB8fCBzLnJlbWFya3MgPT09IG51bGwgfHwgQXJyYXkuaXNBcnJheShzLnJlbWFya3MpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5yZW1hcmtzIG11c3QgYmUgYW4gb2JqZWN0YCB9OwogICAgICBmb3IgKGNvbnN0IGtleSBvZiBPYmplY3Qua2V5cyhzLnJlbWFya3MpKSB7CiAgICAgICAgaWYgKCFbInNob3J0X2Rlc2MiLCAibG9uZ19kZXNjIl0uaW5jbHVkZXMoa2V5KSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0ucmVtYXJrcy4ke2tleX0gaXMgbm90IGFsbG93ZWQgKHNob3J0X2Rlc2MsIGxvbmdfZGVzYyBvbmx5KWAgfTsKICAgICAgICBpZiAodHlwZW9mIHMucmVtYXJrc1trZXldICE9PSAic3RyaW5nIikgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0ucmVtYXJrcy4ke2tleX0gbXVzdCBiZSBhIHN0cmluZ2AgfTsKICAgICAgfQogICAgfQogICAgaWYgKHM/LmFkanVzdG1lbnRfYW1vdW50ICE9PSB1bmRlZmluZWQpIHsKICAgICAgaWYgKCFBcnJheS5pc0FycmF5KHMuYWRqdXN0bWVudF9hbW91bnQpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5hZGp1c3RtZW50X2Ftb3VudCBtdXN0IGJlIGFuIGFycmF5YCB9OwogICAgICBmb3IgKGNvbnN0IFtqLCBhXSBvZiBzLmFkanVzdG1lbnRfYW1vdW50LmVudHJpZXMoKSkgewogICAgICAgIGNvbnN0IGF0ID0gYHNldHRsZW1lbnRzWyR7aX1dLmFkanVzdG1lbnRfYW1vdW50WyR7an1dYDsKICAgICAgICBpZiAoIVJFRl9UWVBFUy5pbmNsdWRlcyhhPy5yZWZfdHlwZSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnJlZl90eXBlIG11c3QgYmUgb25lIG9mICR7UkVGX1RZUEVTLmpvaW4oIiwgIil9YCB9OwogICAgICAgIGlmIChhLnJlZl90eXBlICE9PSAiUEVOQUxUWSIgJiYgKHR5cGVvZiBhLnJlZl9pZCAhPT0gInN0cmluZyIgfHwgYS5yZWZfaWQudHJpbSgpID09PSAiIikpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnJlZl9pZCBpcyByZXF1aXJlZCB3aGVuIHJlZl90eXBlIGlzICR7YS5yZWZfdHlwZX1gIH07CiAgICAgICAgfQogICAgICAgIGlmICh0eXBlb2YgYS5jdXJyZW5jeSAhPT0gInN0cmluZyIgfHwgYS5jdXJyZW5jeSA9PT0gIiIpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LmN1cnJlbmN5IGlzIHJlcXVpcmVkYCB9OwogICAgICAgIGlmICh0eXBlb2YgYS52YWx1ZSAhPT0gInN0cmluZyIgfHwgIUFNT1VOVC50ZXN0KGEudmFsdWUpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke2F0fS52YWx1ZSBpcyByZXF1aXJlZCBhbmQgbXVzdCBiZSBhIGRlY2ltYWwgc3RyaW5nYCB9OwogICAgICAgIGlmIChhLmRpZmZfdmFsdWUgIT09IHVuZGVmaW5lZCkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uZGlmZl92YWx1ZSBtdXN0IG5vdCBiZSBzZW50IGluIHJlY29uIChvbl9yZWNvbiBvbmx5KWAgfTsKICAgICAgfQogICAgfQogIH0KCiAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9Owp9Cg==
+    requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiBtZWV0c1JlcXVpcmVtZW50cyhzZXNzaW9uRGF0YSkgewogIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiUmVxdWlyZW1lbnRzIG1ldCIgfTsKfQo=
+    defaultPayload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:50.897Z'
+        ttl: P1D
+      message:
+        orders:
+        - id: order-1234
+          status: COMPLETED
+          quote:
+            price:
+              currency: INR
+              value: '206.00'
+            breakup:
+            - '@ondc/org/item_id': I1
+              '@ondc/org/item_quantity':
+                count: 1
+              title: Atta
+              '@ondc/org/title_type': item
+              price:
+                currency: INR
+                value: '206.00'
+              item:
+                quantity:
+                  available:
+                    count: '99'
+                  maximum:
+                    count: '99'
+                price:
+                  currency: INR
+                  value: '206.00'
+            ttl: P1D
+          settlements:
+          - id: settlement-id-456
+            counterparty_id: collector-app.com
+            payment_id: pymnt-1
+            receiver_status: PENDING
+            remarks:
+              short_desc: Order adjustment
+              long_desc: INR 50.00 adjusted against order order-1234
+            amount:
+              currency: INR
+              value: '100.00'
+            commission:
+              currency: INR
+              value: '10.00'
+            withholding_amount:
+              currency: INR
+              value: '10.00'
+            tcs:
+              currency: INR
+              value: '10.00'
+            tds:
+              currency: INR
+              value: '10.00'
+            adjustment_amount:
+            - ref_id: order-1234
+              ref_type: ORDER
+              currency: INR
+              value: '50.00'
+            updated_at: '2024-05-07T07:36:50.897Z'
+    saveData:
+      transactionId: $.context.transaction_id
+      latestMessage_id: $.context.message_id
+      latestTimestamp: $.context.timestamp
+      bapId: $.context.bap_id
+      bapUri: $.context.bap_uri
+      bppId: $.context.bpp_id
+      bppUri: $.context.bpp_uri
+      recon_order: $.message.orders[*]
+    inputs:
+      id: rsf_recon_seller_input
+      jsonSchema:
+        $schema: http://json-schema.org/draft-07/schema#
+        type: object
+        properties:
+          order_id:
+            type: string
+            description: Order ID
+            default: order-1234
+          order_status:
+            type: string
+            description: Order status
+            default: COMPLETED
+            enum:
+            - COMPLETED
+          currency:
+            type: string
+            description: Currency
+            default: INR
+            enum:
+            - INR
+          quote_value:
+            type: string
+            description: Order quote total
+            default: '206.00'
+            pattern: ^\d+(\.\d{1,2})?$
+          quote_ttl:
+            type: string
+            description: Quote ttl (ISO 8601 duration)
+            default: P1D
+          quote_breakup:
+            type: array
+            description: Quote breakup lines. One line is filled in; use the Add button below it for more.
+            default:
+            - item_id: I1
+              title: Atta
+              title_type: item
+              price: '206.00'
+              quantity_count: '1'
+              available_count: '99'
+              maximum_count: '99'
+              item_price: '206.00'
+            items:
+              type: object
+              properties:
+                item_id:
+                  type: string
+                  title: Item / fulfillment ID
+                title:
+                  type: string
+                  title: Title
+                title_type:
+                  type: string
+                  title: Title type
+                  enum:
+                  - item
+                  - delivery
+                  - tax
+                  - packing
+                  - misc
+                  - discount
+                  - outofstock
+                  - tax_discount
+                price:
+                  type: string
+                  title: Price
+                  pattern: ^\d+(\.\d{1,2})?$
+                quantity_count:
+                  type: string
+                  title: Item quantity count (optional)
+                  pattern: ^\d+$
+                available_count:
+                  type: string
+                  title: Available count (optional)
+                  pattern: ^\d+$
+                maximum_count:
+                  type: string
+                  title: Maximum count (optional)
+                  pattern: ^\d+$
+                item_price:
+                  type: string
+                  title: Item price (optional)
+                  pattern: ^\d+(\.\d{1,2})?$
+                quote_type_tag:
+                  type: string
+                  title: Quote type tag value (optional, e.g. fulfillment)
+              required:
+              - item_id
+              - title
+              - title_type
+              - price
+          settlements:
+            type: array
+            description: 'Settlement held by the seller: choose which status to send (collector_status or receiver_status) and its value, plus remarks and one adjustment_amount. Use the Add button below it for more settlements.'
+            default:
+            - settlement_id: settlement-id-456
+              counterparty_id: collector-app.com
+              payment_id: pymnt-1
+              status_field: receiver_status
+              settlement_status: PENDING
+              remarks_short_desc: Order adjustment
+              remarks_long_desc: INR 50.00 adjusted against order order-1234
+              amount: '100.00'
+              commission: '10.00'
+              withholding_amount: '10.00'
+              tcs: '10.00'
+              tds: '10.00'
+              adjustment_ref_type: ORDER
+              adjustment_ref_id: order-1234
+              adjustment_value: '50.00'
+              updated_at: '2024-05-07T07:36:50.897Z'
+            items:
+              type: object
+              properties:
+                settlement_id:
+                  type: string
+                  title: Settlement ID
+                counterparty_id:
+                  type: string
+                  title: Counterparty ID (defaults to buyer BAP ID)
+                payment_id:
+                  type: string
+                  title: Payment ID
+                status_field:
+                  type: string
+                  title: Status to send
+                  enum:
+                  - receiver_status
+                  - collector_status
+                  default: receiver_status
+                settlement_status:
+                  type: string
+                  title: Settlement status
+                  enum: &id001
+                  - SETTLED
+                  - PENDING
+                  - TO_BE_INITIATED
+                  default: PENDING
+                remarks_short_desc:
+                  type: string
+                  title: Remarks short description (optional)
+                remarks_long_desc:
+                  type: string
+                  title: Remarks long description (optional)
+                amount:
+                  type: string
+                  title: Amount
+                  pattern: ^\d+(\.\d{1,2})?$
+                commission:
+                  type: string
+                  title: Commission
+                  pattern: ^\d+(\.\d{1,2})?$
+                withholding_amount:
+                  type: string
+                  title: Withholding amount
+                  pattern: ^\d+(\.\d{1,2})?$
+                tcs:
+                  type: string
+                  title: TCS
+                  pattern: ^\d+(\.\d{1,2})?$
+                tds:
+                  type: string
+                  title: TDS
+                  pattern: ^\d+(\.\d{1,2})?$
+                delay_amount:
+                  type: string
+                  title: Delay amount (optional)
+                  pattern: ^\d+(\.\d{1,2})?$
+                settlement_ref_no:
+                  type: string
+                  title: Settlement reference / UTR (required only when receiver_status is SETTLED)
+                adjustment_ref_type:
+                  type: string
+                  title: Adjustment ref type
+                  enum:
+                  - ORDER
+                  - SETTLEMENT
+                  - PENALTY
+                  default: ORDER
+                adjustment_ref_id:
+                  type: string
+                  title: Adjustment ref ID (order / settlement ID; optional for PENALTY)
+                adjustment_value:
+                  type: string
+                  title: Adjustment amount (optional)
+                  pattern: ^\d+(\.\d{1,2})?$
+                updated_at:
+                  type: string
+                  title: Updated at
+                  format: date-time
+              required:
+              - settlement_id
+              - payment_id
+              - status_field
+              - settlement_status
+              - amount
+              - updated_at
+              if:
+                properties:
+                  settlement_status:
+                    const: SETTLED
+                required:
+                - settlement_status
+              then:
+                required:
+                - settlement_ref_no
+                properties:
+                  settlement_ref_no:
+                    type: string
+                    minLength: 1
+        required:
+        - order_id
+        - order_status
+        - quote_value
+        - quote_breakup
+        - settlements
+  examples:
+  - name: example for recon
+    type: request
+    description: Reconciliation call to understand the discrepancy in the settlement instructions
+    payload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:50.897Z'
+        ttl: P1D
+      message:
+        orders:
+        - id: order-1234
+          status: COMPLETED
+          quote:
+            price:
+              currency: INR
+              value: '206.00'
+            breakup:
+            - '@ondc/org/item_id': I1
+              '@ondc/org/item_quantity':
+                count: 1
+              title: Atta
+              '@ondc/org/title_type': item
+              price:
+                currency: INR
+                value: '206.00'
+              item:
+                quantity:
+                  available:
+                    count: '99'
+                  maximum:
+                    count: '99'
+                price:
+                  currency: INR
+                  value: '206.00'
+            ttl: P1D
+          settlements:
+          - id: settlement-id-456
+            counterparty_id: collector-app.com
+            payment_id: pymnt-1
+            receiver_status: PENDING
+            remarks:
+              short_desc: Order adjustment
+              long_desc: INR 50.00 adjusted against order order-1234
+            amount:
+              currency: INR
+              value: '100.00'
+            commission:
+              currency: INR
+              value: '10.00'
+            withholding_amount:
+              currency: INR
+              value: '10.00'
+            tcs:
+              currency: INR
+              value: '10.00'
+            tds:
+              currency: INR
+              value: '10.00'
+            adjustment_amount:
+            - ref_id: order-1234
+              ref_type: ORDER
+              currency: INR
+              value: '50.00'
+            updated_at: '2024-05-07T07:36:50.897Z'
+- api: on_recon
+  action_id: on_recon_1
+  owner: BAP
+  responseFor: recon_1
+  unsolicited: false
+  description: The buyer (BAP) responds to the reconciliation call, expressing disagreement with the information provided in /recon (recon_accord false) and returning collector_status and receiver_status, remarks, and the diff_value (including on adjustment_amount) for the settlements that are not SETTLED.
+  mock:
+    generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICoKICogQHBhcmFtIHtPYmplY3R9IGRlZmF1bHRQYXlsb2FkIC0gVGhlIGJhc2UgcGF5bG9hZCBvYmplY3Qgd2l0aCBjb250ZXh0IGFscmVhZHkgcG9wdWxhdGVkLgogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiBAcmV0dXJucyB7T2JqZWN0fSBUaGUgZ2VuZXJhdGVkIHBheWxvYWQgb2JqZWN0IHRvIGJlIHNlbnQgaW4gdGhlIEFQSSByZXF1ZXN0LgogKi8KYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IGkgPSBzZXNzaW9uRGF0YS51c2VyX2lucHV0cyB8fCB7fTsKICAgIGNvbnN0IHBsdXMgPSAodHMsIG1zKSA9PiBuZXcgRGF0ZShEYXRlLnBhcnNlKHRzKSArIG1zKS50b0lTT1N0cmluZygpOwogICAgY29uc3QgZm10ID0gKG4pID0+IChNYXRoLnJvdW5kKG4gKiAxMDApIC8gMTAwKS50b0ZpeGVkKDIpOwogICAgY29uc3QgTU9ORVkgPSBbImFtb3VudCIsICJjb21taXNzaW9uIiwgIndpdGhob2xkaW5nX2Ftb3VudCIsICJ0Y3MiLCAidGRzIiwgImRlbGF5X2Ftb3VudCJdOwogICAgY29uc3QgcmVjb25BY2NvcmQgPSBpLnJlY29uX2FjY29yZCA/PyBmYWxzZTsKICAgIGNvbnN0IGRpZmZzID0gaS5zZXR0bGVtZW50X2RpZmZzID8/IFtdOwogICAgY29uc3Qgc3RhdHVzSW5wdXRzID0gaS5zZXR0bGVtZW50X3N0YXR1c2VzID8/IFtdOwogICAgY29uc3QgcmVtYXJrSW5wdXRzID0gaS5zZXR0bGVtZW50X3JlbWFya3MgPz8gW107CiAgICBjb25zdCBsYXN0ID0gKGxpc3QsIGlkKSA9PiBsaXN0LmZpbHRlcigoeCkgPT4geC5zZXR0bGVtZW50X2lkID09PSBpZCkucG9wKCk7CgogICAgY29uc3QgcmVjb24gPSBKU09OLnBhcnNlKEpTT04uc3RyaW5naWZ5KHNlc3Npb25EYXRhLnJlY29uX29yZGVyWzBdKSk7CiAgICBjb25zdCByZXF1ZXN0VHMgPSBzZXNzaW9uRGF0YS5sYXRlc3RUaW1lc3RhbXA/LlswXSA/PyBjdXJyZW50VGltZXN0YW1wKCk7CiAgICBkZWZhdWx0UGF5bG9hZC5jb250ZXh0Lm1lc3NhZ2VfaWQgPSBzZXNzaW9uRGF0YS5sYXRlc3RNZXNzYWdlX2lkWzBdOwogICAgZGVmYXVsdFBheWxvYWQuY29udGV4dC50aW1lc3RhbXAgPSBwbHVzKHJlcXVlc3RUcywgMTAwMCk7CgogICAgLy8gb25fcmVjb24gY2FycmllcyBjb2xsZWN0b3Jfc3RhdHVzIGFuZCByZWNlaXZlcl9zdGF0dXMuIEJvdGggZGVmYXVsdCB0byB0aGUgb25lIHN0YXR1cyBzZW50IGluIHJlY29uOwogICAgLy8gZWFjaCBvdmVycmlkZSByb3cgY2hhbmdlcyBvbmUgY2hvc2VuIGZpZWxkIChzdGF0dXNfZmllbGQpIHRvIHNldHRsZW1lbnRfc3RhdHVzLiByZW1hcmtzIGZvbGxvdyB0aGUgc3RhdHVzZXMuCiAgICBjb25zdCBTVEFUVVNfRklFTERTID0gWyJjb2xsZWN0b3Jfc3RhdHVzIiwgInJlY2VpdmVyX3N0YXR1cyJdOwogICAgY29uc3Qgd2l0aFN0YXR1c2VzID0gKHMpID0+IHsKICAgICAgY29uc3QgYmFzZSA9IHMuY29sbGVjdG9yX3N0YXR1cyA/PyBzLnJlY2VpdmVyX3N0YXR1czsKICAgICAgY29uc3Qgc3RhdHVzZXMgPSB7IGNvbGxlY3Rvcl9zdGF0dXM6IHMuY29sbGVjdG9yX3N0YXR1cyA/PyBiYXNlLCByZWNlaXZlcl9zdGF0dXM6IHMucmVjZWl2ZXJfc3RhdHVzID8/IGJhc2UgfTsKICAgICAgZm9yIChjb25zdCByb3cgb2Ygc3RhdHVzSW5wdXRzLmZpbHRlcigoeCkgPT4geC5zZXR0bGVtZW50X2lkID09PSBzLmlkKSkgewogICAgICAgIGlmIChTVEFUVVNfRklFTERTLmluY2x1ZGVzKHJvdy5zdGF0dXNfZmllbGQpICYmIHJvdy5zZXR0bGVtZW50X3N0YXR1cykgc3RhdHVzZXNbcm93LnN0YXR1c19maWVsZF0gPSByb3cuc2V0dGxlbWVudF9zdGF0dXM7CiAgICAgIH0KICAgICAgY29uc3Qgcm0gPSBsYXN0KHJlbWFya0lucHV0cywgcy5pZCk7CiAgICAgIGNvbnN0IHJlbWFya3MgPSBybSA/IHsgc2hvcnRfZGVzYzogcm0uc2hvcnRfZGVzYywgbG9uZ19kZXNjOiBybS5sb25nX2Rlc2MgfSA6IHMucmVtYXJrczsKICAgICAgY29uc3Qgb3V0ID0ge307CiAgICAgIGZvciAoY29uc3QgW2ssIHZdIG9mIE9iamVjdC5lbnRyaWVzKHMpKSB7CiAgICAgICAgaWYgKGsgPT09ICJyZW1hcmtzIikgY29udGludWU7CiAgICAgICAgaWYgKFNUQVRVU19GSUVMRFMuaW5jbHVkZXMoaykpIHsKICAgICAgICAgIGlmICgiY29sbGVjdG9yX3N0YXR1cyIgaW4gb3V0KSBjb250aW51ZTsKICAgICAgICAgIE9iamVjdC5hc3NpZ24ob3V0LCBzdGF0dXNlcyk7CiAgICAgICAgICBpZiAocmVtYXJrcykgb3V0LnJlbWFya3MgPSByZW1hcmtzOwogICAgICAgICAgY29udGludWU7CiAgICAgICAgfQogICAgICAgIG91dFtrXSA9IHY7CiAgICAgIH0KICAgICAgcmV0dXJuIG91dDsKICAgIH07CiAgICBjb25zdCBpc1NldHRsZWQgPSAobykgPT4gby5jb2xsZWN0b3Jfc3RhdHVzID09PSAiU0VUVExFRCIgfHwgby5yZWNlaXZlcl9zdGF0dXMgPT09ICJTRVRUTEVEIjsKCiAgICAvLyBLZWVwIHRoZSBzZXR0bGVtZW50IGtleXMgaW4gdGhlIEFQSSBjb250cmFjdCBvcmRlciAoZmllbGRzIGFkZGVkIGJlbG93IHdvdWxkIG90aGVyd2lzZSBsYW5kIGFmdGVyIHVwZGF0ZWRfYXQpCiAgICBjb25zdCBLRVlfT1JERVIgPSBbImlkIiwgImNvdW50ZXJwYXJ0eV9pZCIsICJwYXltZW50X2lkIiwgImNvbGxlY3Rvcl9zdGF0dXMiLCAicmVjZWl2ZXJfc3RhdHVzIiwgInJlbWFya3MiLCAiZHVlX2RhdGUiLAogICAgICAuLi5NT05FWSwgInNldHRsZW1lbnRfcmVmX25vIiwgImFkanVzdG1lbnRfYW1vdW50IiwgInVwZGF0ZWRfYXQiXTsKICAgIGNvbnN0IHJhbmsgPSAoaykgPT4gKEtFWV9PUkRFUi5pbmNsdWRlcyhrKSA/IEtFWV9PUkRFUi5pbmRleE9mKGspIDogS0VZX09SREVSLmxlbmd0aCk7CiAgICBjb25zdCBvcmRlcmVkID0gKG8pID0+IE9iamVjdC5mcm9tRW50cmllcyhPYmplY3QuZW50cmllcyhvKS5zb3J0KChbeF0sIFt5XSkgPT4gcmFuayh4KSAtIHJhbmsoeSkpKTsKCiAgICBjb25zdCBzZXR0bGVtZW50cyA9IHJlY29uLnNldHRsZW1lbnRzLm1hcCgocykgPT4gb3JkZXJlZChidWlsZChzKSkpOwogICAgZnVuY3Rpb24gYnVpbGQocykgewogICAgICBjb25zdCBvdXQgPSB7IC4uLndpdGhTdGF0dXNlcyhzKSwgdXBkYXRlZF9hdDogcGx1cyhzLnVwZGF0ZWRfYXQsIDEwMDApIH07CiAgICAgIC8vIGRpZmZfdmFsdWUgaXMgb25seSByZXBvcnRlZCB3aGlsZSB0aGUgcmVjZWl2ZXIgZGlzYWdyZWVzLCBhbmQgbmV2ZXIgZm9yIGEgU0VUVExFRCBzZXR0bGVtZW50CiAgICAgIGlmIChyZWNvbkFjY29yZCB8fCBpc1NldHRsZWQob3V0KSkgcmV0dXJuIG91dDsKICAgICAgZm9yIChjb25zdCBrZXkgb2YgTU9ORVkpIHsKICAgICAgICBjb25zdCBlbnRyeSA9IGRpZmZzLmZpbHRlcigoZCkgPT4gZC5zZXR0bGVtZW50X2lkID09PSBzLmlkICYmIGQuZmllbGQgPT09IGtleSkucG9wKCk7CiAgICAgICAgY29uc3Qgc2VudCA9IHNba2V5XT8udmFsdWU7CiAgICAgICAgY29uc3Qgb3duID0gZW50cnk/LmNvbGxlY3Rvcl92YWx1ZSA/PyBzZW50OwogICAgICAgIGlmIChvd24gPT09IHVuZGVmaW5lZCkgY29udGludWU7CiAgICAgICAgb3V0W2tleV0gPSB7CiAgICAgICAgICBjdXJyZW5jeTogc1trZXldPy5jdXJyZW5jeSA/PyByZWNvbi5xdW90ZT8ucHJpY2U/LmN1cnJlbmN5LAogICAgICAgICAgdmFsdWU6IFN0cmluZyhvd24pLAogICAgICAgICAgZGlmZl92YWx1ZTogU3RyaW5nKGVudHJ5Py5kaWZmX3ZhbHVlID8/IGZtdChNYXRoLmFicyhOdW1iZXIob3duKSAtIE51bWJlcihzZW50ID8/IDApKSkpLAogICAgICAgIH07CiAgICAgIH0KICAgICAgaWYgKEFycmF5LmlzQXJyYXkocy5hZGp1c3RtZW50X2Ftb3VudCkpIHsKICAgICAgICBjb25zdCBlbnRyeSA9IGRpZmZzLmZpbHRlcigoZCkgPT4gZC5zZXR0bGVtZW50X2lkID09PSBzLmlkICYmIGQuZmllbGQgPT09ICJhZGp1c3RtZW50X2Ftb3VudCIpLnBvcCgpOwogICAgICAgIG91dC5hZGp1c3RtZW50X2Ftb3VudCA9IHMuYWRqdXN0bWVudF9hbW91bnQubWFwKChhKSA9PiB7CiAgICAgICAgICBjb25zdCBvd24gPSBlbnRyeT8uY29sbGVjdG9yX3ZhbHVlID8/IGEudmFsdWU7CiAgICAgICAgICByZXR1cm4geyAuLi5hLCB2YWx1ZTogU3RyaW5nKG93biksIGRpZmZfdmFsdWU6IFN0cmluZyhlbnRyeT8uZGlmZl92YWx1ZSA/PyBmbXQoTWF0aC5hYnMoTnVtYmVyKG93bikgLSBOdW1iZXIoYS52YWx1ZSA/PyAwKSkpKSB9OwogICAgICAgIH0pOwogICAgICB9CiAgICAgIHJldHVybiBvdXQ7CiAgICB9CgogICAgZGVmYXVsdFBheWxvYWQubWVzc2FnZSA9IHsKICAgICAgb3JkZXJzOiBbeyBpZDogcmVjb24uaWQsIHN0YXR1czogcmVjb24uc3RhdHVzLCBxdW90ZTogcmVjb24ucXVvdGUsIHJlY29uX2FjY29yZDogcmVjb25BY2NvcmQsIHNldHRsZW1lbnRzIH1dLAogICAgfTsKICAgIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKICB9IGNhdGNoIChlcnJvcikgewogICAgY29uc29sZS5lcnJvcigib25fcmVjb24gZ2VuZXJhdGUgZmFpbGVkOiIsIGVycm9yKTsKICAgIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKICB9Cn0K
+    validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGFnYWluc3QgZGF0YSBzYXZlZCBmcm9tIHByZXZpb3VzIHN0ZXBzLgogKgogKiBAcGFyYW0ge09iamVjdH0gdGFyZ2V0UGF5bG9hZCAtIFRoZSBpbmNvbWluZyByZXF1ZXN0IHBheWxvYWQgdG8gdmFsaWRhdGUuCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIGNvbnN0IG9yZGVyID0gdGFyZ2V0UGF5bG9hZD8ubWVzc2FnZT8ub3JkZXJzPy5bMF07CgogIC8vIFJTRiAyLjEuMCBzZXR0bGVtZW50czogY29sbGVjdG9yX3N0YXR1cyBhbmQgcmVjZWl2ZXJfc3RhdHVzIHJlcGxhY2UgdGhlIHNldHRsZW1lbnQgc3RhdHVzLCB0eXBlIGlzIHJlbW92ZWQsCiAgLy8gcmVtYXJrcyAoc2hvcnRfZGVzYywgbG9uZ19kZXNjKSBhbmQgYWRqdXN0bWVudF9hbW91bnQgKHJlZl9pZCwgcmVmX3R5cGUsIGN1cnJlbmN5LCB2YWx1ZSwgZGlmZl92YWx1ZSkgYXJlIGFkZGVkCiAgY29uc3QgU1RBVFVTRVMgPSBbIlNFVFRMRUQiLCAiUEVORElORyIsICJUT19CRV9JTklUSUFURUQiXTsKICBjb25zdCBSRUZfVFlQRVMgPSBbIk9SREVSIiwgIlNFVFRMRU1FTlQiLCAiUEVOQUxUWSJdOwogIGNvbnN0IFNUQVRVU19LRVlTID0gWyJjb2xsZWN0b3Jfc3RhdHVzIiwgInJlY2VpdmVyX3N0YXR1cyJdOwogIGNvbnN0IEFNT1VOVCA9IC9eLT9cZCsoXC5cZHsxLDJ9KT8kLzsKICBmb3IgKGNvbnN0IFtpLCBzXSBvZiAob3JkZXI/LnNldHRsZW1lbnRzID8/IFtdKS5lbnRyaWVzKCkpIHsKICAgIGZvciAoY29uc3Qga2V5IG9mIFsic3RhdHVzIiwgInR5cGUiXSkgewogICAgICBpZiAocyAmJiBrZXkgaW4gcykgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uJHtrZXl9IG11c3Qgbm90IGJlIHNlbnQgaW4gb25fcmVjb25gIH07CiAgICB9CiAgICBjb25zdCBzZW50ID0gU1RBVFVTX0tFWVMuZmlsdGVyKChrZXkpID0+IHMgJiYga2V5IGluIHMpOwogICAgaWYgKHNlbnQubGVuZ3RoICE9PSAyKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XSBtdXN0IGNhcnJ5IGJvdGggY29sbGVjdG9yX3N0YXR1cyBhbmQgcmVjZWl2ZXJfc3RhdHVzIGluIG9uX3JlY29uYCB9OwogICAgZm9yIChjb25zdCBrZXkgb2Ygc2VudCkgewogICAgICBpZiAoIVNUQVRVU0VTLmluY2x1ZGVzKHM/LltrZXldKSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uJHtrZXl9IG11c3QgYmUgb25lIG9mICR7U1RBVFVTRVMuam9pbigiLCAiKX1gIH07CiAgICB9CiAgICBjb25zdCBzZXR0bGVkID0gc2VudC5zb21lKChrZXkpID0+IHNba2V5XSA9PT0gIlNFVFRMRUQiKTsKICAgIC8vIHNldHRsZW1lbnRfcmVmX25vIGlzIHJlcXVpcmVkIG9ubHkgd2hlbiB0aGUgc2V0dGxlbWVudCBpcyBTRVRUTEVECiAgICBpZiAoc2V0dGxlZCAmJiAodHlwZW9mIHMuc2V0dGxlbWVudF9yZWZfbm8gIT09ICJzdHJpbmciIHx8IHMuc2V0dGxlbWVudF9yZWZfbm8udHJpbSgpID09PSAiIikpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uc2V0dGxlbWVudF9yZWZfbm8gaXMgcmVxdWlyZWQgd2hlbiB0aGUgc2V0dGxlbWVudCBzdGF0dXMgaXMgU0VUVExFRGAgfTsKICAgIH0KICAgIGlmIChzPy5yZW1hcmtzICE9PSB1bmRlZmluZWQpIHsKICAgICAgaWYgKHR5cGVvZiBzLnJlbWFya3MgIT09ICJvYmplY3QiIHx8IHMucmVtYXJrcyA9PT0gbnVsbCB8fCBBcnJheS5pc0FycmF5KHMucmVtYXJrcykpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLnJlbWFya3MgbXVzdCBiZSBhbiBvYmplY3RgIH07CiAgICAgIGZvciAoY29uc3Qga2V5IG9mIE9iamVjdC5rZXlzKHMucmVtYXJrcykpIHsKICAgICAgICBpZiAoIVsic2hvcnRfZGVzYyIsICJsb25nX2Rlc2MiXS5pbmNsdWRlcyhrZXkpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5yZW1hcmtzLiR7a2V5fSBpcyBub3QgYWxsb3dlZCAoc2hvcnRfZGVzYywgbG9uZ19kZXNjIG9ubHkpYCB9OwogICAgICAgIGlmICh0eXBlb2Ygcy5yZW1hcmtzW2tleV0gIT09ICJzdHJpbmciKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5yZW1hcmtzLiR7a2V5fSBtdXN0IGJlIGEgc3RyaW5nYCB9OwogICAgICB9CiAgICB9CiAgICBpZiAocz8uYWRqdXN0bWVudF9hbW91bnQgIT09IHVuZGVmaW5lZCkgewogICAgICBpZiAoIUFycmF5LmlzQXJyYXkocy5hZGp1c3RtZW50X2Ftb3VudCkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLmFkanVzdG1lbnRfYW1vdW50IG11c3QgYmUgYW4gYXJyYXlgIH07CiAgICAgIGZvciAoY29uc3QgW2osIGFdIG9mIHMuYWRqdXN0bWVudF9hbW91bnQuZW50cmllcygpKSB7CiAgICAgICAgY29uc3QgYXQgPSBgc2V0dGxlbWVudHNbJHtpfV0uYWRqdXN0bWVudF9hbW91bnRbJHtqfV1gOwogICAgICAgIGlmICghUkVGX1RZUEVTLmluY2x1ZGVzKGE/LnJlZl90eXBlKSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0ucmVmX3R5cGUgbXVzdCBiZSBvbmUgb2YgJHtSRUZfVFlQRVMuam9pbigiLCAiKX1gIH07CiAgICAgICAgaWYgKGEucmVmX3R5cGUgIT09ICJQRU5BTFRZIiAmJiAodHlwZW9mIGEucmVmX2lkICE9PSAic3RyaW5nIiB8fCBhLnJlZl9pZC50cmltKCkgPT09ICIiKSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0ucmVmX2lkIGlzIHJlcXVpcmVkIHdoZW4gcmVmX3R5cGUgaXMgJHthLnJlZl90eXBlfWAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKHR5cGVvZiBhLmN1cnJlbmN5ICE9PSAic3RyaW5nIiB8fCBhLmN1cnJlbmN5ID09PSAiIikgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uY3VycmVuY3kgaXMgcmVxdWlyZWRgIH07CiAgICAgICAgaWYgKHR5cGVvZiBhLnZhbHVlICE9PSAic3RyaW5nIiB8fCAhQU1PVU5ULnRlc3QoYS52YWx1ZSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnZhbHVlIGlzIHJlcXVpcmVkIGFuZCBtdXN0IGJlIGEgZGVjaW1hbCBzdHJpbmdgIH07CiAgICAgICAgaWYgKGEuZGlmZl92YWx1ZSAhPT0gdW5kZWZpbmVkKSB7CiAgICAgICAgICBpZiAoc2V0dGxlZCkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uZGlmZl92YWx1ZSBtdXN0IG5vdCBiZSBzZW50IGZvciBhIFNFVFRMRUQgc2V0dGxlbWVudGAgfTsKICAgICAgICAgIGlmICh0eXBlb2YgYS5kaWZmX3ZhbHVlICE9PSAic3RyaW5nIiB8fCAhQU1PVU5ULnRlc3QoYS5kaWZmX3ZhbHVlKSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uZGlmZl92YWx1ZSBtdXN0IGJlIGEgZGVjaW1hbCBzdHJpbmdgIH07CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfQoKICAvLyBDcm9zcy1zdGVwIHZlcmlmaWNhdGlvbiAoc2tpcHBlZCB3aGVuIHRoZSBwYXlsb2FkIGJlbG9uZ3MgdG8gYW5vdGhlciB0cmFuc2FjdGlvbikKICBjb25zdCBhY3RpdmVUeElkID0gc2Vzc2lvbkRhdGEudHJhbnNhY3Rpb25JZD8uWzBdOwogIGNvbnN0IHNraXBDcm9zc1N0ZXAgPSBCb29sZWFuKGFjdGl2ZVR4SWQpICYmIHRhcmdldFBheWxvYWQ/LmNvbnRleHQ/LnRyYW5zYWN0aW9uX2lkICE9PSBhY3RpdmVUeElkOwoKICBpZiAoIXNraXBDcm9zc1N0ZXApIHsKICAgIGNvbnN0IGV4cGVjdGVkTXNnSWQgPSBzZXNzaW9uRGF0YS5sYXRlc3RNZXNzYWdlX2lkPy5bMF07CiAgICBpZiAoZXhwZWN0ZWRNc2dJZCAmJiB0YXJnZXRQYXlsb2FkPy5jb250ZXh0Py5tZXNzYWdlX2lkICE9PSBleHBlY3RlZE1zZ0lkKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImNvbnRleHQubWVzc2FnZV9pZCBkb2VzIG5vdCBtYXRjaCB0aGUgcmVjb24gaXQgcmVzcG9uZHMgdG8iIH07CiAgICB9CiAgICBjb25zdCByZXF1ZXN0VHMgPSBEYXRlLnBhcnNlKHNlc3Npb25EYXRhLmxhdGVzdFRpbWVzdGFtcD8uWzBdKTsKICAgIGNvbnN0IHJlc3BvbnNlVHMgPSBEYXRlLnBhcnNlKHRhcmdldFBheWxvYWQ/LmNvbnRleHQ/LnRpbWVzdGFtcCk7CiAgICBpZiAoIU51bWJlci5pc05hTihyZXF1ZXN0VHMpICYmICFOdW1iZXIuaXNOYU4ocmVzcG9uc2VUcykgJiYgcmVzcG9uc2VUcyA8PSByZXF1ZXN0VHMpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiY29udGV4dC50aW1lc3RhbXAgbXVzdCBiZSBsYXRlciB0aGFuIHRoZSByZWNvbiBpdCBmb2xsb3dzIiB9OwogICAgfQoKICAgIGNvbnN0IE1PTkVZID0gWyJhbW91bnQiLCAiY29tbWlzc2lvbiIsICJ3aXRoaG9sZGluZ19hbW91bnQiLCAidGNzIiwgInRkcyIsICJkZWxheV9hbW91bnQiXTsKICAgIGNvbnN0IHNvdXJjZU9yZGVyID0gc2Vzc2lvbkRhdGEucmVjb25fb3JkZXI/LlswXTsKICAgIGlmIChzb3VyY2VPcmRlcikgewogICAgICBpZiAob3JkZXI/LmlkICE9PSBzb3VyY2VPcmRlci5pZCkgewogICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogIk9yZGVyIElEIGRvZXMgbm90IG1hdGNoIHRoZSBvcmRlciBpbiByZWNvbiIgfTsKICAgICAgfQogICAgICBmb3IgKGNvbnN0IFtpLCBzXSBvZiAob3JkZXI/LnNldHRsZW1lbnRzID8/IFtdKS5lbnRyaWVzKCkpIHsKICAgICAgICBjb25zdCBzb3VyY2UgPSBzb3VyY2VPcmRlci5zZXR0bGVtZW50cz8uZmluZCgoeCkgPT4geC5pZCA9PT0gcz8uaWQpOwogICAgICAgIGlmICghc291cmNlKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5pZCAke3M/LmlkfSB3YXMgbm90IHByZXNlbnQgaW4gcmVjb25gIH07CiAgICAgICAgfQogICAgICAgIGlmIChzPy5jb3VudGVycGFydHlfaWQgIT09IHNvdXJjZS5jb3VudGVycGFydHlfaWQpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLmNvdW50ZXJwYXJ0eV9pZCBkb2VzIG5vdCBtYXRjaCByZWNvbmAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKHM/LnBheW1lbnRfaWQgIT09IHNvdXJjZS5wYXltZW50X2lkKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5wYXltZW50X2lkIGRvZXMgbm90IG1hdGNoIHJlY29uYCB9OwogICAgICAgIH0KICAgICAgICAvLyBhZGp1c3RtZW50X2Ftb3VudCBlbnRyaWVzIGFyZSBtYXRjaGVkIGJ5IHJlZl90eXBlICsgcmVmX2lkLCBlbHNlIGJ5IHBvc2l0aW9uCiAgICAgICAgY29uc3QgYWRqU291cmNlID0gKGEsIGopID0+CiAgICAgICAgICBzb3VyY2UuYWRqdXN0bWVudF9hbW91bnQ/LmZpbmQoKHgpID0+IHgucmVmX3R5cGUgPT09IGE/LnJlZl90eXBlICYmIHgucmVmX2lkID09PSBhPy5yZWZfaWQpID8/IHNvdXJjZS5hZGp1c3RtZW50X2Ftb3VudD8uW2pdOwogICAgICAgIGNvbnN0IGRpZmZPayA9IChzZW50LCBkaWZmLCBiYXNlKSA9PgogICAgICAgICAgTnVtYmVyKGRpZmYpLnRvRml4ZWQoMikgPT09IChNYXRoLnJvdW5kKE1hdGguYWJzKE51bWJlcihzZW50KSAtIE51bWJlcihiYXNlID8/IDApKSAqIDEwMCkgLyAxMDApLnRvRml4ZWQoMik7CiAgICAgICAgZm9yIChjb25zdCBrZXkgb2YgTU9ORVkpIHsKICAgICAgICAgIGNvbnN0IGRpZmYgPSBzPy5ba2V5XT8uZGlmZl92YWx1ZTsKICAgICAgICAgIGlmIChkaWZmID09PSB1bmRlZmluZWQpIGNvbnRpbnVlOwogICAgICAgICAgaWYgKCFkaWZmT2socz8uW2tleV0/LnZhbHVlLCBkaWZmLCBzb3VyY2U/LltrZXldPy52YWx1ZSkpIHsKICAgICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uJHtrZXl9LmRpZmZfdmFsdWUgZG9lcyBub3QgbWF0Y2ggdGhlIGRpZmZlcmVuY2UgZnJvbSB0aGUgcmVjb24gdmFsdWVgIH07CiAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIGZvciAoY29uc3QgW2osIGFdIG9mIChzPy5hZGp1c3RtZW50X2Ftb3VudCA/PyBbXSkuZW50cmllcygpKSB7CiAgICAgICAgICBpZiAoYT8uZGlmZl92YWx1ZSA9PT0gdW5kZWZpbmVkKSBjb250aW51ZTsKICAgICAgICAgIGlmICghZGlmZk9rKGEudmFsdWUsIGEuZGlmZl92YWx1ZSwgYWRqU291cmNlKGEsIGopPy52YWx1ZSkpIHsKICAgICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uYWRqdXN0bWVudF9hbW91bnRbJHtqfV0uZGlmZl92YWx1ZSBkb2VzIG5vdCBtYXRjaCB0aGUgZGlmZmVyZW5jZSBmcm9tIHRoZSByZWNvbiB2YWx1ZWAgfTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgIH0KICAgIH0KICB9CgogIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiVmFsaWQgcmVxdWVzdCIgfTsKfQo=
+    requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiBtZWV0c1JlcXVpcmVtZW50cyhzZXNzaW9uRGF0YSkgewogIGlmICghc2Vzc2lvbkRhdGEudHJhbnNhY3Rpb25JZD8ubGVuZ3RoKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIHRyYW5zYWN0aW9uIElEIGluIHNlc3Npb24iIH07CiAgfQogIGlmICghc2Vzc2lvbkRhdGEucmVjb25fb3JkZXI/Lmxlbmd0aCkgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiTWlzc2luZyByZWNvbl9vcmRlciBpbiBzZXNzaW9uIOKAlCByZWNvbl8xIGhhcyBub3QgY29tcGxldGVkIiB9OwogIH0KICBpZiAoIXNlc3Npb25EYXRhLmxhdGVzdE1lc3NhZ2VfaWQ/Lmxlbmd0aCkgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiTWlzc2luZyBsYXRlc3RNZXNzYWdlX2lkIGluIHNlc3Npb24g4oCUIHJlY29uXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgfQogIGlmICghc2Vzc2lvbkRhdGEubGF0ZXN0VGltZXN0YW1wPy5sZW5ndGgpIHsKICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogIk1pc3NpbmcgbGF0ZXN0VGltZXN0YW1wIGluIHNlc3Npb24g4oCUIHJlY29uXzEgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgfQogIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiUmVxdWlyZW1lbnRzIG1ldCIgfTsKfQo=
+    defaultPayload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: on_recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:51.897Z'
+        ttl: P1D
+      message: {}
+    saveData:
+      transactionId: $.context.transaction_id
+      latestMessage_id: $.context.message_id
+      latestTimestamp: $.context.timestamp
+      bapId: $.context.bap_id
+      bapUri: $.context.bap_uri
+      bppId: $.context.bpp_id
+      bppUri: $.context.bpp_uri
+      on_recon_order: $.message.orders[*]
+    inputs:
+      id: rsf_on_recon_input
+      jsonSchema:
+        $schema: http://json-schema.org/draft-07/schema#
+        type: object
+        properties:
+          recon_accord:
+            type: boolean
+            description: 'recon_accord: false = buyer disagrees (diff_value is reported), true = buyer agrees (no diff_value)'
+            default: false
+          settlement_diffs:
+            type: array
+            description: Differences reported for settlements whose receiver_status is not SETTLED (used when recon_accord is false), including adjustment_amount. Fields not listed get diff_value 0.00.
+            default:
+            - settlement_id: settlement-id-456
+              field: amount
+              collector_value: '120.00'
+              diff_value: '20.00'
+            - settlement_id: settlement-id-456
+              field: delay_amount
+              collector_value: '20.00'
+              diff_value: '20.00'
+            - settlement_id: settlement-id-456
+              field: adjustment_amount
+              collector_value: '60.00'
+              diff_value: '10.00'
+            items:
+              type: object
+              properties:
+                settlement_id:
+                  type: string
+                  title: Settlement ID (from recon)
+                field:
+                  type: string
+                  title: Field
+                  enum:
+                  - amount
+                  - commission
+                  - withholding_amount
+                  - tcs
+                  - tds
+                  - delay_amount
+                  - adjustment_amount
+                collector_value:
+                  type: string
+                  title: Value held by the buyer
+                  pattern: ^\d+(\.\d{1,2})?$
+                diff_value:
+                  type: string
+                  title: diff_value (blank = computed from recon)
+                  pattern: ^\d+(\.\d{1,2})?$
+              required:
+              - settlement_id
+              - field
+              - collector_value
+          settlement_statuses:
+            type: array
+            default: []
+            description: 'Optional status change per settlement: pick one field (collector_status or receiver_status) and its value. By default both are the status sent in recon.'
+            items:
+              type: object
+              properties:
+                settlement_id:
+                  type: string
+                  title: Settlement ID (from recon)
+                status_field:
+                  type: string
+                  title: Status to change
+                  enum:
+                  - collector_status
+                  - receiver_status
+                settlement_status:
+                  type: string
+                  title: Settlement status
+                  enum: *id001
+              required:
+              - settlement_id
+              - status_field
+              - settlement_status
+          settlement_remarks:
+            type: array
+            description: 'Optional remarks sent by the buyer per settlement (default: remarks from recon)'
+            default:
+            - settlement_id: settlement-id-456
+              short_desc: Order adjustment mismatch
+              long_desc: Order adjustment is INR 60.00 as per buyer books, INR 10.00 more than shared in recon
+            items:
+              type: object
+              properties:
+                settlement_id:
+                  type: string
+                  title: Settlement ID (from recon)
+                short_desc:
+                  type: string
+                  title: Short description
+                long_desc:
+                  type: string
+                  title: Long description
+              required:
+              - settlement_id
+        required:
+        - recon_accord
+  examples:
+  - name: example for on_recon
+    type: request
+    description: Response to the reconciliation call, expressing disagreement with the information provided in /recon
+    payload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: on_recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:51.897Z'
+        ttl: P1D
+      message:
+        orders:
+        - id: order-1234
+          status: COMPLETED
+          quote:
+            price:
+              currency: INR
+              value: '206.00'
+            breakup:
+            - '@ondc/org/item_id': I1
+              '@ondc/org/item_quantity':
+                count: 1
+              title: Atta
+              '@ondc/org/title_type': item
+              price:
+                currency: INR
+                value: '206.00'
+              item:
+                quantity:
+                  available:
+                    count: '99'
+                  maximum:
+                    count: '99'
+                price:
+                  currency: INR
+                  value: '206.00'
+            ttl: P1D
+          recon_accord: false
+          settlements:
+          - id: settlement-id-456
+            counterparty_id: collector-app.com
+            payment_id: pymnt-1
+            collector_status: PENDING
+            receiver_status: PENDING
+            remarks:
+              short_desc: Order adjustment mismatch
+              long_desc: Order adjustment is INR 60.00 as per buyer books, INR 10.00 more than shared in recon
+            amount:
+              currency: INR
+              value: '120.00'
+              diff_value: '20.00'
+            commission:
+              currency: INR
+              value: '10.00'
+              diff_value: '0.00'
+            withholding_amount:
+              currency: INR
+              value: '10.00'
+              diff_value: '0.00'
+            tcs:
+              currency: INR
+              value: '10.00'
+              diff_value: '0.00'
+            tds:
+              currency: INR
+              value: '10.00'
+              diff_value: '0.00'
+            delay_amount:
+              currency: INR
+              value: '20.00'
+              diff_value: '20.00'
+            adjustment_amount:
+            - ref_id: order-1234
+              ref_type: ORDER
+              currency: INR
+              value: '60.00'
+              diff_value: '10.00'
+            updated_at: '2024-05-07T07:36:51.897Z'
+- api: recon
+  action_id: recon_2
+  owner: BPP
+  responseFor: on_recon_1
+  unsolicited: false
+  description: The seller (BPP) sends /recon again with the updated information, agreeing to the values provided by the counterparty in /on_recon.
+  mock:
+    generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICoKICogQHBhcmFtIHtPYmplY3R9IGRlZmF1bHRQYXlsb2FkIC0gVGhlIGJhc2UgcGF5bG9hZCBvYmplY3Qgd2l0aCBjb250ZXh0IGFscmVhZHkgcG9wdWxhdGVkLgogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiBAcmV0dXJucyB7T2JqZWN0fSBUaGUgZ2VuZXJhdGVkIHBheWxvYWQgb2JqZWN0IHRvIGJlIHNlbnQgaW4gdGhlIEFQSSByZXF1ZXN0LgogKi8KYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IHBsdXMgPSAodHMsIG1zKSA9PiBuZXcgRGF0ZShEYXRlLnBhcnNlKHRzKSArIG1zKS50b0lTT1N0cmluZygpOwogICAgY29uc3Qgc291cmNlID0gSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeShzZXNzaW9uRGF0YS5vbl9yZWNvbl9vcmRlclswXSkpOwogICAgY29uc3QgcmVxdWVzdFRzID0gc2Vzc2lvbkRhdGEubGF0ZXN0VGltZXN0YW1wPy5bMF0gPz8gY3VycmVudFRpbWVzdGFtcCgpOwogICAgZGVmYXVsdFBheWxvYWQuY29udGV4dC5tZXNzYWdlX2lkID0gdXVpZHY0KCk7CiAgICBkZWZhdWx0UGF5bG9hZC5jb250ZXh0LnRpbWVzdGFtcCA9IHBsdXMocmVxdWVzdFRzLCAxMDAwKTsKCiAgICAvLyBBZ3JlZSB3aXRoIHRoZSBjb3VudGVycGFydHkgdmFsdWVzOiBzYW1lIG9yZGVyIGFuZCBzZXR0bGVtZW50cyBhcyBvbl9yZWNvbiwgd2l0aG91dCB0aGUgZGlmZl92YWx1ZS4KICAgIC8vIHJlY29uIGNhcnJpZXMgb25lIHN0YXR1cywgc28gb25seSB0aGUgc3RhdHVzIGZpZWxkIHVzZWQgaW4gdGhlIGZpcnN0IHJlY29uIGlzIGtlcHQgKHJlY2VpdmVyX3N0YXR1cyBieSBkZWZhdWx0KS4KICAgIGNvbnN0IGZpcnN0UmVjb24gPSBzZXNzaW9uRGF0YS5yZWNvbl9vcmRlcj8uWzBdPy5zZXR0bGVtZW50cyA/PyBbXTsKICAgIGNvbnN0IHNldHRsZW1lbnRzID0gc291cmNlLnNldHRsZW1lbnRzLm1hcCgocykgPT4gewogICAgICBjb25zdCBrZWVwID0gImNvbGxlY3Rvcl9zdGF0dXMiIGluIChmaXJzdFJlY29uLmZpbmQoKHgpID0+IHguaWQgPT09IHMuaWQpID8/IHt9KSA/ICJjb2xsZWN0b3Jfc3RhdHVzIiA6ICJyZWNlaXZlcl9zdGF0dXMiOwogICAgICBjb25zdCBkcm9wID0ga2VlcCA9PT0gImNvbGxlY3Rvcl9zdGF0dXMiID8gInJlY2VpdmVyX3N0YXR1cyIgOiAiY29sbGVjdG9yX3N0YXR1cyI7CiAgICAgIGNvbnN0IHsgW2Ryb3BdOiBfZHJvcHBlZCwgLi4ub3V0IH0gPSBzOwogICAgICBsZXQgdXBkYXRlZCA9IGZhbHNlOwogICAgICBmb3IgKGNvbnN0IGtleSBvZiBPYmplY3Qua2V5cyhvdXQpKSB7CiAgICAgICAgaWYgKG91dFtrZXldICYmIHR5cGVvZiBvdXRba2V5XSA9PT0gIm9iamVjdCIgJiYgIUFycmF5LmlzQXJyYXkob3V0W2tleV0pICYmICJkaWZmX3ZhbHVlIiBpbiBvdXRba2V5XSkgewogICAgICAgICAgY29uc3QgeyBkaWZmX3ZhbHVlLCAuLi5yZXN0IH0gPSBvdXRba2V5XTsKICAgICAgICAgIG91dFtrZXldID0gcmVzdDsKICAgICAgICAgIHVwZGF0ZWQgPSB0cnVlOwogICAgICAgIH0KICAgICAgfQogICAgICBpZiAoQXJyYXkuaXNBcnJheShvdXQuYWRqdXN0bWVudF9hbW91bnQpKSB7CiAgICAgICAgb3V0LmFkanVzdG1lbnRfYW1vdW50ID0gb3V0LmFkanVzdG1lbnRfYW1vdW50Lm1hcCgoeyBkaWZmX3ZhbHVlLCAuLi5yZXN0IH0pID0+IHsKICAgICAgICAgIGlmIChkaWZmX3ZhbHVlICE9PSB1bmRlZmluZWQpIHVwZGF0ZWQgPSB0cnVlOwogICAgICAgICAgcmV0dXJuIHJlc3Q7CiAgICAgICAgfSk7CiAgICAgIH0KICAgICAgaWYgKHVwZGF0ZWQpIHsKICAgICAgICBvdXQucmVtYXJrcyA9IHsKICAgICAgICAgIHNob3J0X2Rlc2M6ICJVcGRhdGVkIGFzIHBlciBvbl9yZWNvbiIsCiAgICAgICAgICBsb25nX2Rlc2M6ICJTZXR0bGVtZW50IHZhbHVlcyB1cGRhdGVkIHRvIG1hdGNoIHRoZSBjb3VudGVycGFydHkncyBvbl9yZWNvbiIsCiAgICAgICAgfTsKICAgICAgfQogICAgICByZXR1cm4gb3V0OwogICAgfSk7CgogICAgZGVmYXVsdFBheWxvYWQubWVzc2FnZSA9IHsKICAgICAgb3JkZXJzOiBbeyBpZDogc291cmNlLmlkLCBzdGF0dXM6IHNvdXJjZS5zdGF0dXMsIHF1b3RlOiBzb3VyY2UucXVvdGUsIHNldHRsZW1lbnRzIH1dLAogICAgfTsKICAgIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKICB9IGNhdGNoIChlcnJvcikgewogICAgY29uc29sZS5lcnJvcigicmVjb24gKGFjY29yZCkgZ2VuZXJhdGUgZmFpbGVkOiIsIGVycm9yKTsKICAgIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKICB9Cn0K
+    validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGFnYWluc3QgZGF0YSBzYXZlZCBmcm9tIHByZXZpb3VzIHN0ZXBzLgogKgogKiBAcGFyYW0ge09iamVjdH0gdGFyZ2V0UGF5bG9hZCAtIFRoZSBpbmNvbWluZyByZXF1ZXN0IHBheWxvYWQgdG8gdmFsaWRhdGUuCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIGNvbnN0IG9yZGVyID0gdGFyZ2V0UGF5bG9hZD8ubWVzc2FnZT8ub3JkZXJzPy5bMF07CgogIC8vIFJTRiAyLjEuMCBzZXR0bGVtZW50czogb25lIG9mIGNvbGxlY3Rvcl9zdGF0dXMgLyByZWNlaXZlcl9zdGF0dXMgcmVwbGFjZSB0aGUgc2V0dGxlbWVudCBzdGF0dXMsIHR5cGUgaXMgcmVtb3ZlZCwKICAvLyByZW1hcmtzIChzaG9ydF9kZXNjLCBsb25nX2Rlc2MpIGFuZCBhZGp1c3RtZW50X2Ftb3VudCAocmVmX2lkLCByZWZfdHlwZSwgY3VycmVuY3ksIHZhbHVlKSBhcmUgYWRkZWQKICBjb25zdCBTVEFUVVNFUyA9IFsiU0VUVExFRCIsICJQRU5ESU5HIiwgIlRPX0JFX0lOSVRJQVRFRCJdOwogIGNvbnN0IFJFRl9UWVBFUyA9IFsiT1JERVIiLCAiU0VUVExFTUVOVCIsICJQRU5BTFRZIl07CiAgY29uc3QgU1RBVFVTX0tFWVMgPSBbImNvbGxlY3Rvcl9zdGF0dXMiLCAicmVjZWl2ZXJfc3RhdHVzIl07CiAgY29uc3QgQU1PVU5UID0gL14tP1xkKyhcLlxkezEsMn0pPyQvOwogIGZvciAoY29uc3QgW2ksIHNdIG9mIChvcmRlcj8uc2V0dGxlbWVudHMgPz8gW10pLmVudHJpZXMoKSkgewogICAgZm9yIChjb25zdCBrZXkgb2YgWyJzdGF0dXMiLCAidHlwZSJdKSB7CiAgICAgIGlmIChzICYmIGtleSBpbiBzKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS4ke2tleX0gbXVzdCBub3QgYmUgc2VudCBpbiByZWNvbmAgfTsKICAgIH0KICAgIGNvbnN0IHNlbnQgPSBTVEFUVVNfS0VZUy5maWx0ZXIoKGtleSkgPT4gcyAmJiBrZXkgaW4gcyk7CiAgICBpZiAoc2VudC5sZW5ndGggIT09IDEpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dIG11c3QgY2FycnkgZXhhY3RseSBvbmUgb2YgY29sbGVjdG9yX3N0YXR1cyAvIHJlY2VpdmVyX3N0YXR1cyBpbiByZWNvbmAgfTsKICAgIGZvciAoY29uc3Qga2V5IG9mIHNlbnQpIHsKICAgICAgaWYgKCFTVEFUVVNFUy5pbmNsdWRlcyhzPy5ba2V5XSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLiR7a2V5fSBtdXN0IGJlIG9uZSBvZiAke1NUQVRVU0VTLmpvaW4oIiwgIil9YCB9OwogICAgfQogICAgY29uc3Qgc2V0dGxlZCA9IHNlbnQuc29tZSgoa2V5KSA9PiBzW2tleV0gPT09ICJTRVRUTEVEIik7CiAgICAvLyBzZXR0bGVtZW50X3JlZl9ubyBpcyByZXF1aXJlZCBvbmx5IHdoZW4gdGhlIHNldHRsZW1lbnQgaXMgU0VUVExFRAogICAgaWYgKHNldHRsZWQgJiYgKHR5cGVvZiBzLnNldHRsZW1lbnRfcmVmX25vICE9PSAic3RyaW5nIiB8fCBzLnNldHRsZW1lbnRfcmVmX25vLnRyaW0oKSA9PT0gIiIpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLnNldHRsZW1lbnRfcmVmX25vIGlzIHJlcXVpcmVkIHdoZW4gdGhlIHNldHRsZW1lbnQgc3RhdHVzIGlzIFNFVFRMRURgIH07CiAgICB9CiAgICBpZiAocz8ucmVtYXJrcyAhPT0gdW5kZWZpbmVkKSB7CiAgICAgIGlmICh0eXBlb2Ygcy5yZW1hcmtzICE9PSAib2JqZWN0IiB8fCBzLnJlbWFya3MgPT09IG51bGwgfHwgQXJyYXkuaXNBcnJheShzLnJlbWFya3MpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5yZW1hcmtzIG11c3QgYmUgYW4gb2JqZWN0YCB9OwogICAgICBmb3IgKGNvbnN0IGtleSBvZiBPYmplY3Qua2V5cyhzLnJlbWFya3MpKSB7CiAgICAgICAgaWYgKCFbInNob3J0X2Rlc2MiLCAibG9uZ19kZXNjIl0uaW5jbHVkZXMoa2V5KSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0ucmVtYXJrcy4ke2tleX0gaXMgbm90IGFsbG93ZWQgKHNob3J0X2Rlc2MsIGxvbmdfZGVzYyBvbmx5KWAgfTsKICAgICAgICBpZiAodHlwZW9mIHMucmVtYXJrc1trZXldICE9PSAic3RyaW5nIikgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0ucmVtYXJrcy4ke2tleX0gbXVzdCBiZSBhIHN0cmluZ2AgfTsKICAgICAgfQogICAgfQogICAgaWYgKHM/LmFkanVzdG1lbnRfYW1vdW50ICE9PSB1bmRlZmluZWQpIHsKICAgICAgaWYgKCFBcnJheS5pc0FycmF5KHMuYWRqdXN0bWVudF9hbW91bnQpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5hZGp1c3RtZW50X2Ftb3VudCBtdXN0IGJlIGFuIGFycmF5YCB9OwogICAgICBmb3IgKGNvbnN0IFtqLCBhXSBvZiBzLmFkanVzdG1lbnRfYW1vdW50LmVudHJpZXMoKSkgewogICAgICAgIGNvbnN0IGF0ID0gYHNldHRsZW1lbnRzWyR7aX1dLmFkanVzdG1lbnRfYW1vdW50WyR7an1dYDsKICAgICAgICBpZiAoIVJFRl9UWVBFUy5pbmNsdWRlcyhhPy5yZWZfdHlwZSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnJlZl90eXBlIG11c3QgYmUgb25lIG9mICR7UkVGX1RZUEVTLmpvaW4oIiwgIil9YCB9OwogICAgICAgIGlmIChhLnJlZl90eXBlICE9PSAiUEVOQUxUWSIgJiYgKHR5cGVvZiBhLnJlZl9pZCAhPT0gInN0cmluZyIgfHwgYS5yZWZfaWQudHJpbSgpID09PSAiIikpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnJlZl9pZCBpcyByZXF1aXJlZCB3aGVuIHJlZl90eXBlIGlzICR7YS5yZWZfdHlwZX1gIH07CiAgICAgICAgfQogICAgICAgIGlmICh0eXBlb2YgYS5jdXJyZW5jeSAhPT0gInN0cmluZyIgfHwgYS5jdXJyZW5jeSA9PT0gIiIpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LmN1cnJlbmN5IGlzIHJlcXVpcmVkYCB9OwogICAgICAgIGlmICh0eXBlb2YgYS52YWx1ZSAhPT0gInN0cmluZyIgfHwgIUFNT1VOVC50ZXN0KGEudmFsdWUpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke2F0fS52YWx1ZSBpcyByZXF1aXJlZCBhbmQgbXVzdCBiZSBhIGRlY2ltYWwgc3RyaW5nYCB9OwogICAgICAgIGlmIChhLmRpZmZfdmFsdWUgIT09IHVuZGVmaW5lZCkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uZGlmZl92YWx1ZSBtdXN0IG5vdCBiZSBzZW50IGluIHJlY29uIChvbl9yZWNvbiBvbmx5KWAgfTsKICAgICAgfQogICAgfQogIH0KCiAgLy8gQ3Jvc3Mtc3RlcCB2ZXJpZmljYXRpb24gKHNraXBwZWQgd2hlbiB0aGUgcGF5bG9hZCBiZWxvbmdzIHRvIGFub3RoZXIgdHJhbnNhY3Rpb24pCiAgY29uc3QgYWN0aXZlVHhJZCA9IHNlc3Npb25EYXRhLnRyYW5zYWN0aW9uSWQ/LlswXTsKICBjb25zdCBza2lwQ3Jvc3NTdGVwID0gQm9vbGVhbihhY3RpdmVUeElkKSAmJiB0YXJnZXRQYXlsb2FkPy5jb250ZXh0Py50cmFuc2FjdGlvbl9pZCAhPT0gYWN0aXZlVHhJZDsKCiAgaWYgKCFza2lwQ3Jvc3NTdGVwKSB7CiAgICBjb25zdCByZXF1ZXN0VHMgPSBEYXRlLnBhcnNlKHNlc3Npb25EYXRhLmxhdGVzdFRpbWVzdGFtcD8uWzBdKTsKICAgIGNvbnN0IHJlc3BvbnNlVHMgPSBEYXRlLnBhcnNlKHRhcmdldFBheWxvYWQ/LmNvbnRleHQ/LnRpbWVzdGFtcCk7CiAgICBpZiAoIU51bWJlci5pc05hTihyZXF1ZXN0VHMpICYmICFOdW1iZXIuaXNOYU4ocmVzcG9uc2VUcykgJiYgcmVzcG9uc2VUcyA8PSByZXF1ZXN0VHMpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiY29udGV4dC50aW1lc3RhbXAgbXVzdCBiZSBsYXRlciB0aGFuIHRoZSBvbl9yZWNvbiBpdCBmb2xsb3dzIiB9OwogICAgfQoKICAgIGNvbnN0IE1PTkVZID0gWyJhbW91bnQiLCAiY29tbWlzc2lvbiIsICJ3aXRoaG9sZGluZ19hbW91bnQiLCAidGNzIiwgInRkcyIsICJkZWxheV9hbW91bnQiXTsKICAgIGNvbnN0IHNvdXJjZU9yZGVyID0gc2Vzc2lvbkRhdGEub25fcmVjb25fb3JkZXI/LlswXTsKICAgIGlmIChzb3VyY2VPcmRlcikgewogICAgICBpZiAob3JkZXI/LmlkICE9PSBzb3VyY2VPcmRlci5pZCkgewogICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogIk9yZGVyIElEIGRvZXMgbm90IG1hdGNoIHRoZSBvcmRlciBpbiBvbl9yZWNvbiIgfTsKICAgICAgfQogICAgICBmb3IgKGNvbnN0IFtpLCBzXSBvZiAob3JkZXI/LnNldHRsZW1lbnRzID8/IFtdKS5lbnRyaWVzKCkpIHsKICAgICAgICBjb25zdCBzb3VyY2UgPSBzb3VyY2VPcmRlci5zZXR0bGVtZW50cz8uZmluZCgoeCkgPT4geC5pZCA9PT0gcz8uaWQpOwogICAgICAgIGlmICghc291cmNlKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5pZCAke3M/LmlkfSB3YXMgbm90IHByZXNlbnQgaW4gb25fcmVjb25gIH07CiAgICAgICAgfQogICAgICAgIGlmIChzPy5jb3VudGVycGFydHlfaWQgIT09IHNvdXJjZS5jb3VudGVycGFydHlfaWQpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLmNvdW50ZXJwYXJ0eV9pZCBkb2VzIG5vdCBtYXRjaCBvbl9yZWNvbmAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKHM/LnBheW1lbnRfaWQgIT09IHNvdXJjZS5wYXltZW50X2lkKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5wYXltZW50X2lkIGRvZXMgbm90IG1hdGNoIG9uX3JlY29uYCB9OwogICAgICAgIH0KICAgICAgICAvLyBhZGp1c3RtZW50X2Ftb3VudCBlbnRyaWVzIGFyZSBtYXRjaGVkIGJ5IHJlZl90eXBlICsgcmVmX2lkLCBlbHNlIGJ5IHBvc2l0aW9uCiAgICAgICAgY29uc3QgYWRqU291cmNlID0gKGEsIGopID0+CiAgICAgICAgICBzb3VyY2UuYWRqdXN0bWVudF9hbW91bnQ/LmZpbmQoKHgpID0+IHgucmVmX3R5cGUgPT09IGE/LnJlZl90eXBlICYmIHgucmVmX2lkID09PSBhPy5yZWZfaWQpID8/IHNvdXJjZS5hZGp1c3RtZW50X2Ftb3VudD8uW2pdOwogICAgICAgIGZvciAoY29uc3Qga2V5IG9mIE1PTkVZKSB7CiAgICAgICAgICBpZiAocz8uW2tleV0/LnZhbHVlICE9PSBzb3VyY2U/LltrZXldPy52YWx1ZSkgewogICAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS4ke2tleX0udmFsdWUgZG9lcyBub3QgbWF0Y2ggdGhlIHZhbHVlIGluIG9uX3JlY29uYCB9OwogICAgICAgICAgfQogICAgICAgIH0KICAgICAgICBpZiAoKHM/LmFkanVzdG1lbnRfYW1vdW50ID8/IFtdKS5sZW5ndGggIT09IChzb3VyY2UuYWRqdXN0bWVudF9hbW91bnQgPz8gW10pLmxlbmd0aCkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uYWRqdXN0bWVudF9hbW91bnQgZG9lcyBub3QgbWF0Y2ggb25fcmVjb25gIH07CiAgICAgICAgfQogICAgICAgIGZvciAoY29uc3QgW2osIGFdIG9mIChzPy5hZGp1c3RtZW50X2Ftb3VudCA/PyBbXSkuZW50cmllcygpKSB7CiAgICAgICAgICBpZiAoYT8udmFsdWUgIT09IGFkalNvdXJjZShhLCBqKT8udmFsdWUpIHsKICAgICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uYWRqdXN0bWVudF9hbW91bnRbJHtqfV0udmFsdWUgZG9lcyBub3QgbWF0Y2ggdGhlIHZhbHVlIGluIG9uX3JlY29uYCB9OwogICAgICAgICAgfQogICAgICAgIH0KICAgICAgfQogICAgfQogIH0KCiAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9Owp9Cg==
+    requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiBtZWV0c1JlcXVpcmVtZW50cyhzZXNzaW9uRGF0YSkgewogIGlmICghc2Vzc2lvbkRhdGEudHJhbnNhY3Rpb25JZD8ubGVuZ3RoKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIHRyYW5zYWN0aW9uIElEIGluIHNlc3Npb24iIH07CiAgfQogIGlmICghc2Vzc2lvbkRhdGEub25fcmVjb25fb3JkZXI/Lmxlbmd0aCkgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiTWlzc2luZyBvbl9yZWNvbl9vcmRlciBpbiBzZXNzaW9uIOKAlCBvbl9yZWNvbl8xIGhhcyBub3QgY29tcGxldGVkIiB9OwogIH0KICBpZiAoIXNlc3Npb25EYXRhLmxhdGVzdFRpbWVzdGFtcD8ubGVuZ3RoKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIGxhdGVzdFRpbWVzdGFtcCBpbiBzZXNzaW9uIOKAlCBvbl9yZWNvbl8xIGhhcyBub3QgY29tcGxldGVkIiB9OwogIH0KICByZXR1cm4geyB2YWxpZDogdHJ1ZSwgY29kZTogMjAwLCBkZXNjcmlwdGlvbjogIlJlcXVpcmVtZW50cyBtZXQiIH07Cn0K
+    defaultPayload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 990ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:52.897Z'
+        ttl: P1D
+      message: {}
+    saveData:
+      transactionId: $.context.transaction_id
+      latestMessage_id: $.context.message_id
+      latestTimestamp: $.context.timestamp
+      bapId: $.context.bap_id
+      bapUri: $.context.bap_uri
+      bppId: $.context.bpp_id
+      bppUri: $.context.bpp_uri
+      recon_accord_order: $.message.orders[*]
+    inputs: {}
+  examples:
+  - name: example for recon (accord)
+    type: request
+    description: Reconciliation call with the updated information, agreeing to the information provided by the counterparty in /on_recon
+    payload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 990ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:52.897Z'
+        ttl: P1D
+      message:
+        orders:
+        - id: order-1234
+          status: COMPLETED
+          quote:
+            price:
+              currency: INR
+              value: '206.00'
+            breakup:
+            - '@ondc/org/item_id': I1
+              '@ondc/org/item_quantity':
+                count: 1
+              title: Atta
+              '@ondc/org/title_type': item
+              price:
+                currency: INR
+                value: '206.00'
+              item:
+                quantity:
+                  available:
+                    count: '99'
+                  maximum:
+                    count: '99'
+                price:
+                  currency: INR
+                  value: '206.00'
+            ttl: P1D
+          settlements:
+          - id: settlement-id-456
+            counterparty_id: collector-app.com
+            payment_id: pymnt-1
+            receiver_status: PENDING
+            remarks:
+              short_desc: Updated as per on_recon
+              long_desc: Settlement values updated to match the counterparty's on_recon
+            amount:
+              currency: INR
+              value: '120.00'
+            commission:
+              currency: INR
+              value: '10.00'
+            withholding_amount:
+              currency: INR
+              value: '10.00'
+            tcs:
+              currency: INR
+              value: '10.00'
+            tds:
+              currency: INR
+              value: '10.00'
+            delay_amount:
+              currency: INR
+              value: '20.00'
+            adjustment_amount:
+            - ref_id: order-1234
+              ref_type: ORDER
+              currency: INR
+              value: '60.00'
+            updated_at: '2024-05-07T07:36:51.897Z'
+- api: on_recon
+  action_id: on_recon_2
+  owner: BAP
+  responseFor: recon_2
+  unsolicited: false
+  description: The buyer (BAP) responds agreeing with the information provided in /recon (recon_accord true); the pending settlements carry a due_date for the next settlement cycle.
+  mock:
+    generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICoKICogQHBhcmFtIHtPYmplY3R9IGRlZmF1bHRQYXlsb2FkIC0gVGhlIGJhc2UgcGF5bG9hZCBvYmplY3Qgd2l0aCBjb250ZXh0IGFscmVhZHkgcG9wdWxhdGVkLgogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiBAcmV0dXJucyB7T2JqZWN0fSBUaGUgZ2VuZXJhdGVkIHBheWxvYWQgb2JqZWN0IHRvIGJlIHNlbnQgaW4gdGhlIEFQSSByZXF1ZXN0LgogKi8KYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IGkgPSBzZXNzaW9uRGF0YS51c2VyX2lucHV0cyB8fCB7fTsKICAgIGNvbnN0IHBsdXMgPSAodHMsIG1zKSA9PiBuZXcgRGF0ZShEYXRlLnBhcnNlKHRzKSArIG1zKS50b0lTT1N0cmluZygpOwogICAgY29uc3Qgc291cmNlID0gSlNPTi5wYXJzZShKU09OLnN0cmluZ2lmeShzZXNzaW9uRGF0YS5yZWNvbl9hY2NvcmRfb3JkZXJbMF0pKTsKICAgIGNvbnN0IGVhcmxpZXIgPSBzZXNzaW9uRGF0YS5vbl9yZWNvbl9vcmRlcj8uWzBdPy5zZXR0bGVtZW50cyA/PyBbXTsKICAgIGNvbnN0IHJlcXVlc3RUcyA9IHNlc3Npb25EYXRhLmxhdGVzdFRpbWVzdGFtcD8uWzBdID8/IGN1cnJlbnRUaW1lc3RhbXAoKTsKICAgIGNvbnN0IHJlY29uQWNjb3JkID0gaS5yZWNvbl9hY2NvcmQgPz8gdHJ1ZTsKICAgIGRlZmF1bHRQYXlsb2FkLmNvbnRleHQubWVzc2FnZV9pZCA9IHNlc3Npb25EYXRhLmxhdGVzdE1lc3NhZ2VfaWRbMF07CiAgICBkZWZhdWx0UGF5bG9hZC5jb250ZXh0LnRpbWVzdGFtcCA9IHBsdXMocmVxdWVzdFRzLCAxMDAwKTsKICAgIC8vIFNldHRsZW1lbnQgZm9yIHRoZSBwZW5kaW5nIGFtb3VudHMgaXMgaW5pdGlhdGVkIGluIHRoZSBuZXh0IHNldHRsZW1lbnQgY3ljbGUgKGR1ZSB0aGUgbmV4dCBkYXkgYnkgZGVmYXVsdCkKICAgIGNvbnN0IGR1ZURhdGUgPSBpLmR1ZV9kYXRlIHx8IHBsdXMoZGVmYXVsdFBheWxvYWQuY29udGV4dC50aW1lc3RhbXAsIDI0ICogNjAgKiA2MCAqIDEwMDApLnNsaWNlKDAsIDEwKTsKCiAgICAvLyBvbl9yZWNvbiBjYXJyaWVzIGJvdGggc3RhdHVzZXM6IHRoZSBvbmUgc2VudCBpbiByZWNvbiwgYW5kIHRoZSBvdGhlciBjYXJyaWVkIG92ZXIgZnJvbSB0aGUgZWFybGllciBvbl9yZWNvbgogICAgY29uc3QgU1RBVFVTX0ZJRUxEUyA9IFsiY29sbGVjdG9yX3N0YXR1cyIsICJyZWNlaXZlcl9zdGF0dXMiXTsKICAgIGNvbnN0IHdpdGhTdGF0dXNlcyA9IChzKSA9PiB7CiAgICAgIGNvbnN0IHByZXYgPSBlYXJsaWVyLmZpbmQoKHgpID0+IHguaWQgPT09IHMuaWQpID8/IHt9OwogICAgICBjb25zdCBiYXNlID0gcy5jb2xsZWN0b3Jfc3RhdHVzID8/IHMucmVjZWl2ZXJfc3RhdHVzOwogICAgICBjb25zdCBzdGF0dXNlcyA9IHsKICAgICAgICBjb2xsZWN0b3Jfc3RhdHVzOiBzLmNvbGxlY3Rvcl9zdGF0dXMgPz8gcHJldi5jb2xsZWN0b3Jfc3RhdHVzID8/IGJhc2UsCiAgICAgICAgcmVjZWl2ZXJfc3RhdHVzOiBzLnJlY2VpdmVyX3N0YXR1cyA/PyBwcmV2LnJlY2VpdmVyX3N0YXR1cyA/PyBiYXNlLAogICAgICB9OwogICAgICBjb25zdCBvdXQgPSB7fTsKICAgICAgZm9yIChjb25zdCBbaywgdl0gb2YgT2JqZWN0LmVudHJpZXMocykpIHsKICAgICAgICBpZiAoU1RBVFVTX0ZJRUxEUy5pbmNsdWRlcyhrKSkgewogICAgICAgICAgaWYgKCEoImNvbGxlY3Rvcl9zdGF0dXMiIGluIG91dCkpIE9iamVjdC5hc3NpZ24ob3V0LCBzdGF0dXNlcyk7CiAgICAgICAgICBjb250aW51ZTsKICAgICAgICB9CiAgICAgICAgb3V0W2tdID0gdjsKICAgICAgfQogICAgICByZXR1cm4gb3V0OwogICAgfTsKCiAgICBjb25zdCBzZXR0bGVtZW50cyA9IHNvdXJjZS5zZXR0bGVtZW50cy5tYXAoKHMpID0+IHsKICAgICAgY29uc3Qgb3V0ID0gd2l0aFN0YXR1c2VzKHMpOwogICAgICBpZiAob3V0LmNvbGxlY3Rvcl9zdGF0dXMgPT09ICJTRVRUTEVEIiB8fCBvdXQucmVjZWl2ZXJfc3RhdHVzID09PSAiU0VUVExFRCIpIHJldHVybiBvdXQ7CiAgICAgIC8vIGR1ZV9kYXRlIGZvbGxvd3MgdGhlIHN0YXR1c2VzIGFuZCByZW1hcmtzCiAgICAgIGNvbnN0IGFuY2hvciA9ICJyZW1hcmtzIiBpbiBvdXQgPyAicmVtYXJrcyIgOiAicmVjZWl2ZXJfc3RhdHVzIjsKICAgICAgY29uc3Qgd2l0aER1ZSA9IHt9OwogICAgICBmb3IgKGNvbnN0IFtrLCB2XSBvZiBPYmplY3QuZW50cmllcyhvdXQpKSB7CiAgICAgICAgaWYgKGsgPT09ICJkdWVfZGF0ZSIpIGNvbnRpbnVlOwogICAgICAgIHdpdGhEdWVba10gPSB2OwogICAgICAgIGlmIChrID09PSBhbmNob3IgJiYgcmVjb25BY2NvcmQpIHdpdGhEdWUuZHVlX2RhdGUgPSBkdWVEYXRlOwogICAgICB9CiAgICAgIHJldHVybiB7IC4uLndpdGhEdWUsIHVwZGF0ZWRfYXQ6IHBsdXMocy51cGRhdGVkX2F0LCAyMDAwKSB9OwogICAgfSk7CgogICAgZGVmYXVsdFBheWxvYWQubWVzc2FnZSA9IHsKICAgICAgb3JkZXJzOiBbeyBpZDogc291cmNlLmlkLCBzdGF0dXM6IHNvdXJjZS5zdGF0dXMsIHF1b3RlOiBzb3VyY2UucXVvdGUsIHJlY29uX2FjY29yZDogcmVjb25BY2NvcmQsIHNldHRsZW1lbnRzIH1dLAogICAgfTsKICAgIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKICB9IGNhdGNoIChlcnJvcikgewogICAgY29uc29sZS5lcnJvcigib25fcmVjb24gKGFjY29yZCkgZ2VuZXJhdGUgZmFpbGVkOiIsIGVycm9yKTsKICAgIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKICB9Cn0K
+    validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGFnYWluc3QgZGF0YSBzYXZlZCBmcm9tIHByZXZpb3VzIHN0ZXBzLgogKgogKiBAcGFyYW0ge09iamVjdH0gdGFyZ2V0UGF5bG9hZCAtIFRoZSBpbmNvbWluZyByZXF1ZXN0IHBheWxvYWQgdG8gdmFsaWRhdGUuCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIGNvbnN0IG9yZGVyID0gdGFyZ2V0UGF5bG9hZD8ubWVzc2FnZT8ub3JkZXJzPy5bMF07CgogIC8vIFJTRiAyLjEuMCBzZXR0bGVtZW50czogY29sbGVjdG9yX3N0YXR1cyBhbmQgcmVjZWl2ZXJfc3RhdHVzIHJlcGxhY2UgdGhlIHNldHRsZW1lbnQgc3RhdHVzLCB0eXBlIGlzIHJlbW92ZWQsCiAgLy8gcmVtYXJrcyAoc2hvcnRfZGVzYywgbG9uZ19kZXNjKSBhbmQgYWRqdXN0bWVudF9hbW91bnQgKHJlZl9pZCwgcmVmX3R5cGUsIGN1cnJlbmN5LCB2YWx1ZSwgZGlmZl92YWx1ZSkgYXJlIGFkZGVkCiAgY29uc3QgU1RBVFVTRVMgPSBbIlNFVFRMRUQiLCAiUEVORElORyIsICJUT19CRV9JTklUSUFURUQiXTsKICBjb25zdCBSRUZfVFlQRVMgPSBbIk9SREVSIiwgIlNFVFRMRU1FTlQiLCAiUEVOQUxUWSJdOwogIGNvbnN0IFNUQVRVU19LRVlTID0gWyJjb2xsZWN0b3Jfc3RhdHVzIiwgInJlY2VpdmVyX3N0YXR1cyJdOwogIGNvbnN0IEFNT1VOVCA9IC9eLT9cZCsoXC5cZHsxLDJ9KT8kLzsKICBmb3IgKGNvbnN0IFtpLCBzXSBvZiAob3JkZXI/LnNldHRsZW1lbnRzID8/IFtdKS5lbnRyaWVzKCkpIHsKICAgIGZvciAoY29uc3Qga2V5IG9mIFsic3RhdHVzIiwgInR5cGUiXSkgewogICAgICBpZiAocyAmJiBrZXkgaW4gcykgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uJHtrZXl9IG11c3Qgbm90IGJlIHNlbnQgaW4gb25fcmVjb25gIH07CiAgICB9CiAgICBjb25zdCBzZW50ID0gU1RBVFVTX0tFWVMuZmlsdGVyKChrZXkpID0+IHMgJiYga2V5IGluIHMpOwogICAgaWYgKHNlbnQubGVuZ3RoICE9PSAyKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XSBtdXN0IGNhcnJ5IGJvdGggY29sbGVjdG9yX3N0YXR1cyBhbmQgcmVjZWl2ZXJfc3RhdHVzIGluIG9uX3JlY29uYCB9OwogICAgZm9yIChjb25zdCBrZXkgb2Ygc2VudCkgewogICAgICBpZiAoIVNUQVRVU0VTLmluY2x1ZGVzKHM/LltrZXldKSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uJHtrZXl9IG11c3QgYmUgb25lIG9mICR7U1RBVFVTRVMuam9pbigiLCAiKX1gIH07CiAgICB9CiAgICBjb25zdCBzZXR0bGVkID0gc2VudC5zb21lKChrZXkpID0+IHNba2V5XSA9PT0gIlNFVFRMRUQiKTsKICAgIC8vIHNldHRsZW1lbnRfcmVmX25vIGlzIHJlcXVpcmVkIG9ubHkgd2hlbiB0aGUgc2V0dGxlbWVudCBpcyBTRVRUTEVECiAgICBpZiAoc2V0dGxlZCAmJiAodHlwZW9mIHMuc2V0dGxlbWVudF9yZWZfbm8gIT09ICJzdHJpbmciIHx8IHMuc2V0dGxlbWVudF9yZWZfbm8udHJpbSgpID09PSAiIikpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uc2V0dGxlbWVudF9yZWZfbm8gaXMgcmVxdWlyZWQgd2hlbiB0aGUgc2V0dGxlbWVudCBzdGF0dXMgaXMgU0VUVExFRGAgfTsKICAgIH0KICAgIGlmIChzPy5yZW1hcmtzICE9PSB1bmRlZmluZWQpIHsKICAgICAgaWYgKHR5cGVvZiBzLnJlbWFya3MgIT09ICJvYmplY3QiIHx8IHMucmVtYXJrcyA9PT0gbnVsbCB8fCBBcnJheS5pc0FycmF5KHMucmVtYXJrcykpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLnJlbWFya3MgbXVzdCBiZSBhbiBvYmplY3RgIH07CiAgICAgIGZvciAoY29uc3Qga2V5IG9mIE9iamVjdC5rZXlzKHMucmVtYXJrcykpIHsKICAgICAgICBpZiAoIVsic2hvcnRfZGVzYyIsICJsb25nX2Rlc2MiXS5pbmNsdWRlcyhrZXkpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5yZW1hcmtzLiR7a2V5fSBpcyBub3QgYWxsb3dlZCAoc2hvcnRfZGVzYywgbG9uZ19kZXNjIG9ubHkpYCB9OwogICAgICAgIGlmICh0eXBlb2Ygcy5yZW1hcmtzW2tleV0gIT09ICJzdHJpbmciKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5yZW1hcmtzLiR7a2V5fSBtdXN0IGJlIGEgc3RyaW5nYCB9OwogICAgICB9CiAgICB9CiAgICBpZiAocz8uYWRqdXN0bWVudF9hbW91bnQgIT09IHVuZGVmaW5lZCkgewogICAgICBpZiAoIUFycmF5LmlzQXJyYXkocy5hZGp1c3RtZW50X2Ftb3VudCkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLmFkanVzdG1lbnRfYW1vdW50IG11c3QgYmUgYW4gYXJyYXlgIH07CiAgICAgIGZvciAoY29uc3QgW2osIGFdIG9mIHMuYWRqdXN0bWVudF9hbW91bnQuZW50cmllcygpKSB7CiAgICAgICAgY29uc3QgYXQgPSBgc2V0dGxlbWVudHNbJHtpfV0uYWRqdXN0bWVudF9hbW91bnRbJHtqfV1gOwogICAgICAgIGlmICghUkVGX1RZUEVTLmluY2x1ZGVzKGE/LnJlZl90eXBlKSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0ucmVmX3R5cGUgbXVzdCBiZSBvbmUgb2YgJHtSRUZfVFlQRVMuam9pbigiLCAiKX1gIH07CiAgICAgICAgaWYgKGEucmVmX3R5cGUgIT09ICJQRU5BTFRZIiAmJiAodHlwZW9mIGEucmVmX2lkICE9PSAic3RyaW5nIiB8fCBhLnJlZl9pZC50cmltKCkgPT09ICIiKSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0ucmVmX2lkIGlzIHJlcXVpcmVkIHdoZW4gcmVmX3R5cGUgaXMgJHthLnJlZl90eXBlfWAgfTsKICAgICAgICB9CiAgICAgICAgaWYgKHR5cGVvZiBhLmN1cnJlbmN5ICE9PSAic3RyaW5nIiB8fCBhLmN1cnJlbmN5ID09PSAiIikgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uY3VycmVuY3kgaXMgcmVxdWlyZWRgIH07CiAgICAgICAgaWYgKHR5cGVvZiBhLnZhbHVlICE9PSAic3RyaW5nIiB8fCAhQU1PVU5ULnRlc3QoYS52YWx1ZSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnZhbHVlIGlzIHJlcXVpcmVkIGFuZCBtdXN0IGJlIGEgZGVjaW1hbCBzdHJpbmdgIH07CiAgICAgICAgaWYgKGEuZGlmZl92YWx1ZSAhPT0gdW5kZWZpbmVkKSB7CiAgICAgICAgICBpZiAoc2V0dGxlZCkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uZGlmZl92YWx1ZSBtdXN0IG5vdCBiZSBzZW50IGZvciBhIFNFVFRMRUQgc2V0dGxlbWVudGAgfTsKICAgICAgICAgIGlmICh0eXBlb2YgYS5kaWZmX3ZhbHVlICE9PSAic3RyaW5nIiB8fCAhQU1PVU5ULnRlc3QoYS5kaWZmX3ZhbHVlKSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uZGlmZl92YWx1ZSBtdXN0IGJlIGEgZGVjaW1hbCBzdHJpbmdgIH07CiAgICAgICAgfQogICAgICB9CiAgICB9CiAgfQoKICAvLyBDcm9zcy1zdGVwIHZlcmlmaWNhdGlvbiAoc2tpcHBlZCB3aGVuIHRoZSBwYXlsb2FkIGJlbG9uZ3MgdG8gYW5vdGhlciB0cmFuc2FjdGlvbikKICBjb25zdCBhY3RpdmVUeElkID0gc2Vzc2lvbkRhdGEudHJhbnNhY3Rpb25JZD8uWzBdOwogIGNvbnN0IHNraXBDcm9zc1N0ZXAgPSBCb29sZWFuKGFjdGl2ZVR4SWQpICYmIHRhcmdldFBheWxvYWQ/LmNvbnRleHQ/LnRyYW5zYWN0aW9uX2lkICE9PSBhY3RpdmVUeElkOwoKICBpZiAoIXNraXBDcm9zc1N0ZXApIHsKICAgIGNvbnN0IGV4cGVjdGVkTXNnSWQgPSBzZXNzaW9uRGF0YS5sYXRlc3RNZXNzYWdlX2lkPy5bMF07CiAgICBpZiAoZXhwZWN0ZWRNc2dJZCAmJiB0YXJnZXRQYXlsb2FkPy5jb250ZXh0Py5tZXNzYWdlX2lkICE9PSBleHBlY3RlZE1zZ0lkKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImNvbnRleHQubWVzc2FnZV9pZCBkb2VzIG5vdCBtYXRjaCB0aGUgcmVjb24gaXQgcmVzcG9uZHMgdG8iIH07CiAgICB9CiAgICBjb25zdCByZXF1ZXN0VHMgPSBEYXRlLnBhcnNlKHNlc3Npb25EYXRhLmxhdGVzdFRpbWVzdGFtcD8uWzBdKTsKICAgIGNvbnN0IHJlc3BvbnNlVHMgPSBEYXRlLnBhcnNlKHRhcmdldFBheWxvYWQ/LmNvbnRleHQ/LnRpbWVzdGFtcCk7CiAgICBpZiAoIU51bWJlci5pc05hTihyZXF1ZXN0VHMpICYmICFOdW1iZXIuaXNOYU4ocmVzcG9uc2VUcykgJiYgcmVzcG9uc2VUcyA8PSByZXF1ZXN0VHMpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiY29udGV4dC50aW1lc3RhbXAgbXVzdCBiZSBsYXRlciB0aGFuIHRoZSByZWNvbiBpdCBmb2xsb3dzIiB9OwogICAgfQoKICAgIGNvbnN0IE1PTkVZID0gWyJhbW91bnQiLCAiY29tbWlzc2lvbiIsICJ3aXRoaG9sZGluZ19hbW91bnQiLCAidGNzIiwgInRkcyIsICJkZWxheV9hbW91bnQiXTsKICAgIGNvbnN0IHNvdXJjZU9yZGVyID0gc2Vzc2lvbkRhdGEucmVjb25fYWNjb3JkX29yZGVyPy5bMF07CiAgICBpZiAoc291cmNlT3JkZXIpIHsKICAgICAgaWYgKG9yZGVyPy5pZCAhPT0gc291cmNlT3JkZXIuaWQpIHsKICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJPcmRlciBJRCBkb2VzIG5vdCBtYXRjaCB0aGUgb3JkZXIgaW4gcmVjb24iIH07CiAgICAgIH0KICAgICAgZm9yIChjb25zdCBbaSwgc10gb2YgKG9yZGVyPy5zZXR0bGVtZW50cyA/PyBbXSkuZW50cmllcygpKSB7CiAgICAgICAgY29uc3Qgc291cmNlID0gc291cmNlT3JkZXIuc2V0dGxlbWVudHM/LmZpbmQoKHgpID0+IHguaWQgPT09IHM/LmlkKTsKICAgICAgICBpZiAoIXNvdXJjZSkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uaWQgJHtzPy5pZH0gd2FzIG5vdCBwcmVzZW50IGluIHJlY29uYCB9OwogICAgICAgIH0KICAgICAgICBpZiAocz8uY291bnRlcnBhcnR5X2lkICE9PSBzb3VyY2UuY291bnRlcnBhcnR5X2lkKSB7CiAgICAgICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5jb3VudGVycGFydHlfaWQgZG9lcyBub3QgbWF0Y2ggcmVjb25gIH07CiAgICAgICAgfQogICAgICAgIGlmIChzPy5wYXltZW50X2lkICE9PSBzb3VyY2UucGF5bWVudF9pZCkgewogICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0ucGF5bWVudF9pZCBkb2VzIG5vdCBtYXRjaCByZWNvbmAgfTsKICAgICAgICB9CiAgICAgICAgLy8gYWRqdXN0bWVudF9hbW91bnQgZW50cmllcyBhcmUgbWF0Y2hlZCBieSByZWZfdHlwZSArIHJlZl9pZCwgZWxzZSBieSBwb3NpdGlvbgogICAgICAgIGNvbnN0IGFkalNvdXJjZSA9IChhLCBqKSA9PgogICAgICAgICAgc291cmNlLmFkanVzdG1lbnRfYW1vdW50Py5maW5kKCh4KSA9PiB4LnJlZl90eXBlID09PSBhPy5yZWZfdHlwZSAmJiB4LnJlZl9pZCA9PT0gYT8ucmVmX2lkKSA/PyBzb3VyY2UuYWRqdXN0bWVudF9hbW91bnQ/LltqXTsKICAgICAgICBmb3IgKGNvbnN0IGtleSBvZiBNT05FWSkgewogICAgICAgICAgaWYgKHM/LltrZXldPy52YWx1ZSAhPT0gc291cmNlPy5ba2V5XT8udmFsdWUpIHsKICAgICAgICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0uJHtrZXl9LnZhbHVlIGRvZXMgbm90IG1hdGNoIHRoZSB2YWx1ZSBpbiByZWNvbmAgfTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgaWYgKChzPy5hZGp1c3RtZW50X2Ftb3VudCA/PyBbXSkubGVuZ3RoICE9PSAoc291cmNlLmFkanVzdG1lbnRfYW1vdW50ID8/IFtdKS5sZW5ndGgpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLmFkanVzdG1lbnRfYW1vdW50IGRvZXMgbm90IG1hdGNoIHJlY29uYCB9OwogICAgICAgIH0KICAgICAgICBmb3IgKGNvbnN0IFtqLCBhXSBvZiAocz8uYWRqdXN0bWVudF9hbW91bnQgPz8gW10pLmVudHJpZXMoKSkgewogICAgICAgICAgaWYgKGE/LnZhbHVlICE9PSBhZGpTb3VyY2UoYSwgaik/LnZhbHVlKSB7CiAgICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLmFkanVzdG1lbnRfYW1vdW50WyR7an1dLnZhbHVlIGRvZXMgbm90IG1hdGNoIHRoZSB2YWx1ZSBpbiByZWNvbmAgfTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgIH0KICAgIH0KICB9CgogIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiVmFsaWQgcmVxdWVzdCIgfTsKfQo=
+    requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiBtZWV0c1JlcXVpcmVtZW50cyhzZXNzaW9uRGF0YSkgewogIGlmICghc2Vzc2lvbkRhdGEudHJhbnNhY3Rpb25JZD8ubGVuZ3RoKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIHRyYW5zYWN0aW9uIElEIGluIHNlc3Npb24iIH07CiAgfQogIGlmICghc2Vzc2lvbkRhdGEucmVjb25fYWNjb3JkX29yZGVyPy5sZW5ndGgpIHsKICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogIk1pc3NpbmcgcmVjb25fYWNjb3JkX29yZGVyIGluIHNlc3Npb24g4oCUIHJlY29uXzIgaGFzIG5vdCBjb21wbGV0ZWQiIH07CiAgfQogIGlmICghc2Vzc2lvbkRhdGEubGF0ZXN0TWVzc2FnZV9pZD8ubGVuZ3RoKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIGxhdGVzdE1lc3NhZ2VfaWQgaW4gc2Vzc2lvbiDigJQgcmVjb25fMiBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICB9CiAgaWYgKCFzZXNzaW9uRGF0YS5sYXRlc3RUaW1lc3RhbXA/Lmxlbmd0aCkgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiTWlzc2luZyBsYXRlc3RUaW1lc3RhbXAgaW4gc2Vzc2lvbiDigJQgcmVjb25fMiBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICB9CiAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJSZXF1aXJlbWVudHMgbWV0IiB9Owp9Cg==
+    defaultPayload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: on_recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 990ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:53.897Z'
+        ttl: P1D
+      message: {}
+    saveData:
+      transactionId: $.context.transaction_id
+      latestMessage_id: $.context.message_id
+      latestTimestamp: $.context.timestamp
+      bapId: $.context.bap_id
+      bapUri: $.context.bap_uri
+      bppId: $.context.bpp_id
+      bppUri: $.context.bpp_uri
+    inputs:
+      id: rsf_on_recon_accord_input
+      jsonSchema:
+        $schema: http://json-schema.org/draft-07/schema#
+        type: object
+        properties:
+          recon_accord:
+            type: boolean
+            description: 'recon_accord: true = buyer agrees with the recon'
+            default: true
+          due_date:
+            type: string
+            description: Due date for the pending settlements (blank = next day)
+            format: date
+        required:
+        - recon_accord
+  examples:
+  - name: example for on_recon (accord)
+    type: request
+    description: Response to the reconciliation call, agreeing with the information provided in /recon
+    payload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: on_recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 990ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:53.897Z'
+        ttl: P1D
+      message:
+        orders:
+        - id: order-1234
+          status: COMPLETED
+          quote:
+            price:
+              currency: INR
+              value: '206.00'
+            breakup:
+            - '@ondc/org/item_id': I1
+              '@ondc/org/item_quantity':
+                count: 1
+              title: Atta
+              '@ondc/org/title_type': item
+              price:
+                currency: INR
+                value: '206.00'
+              item:
+                quantity:
+                  available:
+                    count: '99'
+                  maximum:
+                    count: '99'
+                price:
+                  currency: INR
+                  value: '206.00'
+            ttl: P1D
+          recon_accord: true
+          settlements:
+          - id: settlement-id-456
+            counterparty_id: collector-app.com
+            payment_id: pymnt-1
+            collector_status: PENDING
+            receiver_status: PENDING
+            remarks:
+              short_desc: Updated as per on_recon
+              long_desc: Settlement values updated to match the counterparty's on_recon
+            due_date: '2026-12-01'
+            amount:
+              currency: INR
+              value: '120.00'
+            commission:
+              currency: INR
+              value: '10.00'
+            withholding_amount:
+              currency: INR
+              value: '10.00'
+            tcs:
+              currency: INR
+              value: '10.00'
+            tds:
+              currency: INR
+              value: '10.00'
+            delay_amount:
+              currency: INR
+              value: '20.00'
+            adjustment_amount:
+            - ref_id: order-1234
+              ref_type: ORDER
+              currency: INR
+              value: '60.00'
+            updated_at: '2024-05-07T07:36:53.897Z'
+transaction_history: []
+validationLib: ''
+helperLib: LyoKCUN1c3RvbSBoZWxwZXIgZnVuY3Rpb25zIGF2YWlsYWJsZSBpbiBhbGwgbW9jayBnZW5lcmF0aW9uIGZ1bmN0aW9ucy4KCXRoZXNlIGFyZSBhcHBlbmRlZCBiZWxvdyB0aGUgZ2VuZXJhdGUgZnVuY3Rpb24gZm9yIGVhY2ggc3RlcC4KKi8KCi8vIEdlbmVyYXRlcyBhIFVVSUQgdjQKZnVuY3Rpb24gdXVpZHY0KCkgewoJcmV0dXJuICd4eHh4eHh4eC14eHh4LTR4eHgteXh4eC14eHh4eHh4eHh4eHgnLnJlcGxhY2UoL1t4eV0vZywgZnVuY3Rpb24gKGMpIHsKCSAgY29uc3QgciA9IE1hdGgucmFuZG9tKCkgKiAxNiB8IDA7CgkgIGNvbnN0IHYgPSBjID09PSAneCcgPyByIDogKHIgJiAweDMgfCAweDgpOwoJICByZXR1cm4gdi50b1N0cmluZygxNik7Cgl9KTsKfQoKLy8gR2VuZXJhdGUgYSA2IGRpZ2l0IHN0cmluZyBJRApmdW5jdGlvbiBnZW5lcmF0ZTZEaWdpdElkKCkgewoJcmV0dXJuIE1hdGguZmxvb3IoMTAwMDAwICsgTWF0aC5yYW5kb20oKSAqIDkwMDAwMCkudG9TdHJpbmcoKTsKfQoKLy8gUmV0dXJucyB0aGUgY3VycmVudCBJU08gdGltZXN0YW1wCmZ1bmN0aW9uIGN1cnJlbnRUaW1lc3RhbXAoKSB7CglyZXR1cm4gbmV3IERhdGUoKS50b0lTT1N0cmluZygpOwp9Cg==

@@ -1,0 +1,482 @@
+meta:
+  domain: ONDC:NTS10
+  version: 2.1.0
+  flowId: Settlement_Order_Mismatch_Seller_Initiated
+  flowName: Settlement Order Mismatch (on_recon error, seller initiated)
+  config_version: 0.0.0001
+  description: 'Reconciliation where the buyer cannot match the order: the seller (BPP) sends /recon with the order and settlement details, and the buyer (BAP) responds with on_recon carrying an error (70030 - Invalid Order Id).'
+  use_case_id: RSF
+transaction_data:
+  transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+  latest_timestamp: '1970-01-01T00:00:00.000Z'
+  bap_id: collector-app.com
+  bap_uri: https://collector-app.com/ondc/1.0/
+  bpp_id: receiver-app.com
+  bpp_uri: https://receiver-app.com/ondc/
+steps:
+- api: recon
+  action_id: recon_1
+  owner: BPP
+  responseFor: null
+  unsolicited: false
+  description: The seller (BPP) sends /recon to the buyer (BAP) with the order, its quote breakup and the settlements it holds, to understand the discrepancy in the settlement instructions.
+  mock:
+    generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICoKICogQHBhcmFtIHtPYmplY3R9IGRlZmF1bHRQYXlsb2FkIC0gVGhlIGJhc2UgcGF5bG9hZCBvYmplY3Qgd2l0aCBjb250ZXh0IGFscmVhZHkgcG9wdWxhdGVkLgogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiBAcmV0dXJucyB7T2JqZWN0fSBUaGUgZ2VuZXJhdGVkIHBheWxvYWQgb2JqZWN0IHRvIGJlIHNlbnQgaW4gdGhlIEFQSSByZXF1ZXN0LgogKi8KYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IGkgPSBzZXNzaW9uRGF0YS51c2VyX2lucHV0cyB8fCB7fTsKICAgIGNvbnN0IG5vdyA9IGN1cnJlbnRUaW1lc3RhbXAoKTsKICAgIGNvbnN0IGN0eCA9IGRlZmF1bHRQYXlsb2FkLmNvbnRleHQ7CiAgICBjdHgudGltZXN0YW1wID0gbm93OwogICAgY3R4Lm1lc3NhZ2VfaWQgPSB1dWlkdjQoKTsKICAgIGN0eC50dGwgPSBpLnR0bCA/PyBjdHgudHRsOwoKICAgIGNvbnN0IG9yZGVyID0gZGVmYXVsdFBheWxvYWQubWVzc2FnZS5vcmRlcnNbMF07CiAgICBjb25zdCBjdXJyZW5jeSA9IGkuY3VycmVuY3kgPz8gb3JkZXIucXVvdGUucHJpY2UuY3VycmVuY3k7CiAgICBjb25zdCBtb25leSA9ICh2YWx1ZSkgPT4gKHsgY3VycmVuY3ksIHZhbHVlOiBTdHJpbmcodmFsdWUpIH0pOwogICAgY29uc3QgaGFzID0gKHYpID0+IHYgIT09IHVuZGVmaW5lZCAmJiB2ICE9PSBudWxsICYmIHYgIT09ICIiOwoKICAgIGNvbnN0IHRvQnJlYWt1cCA9IChiKSA9PiB7CiAgICAgIGNvbnN0IGxpbmUgPSB7ICJAb25kYy9vcmcvaXRlbV9pZCI6IGIuaXRlbV9pZCB9OwogICAgICBpZiAoaGFzKGIucXVhbnRpdHlfY291bnQpKSBsaW5lWyJAb25kYy9vcmcvaXRlbV9xdWFudGl0eSJdID0geyBjb3VudDogTnVtYmVyKGIucXVhbnRpdHlfY291bnQpIH07CiAgICAgIGxpbmUudGl0bGUgPSBiLnRpdGxlOwogICAgICBsaW5lWyJAb25kYy9vcmcvdGl0bGVfdHlwZSJdID0gYi50aXRsZV90eXBlOwogICAgICBsaW5lLnByaWNlID0gbW9uZXkoYi5wcmljZSk7CiAgICAgIGNvbnN0IGl0ZW0gPSB7fTsKICAgICAgaWYgKGhhcyhiLmF2YWlsYWJsZV9jb3VudCkgfHwgaGFzKGIubWF4aW11bV9jb3VudCkpIHsKICAgICAgICBpdGVtLnF1YW50aXR5ID0ge307CiAgICAgICAgaWYgKGhhcyhiLmF2YWlsYWJsZV9jb3VudCkpIGl0ZW0ucXVhbnRpdHkuYXZhaWxhYmxlID0geyBjb3VudDogU3RyaW5nKGIuYXZhaWxhYmxlX2NvdW50KSB9OwogICAgICAgIGlmIChoYXMoYi5tYXhpbXVtX2NvdW50KSkgaXRlbS5xdWFudGl0eS5tYXhpbXVtID0geyBjb3VudDogU3RyaW5nKGIubWF4aW11bV9jb3VudCkgfTsKICAgICAgfQogICAgICBpZiAoaGFzKGIuaXRlbV9wcmljZSkpIGl0ZW0ucHJpY2UgPSBtb25leShiLml0ZW1fcHJpY2UpOwogICAgICBpZiAoaGFzKGIucXVvdGVfdHlwZV90YWcpKSBpdGVtLnRhZ3MgPSBbeyBjb2RlOiAicXVvdGUiLCBsaXN0OiBbeyBjb2RlOiAidHlwZSIsIHZhbHVlOiBiLnF1b3RlX3R5cGVfdGFnIH1dIH1dOwogICAgICBpZiAoT2JqZWN0LmtleXMoaXRlbSkubGVuZ3RoKSBsaW5lLml0ZW0gPSBpdGVtOwogICAgICByZXR1cm4gbGluZTsKICAgIH07CgogICAgY29uc3Qgb3JkZXJJZCA9IGkub3JkZXJfaWQgPz8gb3JkZXIuaWQ7CgogICAgLy8gT25lIGFkanVzdG1lbnRfYW1vdW50IG9iamVjdCBwZXIgc2V0dGxlbWVudDsgcmVmX2lkIGlzIG9wdGlvbmFsIG9ubHkgZm9yIFBFTkFMVFkKICAgIC8vIChPUkRFUiBkZWZhdWx0cyB0byB0aGUgb3JkZXIgaWQsIFNFVFRMRU1FTlQgdG8gdGhlIHNldHRsZW1lbnQncyBvd24gaWQpCiAgICBjb25zdCB0b0FkanVzdG1lbnQgPSAocykgPT4gewogICAgICBjb25zdCByZWZUeXBlID0gcy5hZGp1c3RtZW50X3JlZl90eXBlIHx8ICJPUkRFUiI7CiAgICAgIGNvbnN0IHJlZklkID0gaGFzKHMuYWRqdXN0bWVudF9yZWZfaWQpCiAgICAgICAgPyBzLmFkanVzdG1lbnRfcmVmX2lkCiAgICAgICAgOiByZWZUeXBlID09PSAiT1JERVIiID8gb3JkZXJJZCA6IHJlZlR5cGUgPT09ICJTRVRUTEVNRU5UIiA/IHMuc2V0dGxlbWVudF9pZCA6IHVuZGVmaW5lZDsKICAgICAgY29uc3QgYWRqID0ge307CiAgICAgIGlmIChoYXMocmVmSWQpKSBhZGoucmVmX2lkID0gcmVmSWQ7CiAgICAgIGFkai5yZWZfdHlwZSA9IHJlZlR5cGU7CiAgICAgIGFkai5jdXJyZW5jeSA9IGN1cnJlbmN5OwogICAgICBhZGoudmFsdWUgPSBTdHJpbmcocy5hZGp1c3RtZW50X3ZhbHVlKTsKICAgICAgcmV0dXJuIGFkajsKICAgIH07CgogICAgLy8gUlNGIDIuMS4wOiByZWNvbiBjYXJyaWVzIG9uZSBzZXR0bGVtZW50IHN0YXR1cyAtIGNvbGxlY3Rvcl9zdGF0dXMgb3IgcmVjZWl2ZXJfc3RhdHVzLCBhcyBjaG9zZW4gaW4gdGhlIGZvcm0gLQogICAgLy8gKG5vIHNldHRsZW1lbnQgc3RhdHVzIC8gdHlwZSksIGZvbGxvd2VkIGJ5IHJlbWFya3MgYW5kIGFkanVzdG1lbnRfYW1vdW50CiAgICBjb25zdCB0b1NldHRsZW1lbnQgPSAocykgPT4gewogICAgICBjb25zdCBzdGF0dXNGaWVsZCA9IHMuc3RhdHVzX2ZpZWxkID09PSAiY29sbGVjdG9yX3N0YXR1cyIgPyAiY29sbGVjdG9yX3N0YXR1cyIgOiAicmVjZWl2ZXJfc3RhdHVzIjsKICAgICAgY29uc3Qgb3V0ID0gewogICAgICAgIGlkOiBzLnNldHRsZW1lbnRfaWQsCiAgICAgICAgY291bnRlcnBhcnR5X2lkOiBzLmNvdW50ZXJwYXJ0eV9pZCA/PyBjdHguYmFwX2lkLAogICAgICAgIHBheW1lbnRfaWQ6IHMucGF5bWVudF9pZCwKICAgICAgICBbc3RhdHVzRmllbGRdOiBzLnNldHRsZW1lbnRfc3RhdHVzLAogICAgICB9OwogICAgICBpZiAoaGFzKHMucmVtYXJrc19zaG9ydF9kZXNjKSB8fCBoYXMocy5yZW1hcmtzX2xvbmdfZGVzYykpIHsKICAgICAgICBvdXQucmVtYXJrcyA9IHt9OwogICAgICAgIGlmIChoYXMocy5yZW1hcmtzX3Nob3J0X2Rlc2MpKSBvdXQucmVtYXJrcy5zaG9ydF9kZXNjID0gcy5yZW1hcmtzX3Nob3J0X2Rlc2M7CiAgICAgICAgaWYgKGhhcyhzLnJlbWFya3NfbG9uZ19kZXNjKSkgb3V0LnJlbWFya3MubG9uZ19kZXNjID0gcy5yZW1hcmtzX2xvbmdfZGVzYzsKICAgICAgfQogICAgICBvdXQuYW1vdW50ID0gbW9uZXkocy5hbW91bnQpOwogICAgICBmb3IgKGNvbnN0IGtleSBvZiBbImNvbW1pc3Npb24iLCAid2l0aGhvbGRpbmdfYW1vdW50IiwgInRjcyIsICJ0ZHMiLCAiZGVsYXlfYW1vdW50Il0pIHsKICAgICAgICBpZiAoaGFzKHNba2V5XSkpIG91dFtrZXldID0gbW9uZXkoc1trZXldKTsKICAgICAgfQogICAgICBpZiAocy5zZXR0bGVtZW50X3N0YXR1cyA9PT0gIlNFVFRMRUQiICYmIGhhcyhzLnNldHRsZW1lbnRfcmVmX25vKSkgb3V0LnNldHRsZW1lbnRfcmVmX25vID0gcy5zZXR0bGVtZW50X3JlZl9ubzsKICAgICAgaWYgKGhhcyhzLmFkanVzdG1lbnRfdmFsdWUpKSBvdXQuYWRqdXN0bWVudF9hbW91bnQgPSBbdG9BZGp1c3RtZW50KHMpXTsKICAgICAgb3V0LnVwZGF0ZWRfYXQgPSBzLnVwZGF0ZWRfYXQgPz8gbm93OwogICAgICByZXR1cm4gb3V0OwogICAgfTsKCiAgICBvcmRlci5pZCA9IG9yZGVySWQ7CiAgICBvcmRlci5zdGF0dXMgPSBpLm9yZGVyX3N0YXR1cyA/PyBvcmRlci5zdGF0dXM7CiAgICBvcmRlci5xdW90ZSA9IHsKICAgICAgcHJpY2U6IG1vbmV5KGkucXVvdGVfdmFsdWUgPz8gb3JkZXIucXVvdGUucHJpY2UudmFsdWUpLAogICAgICBicmVha3VwOiBpLnF1b3RlX2JyZWFrdXAgPyBpLnF1b3RlX2JyZWFrdXAubWFwKHRvQnJlYWt1cCkgOiBvcmRlci5xdW90ZS5icmVha3VwLAogICAgICB0dGw6IGkucXVvdGVfdHRsID8/IG9yZGVyLnF1b3RlLnR0bCwKICAgIH07CiAgICBvcmRlci5zZXR0bGVtZW50cyA9IGkuc2V0dGxlbWVudHMgPyBpLnNldHRsZW1lbnRzLm1hcCh0b1NldHRsZW1lbnQpIDogb3JkZXIuc2V0dGxlbWVudHM7CiAgICByZXR1cm4gZGVmYXVsdFBheWxvYWQ7CiAgfSBjYXRjaCAoZXJyb3IpIHsKICAgIGNvbnNvbGUuZXJyb3IoInJlY29uIGdlbmVyYXRlIGZhaWxlZDoiLCBlcnJvcik7CiAgICByZXR1cm4gZGVmYXVsdFBheWxvYWQ7CiAgfQp9Cg==
+    validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGFnYWluc3QgZGF0YSBzYXZlZCBmcm9tIHByZXZpb3VzIHN0ZXBzLgogKgogKiBAcGFyYW0ge09iamVjdH0gdGFyZ2V0UGF5bG9hZCAtIFRoZSBpbmNvbWluZyByZXF1ZXN0IHBheWxvYWQgdG8gdmFsaWRhdGUuCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIGNvbnN0IG9yZGVyID0gdGFyZ2V0UGF5bG9hZD8ubWVzc2FnZT8ub3JkZXJzPy5bMF07CgogIC8vIFJTRiAyLjEuMCBzZXR0bGVtZW50czogb25lIG9mIGNvbGxlY3Rvcl9zdGF0dXMgLyByZWNlaXZlcl9zdGF0dXMgcmVwbGFjZSB0aGUgc2V0dGxlbWVudCBzdGF0dXMsIHR5cGUgaXMgcmVtb3ZlZCwKICAvLyByZW1hcmtzIChzaG9ydF9kZXNjLCBsb25nX2Rlc2MpIGFuZCBhZGp1c3RtZW50X2Ftb3VudCAocmVmX2lkLCByZWZfdHlwZSwgY3VycmVuY3ksIHZhbHVlKSBhcmUgYWRkZWQKICBjb25zdCBTVEFUVVNFUyA9IFsiU0VUVExFRCIsICJQRU5ESU5HIiwgIlRPX0JFX0lOSVRJQVRFRCJdOwogIGNvbnN0IFJFRl9UWVBFUyA9IFsiT1JERVIiLCAiU0VUVExFTUVOVCIsICJQRU5BTFRZIl07CiAgY29uc3QgU1RBVFVTX0tFWVMgPSBbImNvbGxlY3Rvcl9zdGF0dXMiLCAicmVjZWl2ZXJfc3RhdHVzIl07CiAgY29uc3QgQU1PVU5UID0gL14tP1xkKyhcLlxkezEsMn0pPyQvOwogIGZvciAoY29uc3QgW2ksIHNdIG9mIChvcmRlcj8uc2V0dGxlbWVudHMgPz8gW10pLmVudHJpZXMoKSkgewogICAgZm9yIChjb25zdCBrZXkgb2YgWyJzdGF0dXMiLCAidHlwZSJdKSB7CiAgICAgIGlmIChzICYmIGtleSBpbiBzKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS4ke2tleX0gbXVzdCBub3QgYmUgc2VudCBpbiByZWNvbmAgfTsKICAgIH0KICAgIGNvbnN0IHNlbnQgPSBTVEFUVVNfS0VZUy5maWx0ZXIoKGtleSkgPT4gcyAmJiBrZXkgaW4gcyk7CiAgICBpZiAoc2VudC5sZW5ndGggIT09IDEpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dIG11c3QgY2FycnkgZXhhY3RseSBvbmUgb2YgY29sbGVjdG9yX3N0YXR1cyAvIHJlY2VpdmVyX3N0YXR1cyBpbiByZWNvbmAgfTsKICAgIGZvciAoY29uc3Qga2V5IG9mIHNlbnQpIHsKICAgICAgaWYgKCFTVEFUVVNFUy5pbmNsdWRlcyhzPy5ba2V5XSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLiR7a2V5fSBtdXN0IGJlIG9uZSBvZiAke1NUQVRVU0VTLmpvaW4oIiwgIil9YCB9OwogICAgfQogICAgY29uc3Qgc2V0dGxlZCA9IHNlbnQuc29tZSgoa2V5KSA9PiBzW2tleV0gPT09ICJTRVRUTEVEIik7CiAgICAvLyBzZXR0bGVtZW50X3JlZl9ubyBpcyByZXF1aXJlZCBvbmx5IHdoZW4gdGhlIHNldHRsZW1lbnQgaXMgU0VUVExFRAogICAgaWYgKHNldHRsZWQgJiYgKHR5cGVvZiBzLnNldHRsZW1lbnRfcmVmX25vICE9PSAic3RyaW5nIiB8fCBzLnNldHRsZW1lbnRfcmVmX25vLnRyaW0oKSA9PT0gIiIpKSB7CiAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYHNldHRsZW1lbnRzWyR7aX1dLnNldHRsZW1lbnRfcmVmX25vIGlzIHJlcXVpcmVkIHdoZW4gdGhlIHNldHRsZW1lbnQgc3RhdHVzIGlzIFNFVFRMRURgIH07CiAgICB9CiAgICBpZiAocz8ucmVtYXJrcyAhPT0gdW5kZWZpbmVkKSB7CiAgICAgIGlmICh0eXBlb2Ygcy5yZW1hcmtzICE9PSAib2JqZWN0IiB8fCBzLnJlbWFya3MgPT09IG51bGwgfHwgQXJyYXkuaXNBcnJheShzLnJlbWFya3MpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5yZW1hcmtzIG11c3QgYmUgYW4gb2JqZWN0YCB9OwogICAgICBmb3IgKGNvbnN0IGtleSBvZiBPYmplY3Qua2V5cyhzLnJlbWFya3MpKSB7CiAgICAgICAgaWYgKCFbInNob3J0X2Rlc2MiLCAibG9uZ19kZXNjIl0uaW5jbHVkZXMoa2V5KSkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0ucmVtYXJrcy4ke2tleX0gaXMgbm90IGFsbG93ZWQgKHNob3J0X2Rlc2MsIGxvbmdfZGVzYyBvbmx5KWAgfTsKICAgICAgICBpZiAodHlwZW9mIHMucmVtYXJrc1trZXldICE9PSAic3RyaW5nIikgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgc2V0dGxlbWVudHNbJHtpfV0ucmVtYXJrcy4ke2tleX0gbXVzdCBiZSBhIHN0cmluZ2AgfTsKICAgICAgfQogICAgfQogICAgaWYgKHM/LmFkanVzdG1lbnRfYW1vdW50ICE9PSB1bmRlZmluZWQpIHsKICAgICAgaWYgKCFBcnJheS5pc0FycmF5KHMuYWRqdXN0bWVudF9hbW91bnQpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGBzZXR0bGVtZW50c1ske2l9XS5hZGp1c3RtZW50X2Ftb3VudCBtdXN0IGJlIGFuIGFycmF5YCB9OwogICAgICBmb3IgKGNvbnN0IFtqLCBhXSBvZiBzLmFkanVzdG1lbnRfYW1vdW50LmVudHJpZXMoKSkgewogICAgICAgIGNvbnN0IGF0ID0gYHNldHRsZW1lbnRzWyR7aX1dLmFkanVzdG1lbnRfYW1vdW50WyR7an1dYDsKICAgICAgICBpZiAoIVJFRl9UWVBFUy5pbmNsdWRlcyhhPy5yZWZfdHlwZSkpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnJlZl90eXBlIG11c3QgYmUgb25lIG9mICR7UkVGX1RZUEVTLmpvaW4oIiwgIil9YCB9OwogICAgICAgIGlmIChhLnJlZl90eXBlICE9PSAiUEVOQUxUWSIgJiYgKHR5cGVvZiBhLnJlZl9pZCAhPT0gInN0cmluZyIgfHwgYS5yZWZfaWQudHJpbSgpID09PSAiIikpIHsKICAgICAgICAgIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LnJlZl9pZCBpcyByZXF1aXJlZCB3aGVuIHJlZl90eXBlIGlzICR7YS5yZWZfdHlwZX1gIH07CiAgICAgICAgfQogICAgICAgIGlmICh0eXBlb2YgYS5jdXJyZW5jeSAhPT0gInN0cmluZyIgfHwgYS5jdXJyZW5jeSA9PT0gIiIpIHJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogYCR7YXR9LmN1cnJlbmN5IGlzIHJlcXVpcmVkYCB9OwogICAgICAgIGlmICh0eXBlb2YgYS52YWx1ZSAhPT0gInN0cmluZyIgfHwgIUFNT1VOVC50ZXN0KGEudmFsdWUpKSByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246IGAke2F0fS52YWx1ZSBpcyByZXF1aXJlZCBhbmQgbXVzdCBiZSBhIGRlY2ltYWwgc3RyaW5nYCB9OwogICAgICAgIGlmIChhLmRpZmZfdmFsdWUgIT09IHVuZGVmaW5lZCkgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiBgJHthdH0uZGlmZl92YWx1ZSBtdXN0IG5vdCBiZSBzZW50IGluIHJlY29uIChvbl9yZWNvbiBvbmx5KWAgfTsKICAgICAgfQogICAgfQogIH0KCiAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9Owp9Cg==
+    requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiBtZWV0c1JlcXVpcmVtZW50cyhzZXNzaW9uRGF0YSkgewogIHJldHVybiB7IHZhbGlkOiB0cnVlLCBjb2RlOiAyMDAsIGRlc2NyaXB0aW9uOiAiUmVxdWlyZW1lbnRzIG1ldCIgfTsKfQo=
+    defaultPayload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:50.897Z'
+        ttl: P1D
+      message:
+        orders:
+        - id: order-1234
+          status: COMPLETED
+          quote:
+            price:
+              currency: INR
+              value: '206.00'
+            breakup:
+            - '@ondc/org/item_id': I1
+              '@ondc/org/item_quantity':
+                count: 1
+              title: Atta
+              '@ondc/org/title_type': item
+              price:
+                currency: INR
+                value: '206.00'
+              item:
+                quantity:
+                  available:
+                    count: '99'
+                  maximum:
+                    count: '99'
+                price:
+                  currency: INR
+                  value: '206.00'
+            ttl: P1D
+          settlements:
+          - id: settlement-id-456
+            counterparty_id: collector-app.com
+            payment_id: pymnt-1
+            receiver_status: PENDING
+            remarks:
+              short_desc: Order adjustment
+              long_desc: INR 50.00 adjusted against order order-1234
+            amount:
+              currency: INR
+              value: '100.00'
+            commission:
+              currency: INR
+              value: '10.00'
+            withholding_amount:
+              currency: INR
+              value: '10.00'
+            tcs:
+              currency: INR
+              value: '10.00'
+            tds:
+              currency: INR
+              value: '10.00'
+            adjustment_amount:
+            - ref_id: order-1234
+              ref_type: ORDER
+              currency: INR
+              value: '50.00'
+            updated_at: '2024-05-07T07:36:50.897Z'
+    saveData:
+      transactionId: $.context.transaction_id
+      latestMessage_id: $.context.message_id
+      latestTimestamp: $.context.timestamp
+      bapId: $.context.bap_id
+      bapUri: $.context.bap_uri
+      bppId: $.context.bpp_id
+      bppUri: $.context.bpp_uri
+      recon_order: $.message.orders[*]
+    inputs:
+      id: rsf_recon_seller_input
+      jsonSchema:
+        $schema: http://json-schema.org/draft-07/schema#
+        type: object
+        properties:
+          order_id:
+            type: string
+            description: Order ID
+            default: order-1234
+          order_status:
+            type: string
+            description: Order status
+            default: COMPLETED
+            enum:
+            - COMPLETED
+          currency:
+            type: string
+            description: Currency
+            default: INR
+            enum:
+            - INR
+          quote_value:
+            type: string
+            description: Order quote total
+            default: '206.00'
+            pattern: ^\d+(\.\d{1,2})?$
+          quote_ttl:
+            type: string
+            description: Quote ttl (ISO 8601 duration)
+            default: P1D
+          quote_breakup:
+            type: array
+            description: Quote breakup lines. One line is filled in; use the Add button below it for more.
+            default:
+            - item_id: I1
+              title: Atta
+              title_type: item
+              price: '206.00'
+              quantity_count: '1'
+              available_count: '99'
+              maximum_count: '99'
+              item_price: '206.00'
+            items:
+              type: object
+              properties:
+                item_id:
+                  type: string
+                  title: Item / fulfillment ID
+                title:
+                  type: string
+                  title: Title
+                title_type:
+                  type: string
+                  title: Title type
+                  enum:
+                  - item
+                  - delivery
+                  - tax
+                  - packing
+                  - misc
+                  - discount
+                  - outofstock
+                  - tax_discount
+                price:
+                  type: string
+                  title: Price
+                  pattern: ^\d+(\.\d{1,2})?$
+                quantity_count:
+                  type: string
+                  title: Item quantity count (optional)
+                  pattern: ^\d+$
+                available_count:
+                  type: string
+                  title: Available count (optional)
+                  pattern: ^\d+$
+                maximum_count:
+                  type: string
+                  title: Maximum count (optional)
+                  pattern: ^\d+$
+                item_price:
+                  type: string
+                  title: Item price (optional)
+                  pattern: ^\d+(\.\d{1,2})?$
+                quote_type_tag:
+                  type: string
+                  title: Quote type tag value (optional, e.g. fulfillment)
+              required:
+              - item_id
+              - title
+              - title_type
+              - price
+          settlements:
+            type: array
+            description: 'Settlement held by the seller: choose which status to send (collector_status or receiver_status) and its value, plus remarks and one adjustment_amount. Use the Add button below it for more settlements.'
+            default:
+            - settlement_id: settlement-id-456
+              counterparty_id: collector-app.com
+              payment_id: pymnt-1
+              status_field: receiver_status
+              settlement_status: PENDING
+              remarks_short_desc: Order adjustment
+              remarks_long_desc: INR 50.00 adjusted against order order-1234
+              amount: '100.00'
+              commission: '10.00'
+              withholding_amount: '10.00'
+              tcs: '10.00'
+              tds: '10.00'
+              adjustment_ref_type: ORDER
+              adjustment_ref_id: order-1234
+              adjustment_value: '50.00'
+              updated_at: '2024-05-07T07:36:50.897Z'
+            items:
+              type: object
+              properties:
+                settlement_id:
+                  type: string
+                  title: Settlement ID
+                counterparty_id:
+                  type: string
+                  title: Counterparty ID (defaults to buyer BAP ID)
+                payment_id:
+                  type: string
+                  title: Payment ID
+                status_field:
+                  type: string
+                  title: Status to send
+                  enum:
+                  - receiver_status
+                  - collector_status
+                  default: receiver_status
+                settlement_status:
+                  type: string
+                  title: Settlement status
+                  enum:
+                  - SETTLED
+                  - PENDING
+                  - TO_BE_INITIATED
+                  default: PENDING
+                remarks_short_desc:
+                  type: string
+                  title: Remarks short description (optional)
+                remarks_long_desc:
+                  type: string
+                  title: Remarks long description (optional)
+                amount:
+                  type: string
+                  title: Amount
+                  pattern: ^\d+(\.\d{1,2})?$
+                commission:
+                  type: string
+                  title: Commission
+                  pattern: ^\d+(\.\d{1,2})?$
+                withholding_amount:
+                  type: string
+                  title: Withholding amount
+                  pattern: ^\d+(\.\d{1,2})?$
+                tcs:
+                  type: string
+                  title: TCS
+                  pattern: ^\d+(\.\d{1,2})?$
+                tds:
+                  type: string
+                  title: TDS
+                  pattern: ^\d+(\.\d{1,2})?$
+                delay_amount:
+                  type: string
+                  title: Delay amount (optional)
+                  pattern: ^\d+(\.\d{1,2})?$
+                settlement_ref_no:
+                  type: string
+                  title: Settlement reference / UTR (required only when receiver_status is SETTLED)
+                adjustment_ref_type:
+                  type: string
+                  title: Adjustment ref type
+                  enum:
+                  - ORDER
+                  - SETTLEMENT
+                  - PENALTY
+                  default: ORDER
+                adjustment_ref_id:
+                  type: string
+                  title: Adjustment ref ID (order / settlement ID; optional for PENALTY)
+                adjustment_value:
+                  type: string
+                  title: Adjustment amount (optional)
+                  pattern: ^\d+(\.\d{1,2})?$
+                updated_at:
+                  type: string
+                  title: Updated at
+                  format: date-time
+              required:
+              - settlement_id
+              - payment_id
+              - status_field
+              - settlement_status
+              - amount
+              - updated_at
+              if:
+                properties:
+                  settlement_status:
+                    const: SETTLED
+                required:
+                - settlement_status
+        required:
+        - order_id
+        - order_status
+        - quote_value
+        - quote_breakup
+        - settlements
+  examples:
+  - name: example for recon
+    type: request
+    description: Reconciliation call to understand the discrepancy in the settlement instructions
+    payload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:50.897Z'
+        ttl: P1D
+      message:
+        orders:
+        - id: order-1234
+          status: COMPLETED
+          quote:
+            price:
+              currency: INR
+              value: '206.00'
+            breakup:
+            - '@ondc/org/item_id': I1
+              '@ondc/org/item_quantity':
+                count: 1
+              title: Atta
+              '@ondc/org/title_type': item
+              price:
+                currency: INR
+                value: '206.00'
+              item:
+                quantity:
+                  available:
+                    count: '99'
+                  maximum:
+                    count: '99'
+                price:
+                  currency: INR
+                  value: '206.00'
+            ttl: P1D
+          settlements:
+          - id: settlement-id-456
+            counterparty_id: collector-app.com
+            payment_id: pymnt-1
+            receiver_status: PENDING
+            remarks:
+              short_desc: Order adjustment
+              long_desc: INR 50.00 adjusted against order order-1234
+            amount:
+              currency: INR
+              value: '100.00'
+            commission:
+              currency: INR
+              value: '10.00'
+            withholding_amount:
+              currency: INR
+              value: '10.00'
+            tcs:
+              currency: INR
+              value: '10.00'
+            tds:
+              currency: INR
+              value: '10.00'
+            adjustment_amount:
+            - ref_id: order-1234
+              ref_type: ORDER
+              currency: INR
+              value: '50.00'
+            updated_at: '2024-05-07T07:36:50.897Z'
+- api: on_recon
+  action_id: on_recon_1
+  owner: BAP
+  responseFor: recon_1
+  unsolicited: false
+  description: The buyer (BAP) responds to /recon with an error (70030 - Invalid Order Id) because the order id could not be matched.
+  mock:
+    generate: LyoqCiAqIEdlbmVyYXRlcyB0aGUgbW9jayBwYXlsb2FkIGZvciBhbiBBUEkgY2FsbCBpbiB0aGUgdHJhbnNhY3Rpb24gZmxvdy4KICoKICogQHBhcmFtIHtPYmplY3R9IGRlZmF1bHRQYXlsb2FkIC0gVGhlIGJhc2UgcGF5bG9hZCBvYmplY3Qgd2l0aCBjb250ZXh0IGFscmVhZHkgcG9wdWxhdGVkLgogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiBAcmV0dXJucyB7T2JqZWN0fSBUaGUgZ2VuZXJhdGVkIHBheWxvYWQgb2JqZWN0IHRvIGJlIHNlbnQgaW4gdGhlIEFQSSByZXF1ZXN0LgogKi8KYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgdHJ5IHsKICAgIGNvbnN0IGkgPSBzZXNzaW9uRGF0YS51c2VyX2lucHV0cyB8fCB7fTsKICAgIGNvbnN0IHBsdXMgPSAodHMsIG1zKSA9PiBuZXcgRGF0ZShEYXRlLnBhcnNlKHRzKSArIG1zKS50b0lTT1N0cmluZygpOwogICAgY29uc3QgcmVxdWVzdFRzID0gc2Vzc2lvbkRhdGEubGF0ZXN0VGltZXN0YW1wPy5bMF0gPz8gY3VycmVudFRpbWVzdGFtcCgpOwogICAgZGVmYXVsdFBheWxvYWQuY29udGV4dC5tZXNzYWdlX2lkID0gc2Vzc2lvbkRhdGEubGF0ZXN0TWVzc2FnZV9pZFswXTsKICAgIGRlZmF1bHRQYXlsb2FkLmNvbnRleHQudGltZXN0YW1wID0gcGx1cyhyZXF1ZXN0VHMsIDEwMDApOwogICAgZGVmYXVsdFBheWxvYWQuZXJyb3IgPSB7CiAgICAgIGNvZGU6IGkuZXJyb3JfY29kZSA/PyBkZWZhdWx0UGF5bG9hZC5lcnJvci5jb2RlLAogICAgICBtZXNzYWdlOiBpLmVycm9yX21lc3NhZ2UgPz8gZGVmYXVsdFBheWxvYWQuZXJyb3IubWVzc2FnZSwKICAgIH07CiAgICByZXR1cm4gZGVmYXVsdFBheWxvYWQ7CiAgfSBjYXRjaCAoZXJyb3IpIHsKICAgIGNvbnNvbGUuZXJyb3IoIm9uX3JlY29uIChlcnJvcikgZ2VuZXJhdGUgZmFpbGVkOiIsIGVycm9yKTsKICAgIHJldHVybiBkZWZhdWx0UGF5bG9hZDsKICB9Cn0K
+    validate: LyoqCiAqIFZhbGlkYXRlcyB0aGUgaW5jb21pbmcgcmVxdWVzdCBwYXlsb2FkIGFnYWluc3QgZGF0YSBzYXZlZCBmcm9tIHByZXZpb3VzIHN0ZXBzLgogKgogKiBAcGFyYW0ge09iamVjdH0gdGFyZ2V0UGF5bG9hZCAtIFRoZSBpbmNvbWluZyByZXF1ZXN0IHBheWxvYWQgdG8gdmFsaWRhdGUuCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIC8vIENyb3NzLXN0ZXAgdmVyaWZpY2F0aW9uIChza2lwcGVkIHdoZW4gdGhlIHBheWxvYWQgYmVsb25ncyB0byBhbm90aGVyIHRyYW5zYWN0aW9uKQogIGNvbnN0IGFjdGl2ZVR4SWQgPSBzZXNzaW9uRGF0YS50cmFuc2FjdGlvbklkPy5bMF07CiAgY29uc3Qgc2tpcENyb3NzU3RlcCA9IEJvb2xlYW4oYWN0aXZlVHhJZCkgJiYgdGFyZ2V0UGF5bG9hZD8uY29udGV4dD8udHJhbnNhY3Rpb25faWQgIT09IGFjdGl2ZVR4SWQ7CgogIGlmICghc2tpcENyb3NzU3RlcCkgewogICAgY29uc3QgZXhwZWN0ZWRNc2dJZCA9IHNlc3Npb25EYXRhLmxhdGVzdE1lc3NhZ2VfaWQ/LlswXTsKICAgIGlmIChleHBlY3RlZE1zZ0lkICYmIHRhcmdldFBheWxvYWQ/LmNvbnRleHQ/Lm1lc3NhZ2VfaWQgIT09IGV4cGVjdGVkTXNnSWQpIHsKICAgICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiY29udGV4dC5tZXNzYWdlX2lkIGRvZXMgbm90IG1hdGNoIHRoZSByZWNvbiBpdCByZXNwb25kcyB0byIgfTsKICAgIH0KICAgIGNvbnN0IHJlcXVlc3RUcyA9IERhdGUucGFyc2Uoc2Vzc2lvbkRhdGEubGF0ZXN0VGltZXN0YW1wPy5bMF0pOwogICAgY29uc3QgcmVzcG9uc2VUcyA9IERhdGUucGFyc2UodGFyZ2V0UGF5bG9hZD8uY29udGV4dD8udGltZXN0YW1wKTsKICAgIGlmICghTnVtYmVyLmlzTmFOKHJlcXVlc3RUcykgJiYgIU51bWJlci5pc05hTihyZXNwb25zZVRzKSAmJiByZXNwb25zZVRzIDw9IHJlcXVlc3RUcykgewogICAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJjb250ZXh0LnRpbWVzdGFtcCBtdXN0IGJlIGxhdGVyIHRoYW4gdGhlIHJlY29uIGl0IHJlc3BvbmRzIHRvIiB9OwogICAgfQogIH0KCiAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9Owp9Cg==
+    requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiBtZWV0c1JlcXVpcmVtZW50cyhzZXNzaW9uRGF0YSkgewogIGlmICghc2Vzc2lvbkRhdGEudHJhbnNhY3Rpb25JZD8ubGVuZ3RoKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIHRyYW5zYWN0aW9uIElEIGluIHNlc3Npb24iIH07CiAgfQogIGlmICghc2Vzc2lvbkRhdGEubGF0ZXN0TWVzc2FnZV9pZD8ubGVuZ3RoKSB7CiAgICByZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJNaXNzaW5nIGxhdGVzdE1lc3NhZ2VfaWQgaW4gc2Vzc2lvbiDigJQgcmVjb25fMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICB9CiAgaWYgKCFzZXNzaW9uRGF0YS5sYXRlc3RUaW1lc3RhbXA/Lmxlbmd0aCkgewogICAgcmV0dXJuIHsgdmFsaWQ6IGZhbHNlLCBjb2RlOiA0MDAsIGRlc2NyaXB0aW9uOiAiTWlzc2luZyBsYXRlc3RUaW1lc3RhbXAgaW4gc2Vzc2lvbiDigJQgcmVjb25fMSBoYXMgbm90IGNvbXBsZXRlZCIgfTsKICB9CiAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJSZXF1aXJlbWVudHMgbWV0IiB9Owp9Cg==
+    defaultPayload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: on_recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:51.897Z'
+        ttl: P1D
+      error:
+        code: '70030'
+        message: Invalid Order Id
+    saveData:
+      transactionId: $.context.transaction_id
+      latestMessage_id: $.context.message_id
+      latestTimestamp: $.context.timestamp
+      bapId: $.context.bap_id
+      bapUri: $.context.bap_uri
+      bppId: $.context.bpp_id
+      bppUri: $.context.bpp_uri
+    inputs:
+      id: rsf_on_recon_error_input
+      jsonSchema:
+        $schema: http://json-schema.org/draft-07/schema#
+        type: object
+        properties:
+          error_code:
+            type: string
+            description: Error code
+            default: '70030'
+            pattern: ^\d{5}$
+          error_message:
+            type: string
+            description: Error message
+            default: Invalid Order Id
+        required:
+        - error_code
+        - error_message
+  examples:
+  - name: example for on_recon (error)
+    type: request
+    description: Response to the reconciliation call with an error
+    payload:
+      context:
+        domain: ONDC:NTS10
+        location:
+          country:
+            code: IND
+          city:
+            code: '*'
+        version: 2.1.0
+        action: on_recon
+        bap_id: collector-app.com
+        bap_uri: https://collector-app.com/ondc/1.0/
+        bpp_id: receiver-app.com
+        bpp_uri: https://receiver-app.com/ondc/
+        transaction_id: bd73a366-aebb-4144-9314-808dda82c7e6
+        message_id: 941ef6d7-d74d-4411-ac06-a05469c0f9ac
+        timestamp: '2024-05-07T06:36:51.897Z'
+        ttl: P1D
+      error:
+        code: '70030'
+        message: Invalid Order Id
+transaction_history: []
+validationLib: ''
+helperLib: LyoKCUN1c3RvbSBoZWxwZXIgZnVuY3Rpb25zIGF2YWlsYWJsZSBpbiBhbGwgbW9jayBnZW5lcmF0aW9uIGZ1bmN0aW9ucy4KCXRoZXNlIGFyZSBhcHBlbmRlZCBiZWxvdyB0aGUgZ2VuZXJhdGUgZnVuY3Rpb24gZm9yIGVhY2ggc3RlcC4KKi8KCi8vIEdlbmVyYXRlcyBhIFVVSUQgdjQKZnVuY3Rpb24gdXVpZHY0KCkgewoJcmV0dXJuICd4eHh4eHh4eC14eHh4LTR4eHgteXh4eC14eHh4eHh4eHh4eHgnLnJlcGxhY2UoL1t4eV0vZywgZnVuY3Rpb24gKGMpIHsKCSAgY29uc3QgciA9IE1hdGgucmFuZG9tKCkgKiAxNiB8IDA7CgkgIGNvbnN0IHYgPSBjID09PSAneCcgPyByIDogKHIgJiAweDMgfCAweDgpOwoJICByZXR1cm4gdi50b1N0cmluZygxNik7Cgl9KTsKfQoKLy8gR2VuZXJhdGUgYSA2IGRpZ2l0IHN0cmluZyBJRApmdW5jdGlvbiBnZW5lcmF0ZTZEaWdpdElkKCkgewoJcmV0dXJuIE1hdGguZmxvb3IoMTAwMDAwICsgTWF0aC5yYW5kb20oKSAqIDkwMDAwMCkudG9TdHJpbmcoKTsKfQoKLy8gUmV0dXJucyB0aGUgY3VycmVudCBJU08gdGltZXN0YW1wCmZ1bmN0aW9uIGN1cnJlbnRUaW1lc3RhbXAoKSB7CglyZXR1cm4gbmV3IERhdGUoKS50b0lTT1N0cmluZygpOwp9Cg==
