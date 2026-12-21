@@ -63,6 +63,14 @@ flows:
     config:
       $ref: ./F&B/DELIVERY_FLOW_WITH_IGM_v-2_0_0_.yaml
   - type: playground
+    id: DELIVERY_FLOW_WITH_IGM_ERROR(v-2.0.0)
+    usecase: F&B
+    tags:
+      - WORKBENCH
+    description: A prepaid F&B order delivered end to end, after which the buyer app (BAP) raises an IGM 2.0.0 issue whose ORDER ref points to an order_id that does not exist or does not match the transaction. The seller app (BPP) must reply on_issue with error IGM002 (order_id does not exist/ mismatched).
+    config:
+      $ref: ./F&B/DELIVERY_FLOW_WITH_IGM_ERROR_v-2_0_0_.yaml
+  - type: playground
     id: DELIVERY_FLOW_WITH_IGM_No_Action(v-2.0.0)
     usecase: F&B
     tags:
@@ -104,6 +112,17 @@ flows:
     description: A buyer application broadcasts a full catalog discovery request across the ONDC network, and participating F&B seller applications respond with their complete menu offerings, including all available items, categories, and fulfillment options, enabling end-to-end catalog visibility for browsing and selection.
     config:
       $ref: ./F&B/FULL_CATALOG.yaml
+  - type: playground
+    id: Catalog_Rejection_Flow
+    usecase: F&B
+    tags:
+      - PRAMAAN
+      - MANDATORY
+      - REPORTABLE
+      - WORKBENCH
+    description: Retail 1.2.5 (Catalog Rejection)
+    config:
+      $ref: ./F&B/Catalog_Rejection_Flow.yaml
   - type: playground
     id: INCREMENTAL_CATALOG
     usecase: F&B

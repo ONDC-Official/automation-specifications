@@ -18,6 +18,7 @@ Compared with version 1.2.0, version 1.2.5 adds:
 - **Changes after the order**: Buyer instructions and delivery address change after confirmation, and a delivery OTP sent by the seller for handover.
 - **Payments and commercials**: A standard commercial model for BNP/SNP fees, seller offers applied to the quote.
 - **Reverse flows**: Forced cancellation.
+- **Catalog**: Catalog rejection by the buyer app.
 
 This guide explains the Food & Beverage use case and end-to-end order journey from a business and product perspective, before covering the corresponding technical specifications and API flows. Network interactions in this guide reference the ONDC:RET11 domain, version 1.2.5 (use case `F&B`).
 
@@ -233,9 +234,9 @@ Version 1.2.5 adds flows that change one part of the standard order: how it is p
 | Multi-option fulfillment | The seller offers more than one delivery option in the same quote, for example express or standard delivery, each with its own charge and delivery time. The buyer chooses one before placing the order. |
 | Buyer instructions | After the order is confirmed and before dispatch, the buyer can send delivery instructions (for example "call on arrival") and correct the delivery address. The seller acknowledges each change through `/on_update`, and sends a delivery OTP through `/on_update` before handover. |
 
-### 9. Catalog Updates
+### 9. Catalog Updates and Rejection
 
-Catalogs are kept fresh without resending them in full.
+Catalogs are kept fresh without resending them in full, and a buyer app can reject a catalog that has errors.
 
 Network interaction:
 
@@ -244,6 +245,7 @@ Network interaction:
 | `/on_search` (unsolicited) | The seller app pushes catalog changes, such as a new price or an item going out of stock, as they happen. |
 | `/search` | The buyer app pulls only the items changed after a given time. |
 | `/on_search` | The seller app returns the changed items. |
+| `/catalog_rejection` | The buyer app rejects a catalog with errors, such as a price above MRP, listing each error's type, code and path. |
 
 ## Order States
 
