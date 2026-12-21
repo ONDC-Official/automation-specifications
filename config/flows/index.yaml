@@ -66,6 +66,17 @@ flows:
     config:
       $ref: ./F&B/Search_and_Custom_Menu__Full_Catalog_City_.yaml
   - type: playground
+    id: Catalog_Rejection_Flow
+    usecase: F&B
+    tags:
+      - WORKBENCH
+      - PRAMAAN
+      - MANDATORY
+      - REPORTABLE
+    description: A food and beverage catalog validation scenario where the buyer app searches, the seller app returns its catalog, and the buyer app rejects it because of catalog errors such as an item priced above its MRP.
+    config:
+      $ref: ./F&B/Catalog_Rejection_Flow.yaml
+  - type: playground
     id: Buyer_Delivery
     usecase: F&B
     tags:
@@ -174,6 +185,15 @@ flows:
     description: An end-to-end prepaid food and beverage order lifecycle covering item selection, payment initialization, order confirmation, and real-time fulfillment tracking through to final delivery status updates.
     config:
       $ref: ./F&B/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_v-2.0.0.yaml
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Error_v-2.0.0
+    usecase: F&B
+    tags:
+      - WORKBENCH
+    description: A prepaid F&B order delivered end to end, after which the buyer app (BAP) raises an IGM 2.0.0 issue whose ORDER ref points to an order_id that does not exist or does not match the transaction. The seller app (BPP) must reply on_issue with error IGM002 (order_id does not exist/ mismatched).
+    config:
+      $ref: ./F&B/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Error_v-2.0.0.yaml
 
   # _______________IGM seller-raised _______________
 
