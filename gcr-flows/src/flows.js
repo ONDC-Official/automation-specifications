@@ -86,13 +86,14 @@ const sellerFlows = [
     id: "GCR_S02_BUYER_SPECIFIC_CATALOG",
     case: "S2",
     title: "Buyer-specific catalogue to GCR",
-    description: "After the generic catalogue, the seller app sends a buyer-specific full catalogue with bap_id of the test buyer app.",
+    description: "After the generic catalogue, the seller app sends a buyer-specific full catalogue, unsolicited, with bap_id of the test buyer app.",
     steps: [
       gcrSearch(),
       sellerFullOnSearch(),
       sellerOnSearch("on_search_buyer_specific",
-        "Seller app sends the buyer-specific full catalogue. Use the test buyer ID shown on the page as context.bap_id.",
-        `payload.message = gcrCatalog(["P1"]);\npayload.context.bap_id = gcrTestBuyerId(sessionData);`),
+        "Seller app sends the buyer-specific full catalogue, unsolicited, with a new message_id. Use the test buyer ID shown on the page as context.bap_id.",
+        `payload.message = gcrCatalog(["P1"]);\npayload.context.bap_id = gcrTestBuyerId(sessionData);`,
+        { responseFor: null, unsolicited: true }),
     ],
   },
   {
@@ -181,7 +182,7 @@ gcrRejectionErrors(payload, sessionData, [
     steps: [
       gcrSearch(),
       sellerFullOnSearch(),
-      rejection("GCR forwards a buyer app's catalog_rejection (bap_id of the test buyer app, X-Gateway-Authorization of GCR).",
+      rejection("GCR forwards a buyer app's catalog_rejection: bap_id of the test buyer app, signed by GCR in Authorization and X-Gateway-Authorization.",
         `const ids = gcrProviderIds(sessionData);
 payload.context.bap_id = gcrTestBuyerId(sessionData);
 payload.context.bap_uri = gcrTestBuyerUri(sessionData);

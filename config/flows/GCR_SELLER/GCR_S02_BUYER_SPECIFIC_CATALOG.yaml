@@ -4,7 +4,7 @@ meta:
   flowId: GCR_S02_BUYER_SPECIFIC_CATALOG
   flowName: S2 · Buyer-specific catalogue to GCR
   use_case_id: GCR_SELLER
-  description: After the generic catalogue, the seller app sends a buyer-specific full catalogue with bap_id of the test buyer app.
+  description: After the generic catalogue, the seller app sends a buyer-specific full catalogue, unsolicited, with bap_id of the test buyer app.
 transaction_data:
   transaction_id: 00000000-0000-4000-8000-000000000000
   latest_timestamp: '1970-01-01T00:00:00.000Z'
@@ -76,9 +76,9 @@ steps:
   - api: on_search
     action_id: on_search_buyer_specific
     owner: BPP
-    responseFor: search
-    unsolicited: false
-    description: Seller app sends the buyer-specific full catalogue. Use the test buyer ID shown on the page as context.bap_id.
+    responseFor: null
+    unsolicited: true
+    description: Seller app sends the buyer-specific full catalogue, unsolicited, with a new message_id. Use the test buyer ID shown on the page as context.bap_id.
     mock:
       generate: YXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CiAgY29uc3QgcGF5bG9hZCA9IGRlZmF1bHRQYXlsb2FkOwogIGdjclNlbGVjdChwYXlsb2FkKTsKICBwYXlsb2FkLm1lc3NhZ2UgPSBnY3JDYXRhbG9nKFsiUDEiXSk7CiAgcGF5bG9hZC5jb250ZXh0LmJhcF9pZCA9IGdjclRlc3RCdXllcklkKHNlc3Npb25EYXRhKTsKICBnY3JTZXRDaXR5KHBheWxvYWQsIHNlc3Npb25EYXRhKTsKICByZXR1cm4gcGF5bG9hZDsKfQ==
       validate: ZnVuY3Rpb24gdmFsaWRhdGUodGFyZ2V0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKICByZXR1cm4geyB2YWxpZDogdHJ1ZSwgY29kZTogMjAwLCBkZXNjcmlwdGlvbjogIlZhbGlkIHJlcXVlc3QiIH07Cn0=
