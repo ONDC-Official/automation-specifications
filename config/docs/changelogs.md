@@ -1,23 +1,42 @@
-### Change Logs: NTS10-2.1.0 API specs
+### Change Log: NTS10 API specs
 
-| Version | NTS10_2.1.0_TODO |
-| :--- | :--- |
+| Version | NTS10_2.1.0_301230 |
+| :------ | :----------------- |
 
-##### RSF:
+****27th November 2026****
 
-****Initial release (TODO: add the release date)****
-- Added `recon` and `on_recon`, replacing the RSF 1.0 `receiver_recon` / `on_receiver_recon` APIs.
-- Settlements:
-  - `status` is replaced by `receiver_status` (recon) and `collector_status` + `receiver_status` (on_recon).
-  - `type` is removed.
-  - `remarks` (`short_desc`, `long_desc`) is added.
-  - `adjustment_amount[]` (`ref_id`, `ref_type` ORDER / SETTLEMENT / PENALTY, `currency`, `value`) is added.
-- `adjustment_amount[].diff_value` is sent only in `on_recon`, only while `recon_accord` is false, and never for a SETTLED settlement.
-- Added flows:
-  - `Settlement_Full_Paid`
-  - `Settlement_Underpaid_Or_Overpaid`
-  - `Settlement_Order_Mismatch`
-- Added the seller-initiated flows (seller as collector):
-  - `Settlement_Full_Paid_Seller_Initiated`
-  - `Settlement_Underpaid_Or_Overpaid_Seller_Initiated`
-  - `Settlement_Order_Mismatch_Seller_Initiated`
+- Added receiver_status in recon and collector_status, receiver_status in on_recon (settlement level)
+- Added adjustment_amount (ref_id, ref_type, currency, value) and remarks (short_desc, long_desc) in recon and on_recon settlements; adjustment_amount.diff_value only in on_recon and not sent for SETTLED settlements
+- Removed status from recon and on_recon settlements; settlement status is now conveyed via collector_status / receiver_status
+- Added ref_type enum for adjustment_amount: ORDER, SETTLEMENT, PENALTY (ref_id optional for PENALTY)
+- Removed type from recon and on_recon settlements
+
+****14th July 2026****
+
+- Added NTS Version 2.1.0 
+
+| Version | NTS10_2.0.0_301230 |
+| :------ | :----------------- |
+
+****28th April 2025****
+
+- Added provider name as optional for settle and on_settle
+
+****14th April 2025****
+
+- Updated attribute-UI
+
+****7th April 2025****
+
+- Added Refund Flow for Refund API
+- updated reference no as optional for NOT_SETTELED settlements 
+
+****27th Februrary 2025****
+
+- Added error code for invalid order id
+- Added example for error in /on_recon
+
+****30th December 2024****
+
+- Updated on_recon API specification to include settlement date (the settlement date shall be shared when recon accord is true)
+- ⁠Updated on_report example payload in Flow-UI
