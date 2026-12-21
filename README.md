@@ -157,3 +157,4 @@ Supported actions and API orchestration properties:
 ## Use Cases in this version
 
   - eB2B
+  - retail
