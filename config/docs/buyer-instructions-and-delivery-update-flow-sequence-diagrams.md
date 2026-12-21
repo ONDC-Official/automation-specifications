@@ -5,7 +5,7 @@ Not meant to be shown as its own docs page — the frontend filters this slug ou
 Brief / Additional Resources / Changelog tab lists and instead looks up the section matching the
 selected API call's `action_id` (the `##` heading below) to render that step's diagram.
 
-One `## <action_id>` heading per step of `Buyer_Instructions_And_Delivery_Update_Flow.yaml`, in that flow's own step order, each followed by its Mermaid `sequenceDiagram`: the whole flow, with that call's own message(s) highlighted — same convention as the other domains' per-step sequence-diagram docs.
+One `## <action_id>` heading per step of `Buyer_Instructions_And_Delivery_Update_Flow.yaml`, in that flow's own step order, each followed by its Mermaid `sequenceDiagram`: the whole flow, with that call's own message(s) highlighted — same convention as the other domains' per-step sequence-diagram docs
 
 ## select
 
