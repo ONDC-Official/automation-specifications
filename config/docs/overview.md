@@ -19,6 +19,7 @@ Compared with version 1.2.0, version 1.2.5 adds:
 - **Payments and commercials**: Cash on Delivery.
 - **Products and sellers**: Cross-category carts, seller credentials (for example GI).
 - **Reverse flows**: Replacement with reverse QC, forced cancellation, seller cancellation with RTO.
+- **Catalog**: Catalog rejection by the buyer app.
 
 This guide explains the Retail Health & Wellness use case and end-to-end order journey from a business and product perspective, before covering the corresponding technical specifications and API flows. Network interactions in this guide reference the ONDC:RET18 domain, version 1.2.5 (use case `HEALTH&WELLNESS`).
 
@@ -234,9 +235,9 @@ Version 1.2.5 adds flows that change one part of the standard order: how it is p
 | Cross-category cart | The buyer can place one order with items from different categories offered by the same seller, and the order is priced and fulfilled together. |
 | Seller credentials | Sellers can share credentials such as a Geographical Indication (GI) certificate in `provider.creds`. These are carried with the order so the buyer app can display them. |
 
-### 9. Catalog Updates
+### 9. Catalog Updates and Rejection
 
-Catalogs are kept fresh without resending them in full.
+Catalogs are kept fresh without resending them in full, and a buyer app can reject a catalog that has errors.
 
 Network interaction:
 
@@ -245,6 +246,7 @@ Network interaction:
 | `/on_search` (unsolicited) | The seller app pushes catalog changes, such as a new price or an item going out of stock, as they happen. |
 | `/search` | The buyer app pulls only the items changed after a given time. |
 | `/on_search` | The seller app returns the changed items. |
+| `/catalog_rejection` | The buyer app rejects a catalog with errors, such as a price above MRP, listing each error's type, code and path. |
 
 ## Order States
 
