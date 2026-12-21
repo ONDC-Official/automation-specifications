@@ -2,9 +2,11 @@ supportedActions:
   "":
     - search
     - select
+    - catalog_rejection
   "null":
     - search
     - select
+    - catalog_rejection
   search:
     - on_search
   on_search:
@@ -12,6 +14,10 @@ supportedActions:
     - select
     - init
     - on_search
+    - catalog_rejection
+  catalog_rejection:
+    - on_search
+    - catalog_rejection
   select:
     - on_select
   on_select:
@@ -99,6 +105,10 @@ apiProperties:
     async_predecessor: null
     transaction_partner:
       - search
+  catalog_rejection:
+    async_predecessor: null
+    transaction_partner:
+      - on_search
   select:
     async_predecessor: null
     transaction_partner: []
