@@ -1,6 +1,7 @@
 supportedActions:
   "null":
     - search
+    - select
   search:
     - on_search
   on_search:
@@ -90,28 +91,21 @@ apiProperties:
       - search
   select:
     async_predecessor: null
-    transaction_partner:
-      - search
+    transaction_partner: []
   on_select:
     async_predecessor: select
     transaction_partner:
       - select
-      - search
-      - on_search
   init:
     async_predecessor: null
     transaction_partner:
       - select
-      - search
-      - on_search
       - on_select
   on_init:
     async_predecessor: init
     transaction_partner:
       - init
       - select
-      - search
-      - on_search
       - on_select
   confirm:
     async_predecessor: null

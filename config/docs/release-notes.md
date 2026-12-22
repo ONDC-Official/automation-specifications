@@ -1,3 +1,18 @@
-# ONDC:TRV13 2.0.1 — Release Notes
+## Change Log: Hotel Booking API specs
 
-List notable changes in this version.
+| Version | TRV13_2.0.1_210925 |
+| :--- | :--- |
+
+### Hotel Booking:
+
+#### **21st August 2025**
+
+* Created new flows
+  * Seller App Pagination Flow
+  * Purhcase Journey
+* Updated `cancellation_terms` with start & end date, cancellation_fee.
+* Added inclusion/exclusion tag groups at provider & item level.
+
+#### **21st August 2025**
+
+* Updated the order level status from `COMPLETE` to `COMPLETED`
