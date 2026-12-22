@@ -170,7 +170,7 @@ flows:
       # - PRAMAAN
       # - MANDATORY
       # - REPORTABLE
-    description: A prepaid grocery order delivered end to end, after which the buyer app (BAP) raises an IGM 2.0.0 issue whose ORDER ref points to an order_id that does not exist or does not match the transaction. The seller app (BPP) must reply on_issue with error IGM002 (order_id does not exist/ mismatched).
+    description: A prepaid grocery order delivered end to end, after which the buyer app (BAP) raises an IGM 2.0.0 issue in which one ref (order, fulfillment or item) does not exist or does not match the order. The seller app (BPP) must reply on_issue with error IGM002 (order), IGM003 (fulfillment) or IGM004 (item).
     config:
       $ref: ./GROCERY/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Error_v-2.0.0.yaml
 
@@ -185,6 +185,54 @@ flows:
     description: A prepaid grocery order with at least two items is out for delivery when the buyer app (BAP) raises one IGM 2.0.0 issue covering several items. The seller app (BPP) proposes a resolution for each item, the BAP accepts one per item, the BPP resolves them and the BAP closes the issue.
     config:
       $ref: ./GROCERY/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Multi_Item_Resolution_v-2.0.0.yaml
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Early_Escalation_v-2.0.0
+    usecase: GROCERY
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: "A prepaid grocery order delivered end to end, after which the buyer app (BAP) raises an IGM 2.0.0 issue and escalates it to a grievance before the seller app (BPP) has proposed a resolution. The BPP then proposes a resolution, the BAP accepts it, the BPP resolves the issue and the BAP closes it."
+    config:
+      $ref: ./GROCERY/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Early_Escalation_v-2.0.0.yaml
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised_Early_Escalation_v-2.0.0
+    usecase: GROCERY
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: "A prepaid grocery order delivered end to end, after which the seller app (BPP) raises an IGM 2.0.0 issue and escalates it to a grievance before the buyer app (BAP) has proposed a resolution. The BAP's grievance officer then proposes a resolution, the BPP accepts it, the BAP resolves the issue and the BPP closes it."
+    config:
+      $ref: ./GROCERY/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised_Early_Escalation_v-2.0.0.yaml
+
+  - type: playground
+    id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Error_On_Later_Calls_v-2.0.0
+    usecase: GROCERY
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: "A prepaid grocery order delivered end to end, after which the buyer app (BAP) raises an IGM 2.0.0 issue. While the issue is open, the BAP raises the same complaint again and the seller app (BPP) must reply with error IGM008 (duplicate complaint). Later the BAP accepts a resolution with a ref that is not part of the order, and the BPP must reply with error IGM002, IGM003 or IGM004. The open issue is not affected and is then resolved and closed."
+    config:
+      $ref: ./GROCERY/Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Error_On_Later_Calls_v-2.0.0.yaml
+
+  - type: playground
+    id: Order_to_confirm__Prepaid_with_igm_1.0.0_and_Seller_Cancellation
+    usecase: GROCERY
+    tags:
+      - WORKBENCH
+      # - PRAMAAN
+      # - MANDATORY
+      # - REPORTABLE
+    description: "A prepaid grocery order is accepted but not delivered yet when the buyer app (BAP) raises an IGM 1.0.0 issue about the delayed delivery. The seller app (BPP) resolves it by agreeing to cancel the order, the BAP closes the issue with a rating, and the BPP then cancels the order with an unsolicited on_cancel."
+    config:
+      $ref: ./GROCERY/Order_to_confirm__Prepaid_with_igm_1.0.0_and_Seller_Cancellation.yaml
 
   - type: playground
     id: Order_to_confirm_to_fulfillment__Prepaid_with_IGM_Seller_Raised_v-2.0.0
