@@ -429,6 +429,14 @@ _TESTS_:
     - _NAME_: REQUIRED_MESSAGE_CATEGORY_ID
       attr: $.message.order.items[*].category_id
       _RETURN_: attr are present
+    - _NAME_: REQUIRED_MESSAGE_ITEM_DESCRIPTOR_CODE
+      _DESCRIPTION_: The BAP sets descriptor.code (shipment type) on every order item in
+        init and confirm; the BPP echoes it and later steps (e.g. on_track) depend on it.
+      attr: $.message.order.items[*].descriptor.code
+      _RETURN_: attr are present && attr all in enumList
+      enumList:
+        - P2P
+        - P2H2P
     - _NAME_: REQUIRED_MESSAGE_ID_17
       attr: $.message.order.fulfillments[*].id
       _RETURN_: attr are present
@@ -807,6 +815,21 @@ _TESTS_:
         - Next Day Delivery
         - Same Day Delivery
         - Instant Delivery
+    - _NAME_: REQUIRED_MESSAGE_ITEM_DESCRIPTOR_CODE
+      _DESCRIPTION_: The BAP sets descriptor.code (shipment type) on every order item in
+        init and confirm; the BPP echoes it and later steps (e.g. on_track) depend on it.
+      attr: $.message.order.items[*].descriptor.code
+      _RETURN_: attr are present && attr all in enumList
+      enumList:
+        - P2P
+        - P2H2P
+    - _NAME_: CONFIRM_ITEM_DESCRIPTOR_CODE_SAME_AS_INIT
+      _DESCRIPTION_: items[*].descriptor.code in confirm must be the same as the values
+        sent in init (saved from init via _SESSION_DATA_), item by item.
+      confirmCodes: $.message.order.items[*].descriptor.code
+      initCodes: $._EXTERNAL.init_item_descriptor_codes
+      _CONTINUE_: '!(initCodes are present)'
+      _RETURN_: confirmCodes equal to initCodes
     - _NAME_: REQUIRED_MESSAGE_LABEL
       attr: $.message.order.items[*].time.label
       _RETURN_: attr are present
@@ -6662,4 +6685,6 @@ _TESTS_:
         - _NAME_: REQUIRED_RESOLUTION_PROVIDER_PERSON_NAME
           attr: $.message.issue.resolution_provider.respondent_info.organization.person.name
           _RETURN_: attr are present
-_SESSION_DATA_: {}
+_SESSION_DATA_:
+  init:
+    init_item_descriptor_codes: $.message.order.items[*].descriptor.code
