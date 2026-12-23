@@ -11,6 +11,14 @@ flows:
     config:
       $ref: ./ELECTRONICS/Buyer_Cancellation_Flow.yaml
   - type: playground
+    id: Cash_On_Delivery_Flow
+    usecase: ELECTRONICS
+    tags:
+      - WORKBENCH
+    description: Cash on Delivery order flow for electronics. The seller previews the COD fee at selection and adds it to the final quote, the buyer app confirms the amount to collect, and the seller marks the order paid once the cash is collected on delivery.
+    config:
+      $ref: ./ELECTRONICS/Cash_On_Delivery_Flow.yaml
+  - type: playground
     id: Customization_Input_Text_Flow
     usecase: ELECTRONICS
     tags:
@@ -53,6 +61,14 @@ flows:
     description: Electronics delivery flow with integrated grievance management, covering the complete order lifecycle from selection through delivery tracking and customer issue resolution.
     config:
       $ref: ./ELECTRONICS/Delivery_Flow_With_IGM_v-2_0_0_.yaml
+  - type: playground
+    id: Delivery_Flow_With_IGM_Error(v-2.0.0)
+    usecase: ELECTRONICS
+    tags:
+      - WORKBENCH
+    description: A prepaid ELECTRONICS order delivered end to end, after which the buyer app (BAP) raises an IGM 2.0.0 issue whose ORDER ref points to an order_id that does not exist or does not match the transaction. The seller app (BPP) must reply on_issue with error IGM002 (order_id does not exist/ mismatched).
+    config:
+      $ref: ./ELECTRONICS/Delivery_Flow_With_IGM_Error_v-2_0_0_.yaml
   - type: playground
     id: Delivery_Flow_With_IGM_No_Action(v-2.0.0)
     usecase: ELECTRONICS
