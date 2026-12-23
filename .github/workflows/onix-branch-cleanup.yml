@@ -1,0 +1,58 @@
+name: Remove ONIX deployments for deleted branches
+
+on:
+  delete:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Deleted draft or release branch to clean up
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: onix-branch-refs/heads/${{ inputs.branch || github.event.ref }}
+  cancel-in-progress: false
+
+env:
+  SOURCE_BRANCH: ${{ inputs.branch || github.event.ref }}
+
+jobs:
+  cleanup-draft:
+    if: (github.event_name == 'workflow_dispatch' || github.event.ref_type == 'branch') && startsWith(inputs.branch || github.event.ref, 'draft-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ondc-official/automation-iac
+          token: ${{ secrets.IAC_REPO_PAT }}
+          ref: main
+          path: automation-iac
+      - name: Delete draft specs and update dev Helm values
+        env:
+          API_KEY: ${{ secrets.EKS_DB_SERVICE_API_KEY }}
+          API_BASE_URL: ${{ secrets.EKS_DB_SERVICE_BASE_URL }}
+          VALUES_FILE: k8/aws/helm/domain-layer/values.yaml
+        run: bash .github/scripts/delete-branch-specs.sh
+
+  cleanup-release:
+    if: (github.event_name == 'workflow_dispatch' || github.event.ref_type == 'branch') && startsWith(inputs.branch || github.event.ref, 'release-')
+    runs-on: ubuntu-latest
+    environment: staging-eks
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ondc-official/automation-iac
+          token: ${{ secrets.IAC_REPO_PAT }}
+          ref: main
+          path: automation-iac
+      - name: Delete release specs and update staging Helm values
+        env:
+          API_KEY: ${{ secrets.STAGING_EKS_DB_SERVICE_API_KEY }}
+          API_BASE_URL: ${{ vars.STAGING_EKS_DB_SERVICE_BASE_URL }}
+          VALUES_FILE: k8/aws/helm/domain-layer/values-staging.yaml
+        run: bash .github/scripts/delete-branch-specs.sh

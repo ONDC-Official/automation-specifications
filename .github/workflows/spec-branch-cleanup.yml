@@ -1,0 +1,29 @@
+name: Remove standalone builds for deleted draft branches
+
+on:
+  delete:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spec-branch-${{ github.event.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cleanup-draft-specs:
+    if: github.event_name == 'delete' && github.event.ref_type == 'branch' && startsWith(github.event.ref, 'draft-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete draft specs
+        env:
+          API_KEY: ${{ secrets.DB_API_KEY }}
+          API_BASE_URL: ${{ secrets.DB_BASE_URL_DEV }}
+          SOURCE_BRANCH: ${{ github.event.ref }}
+        run: |
+          if [[ -z "$API_KEY" && -z "$API_BASE_URL" ]]; then
+            echo "Standalone spec ingestion is not configured."
+            exit 0
+          fi
+          bash .github/scripts/delete-branch-specs.sh

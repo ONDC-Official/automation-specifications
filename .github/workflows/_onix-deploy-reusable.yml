@@ -45,6 +45,10 @@ on:
       iac_repo_pat:
         required: true
 
+concurrency:
+  group: onix-branch-${{ github.event_name == 'push' && github.ref || (startsWith(inputs.source_ref, 'refs/heads/') && inputs.source_ref || format('refs/heads/{0}', inputs.source_ref || github.ref_name)) }}
+  cancel-in-progress: false
+
 env:
   REGISTRY: ghcr.io
   REGISTRY_NAMESPACE: ondc-official
@@ -246,12 +250,36 @@ jobs:
         run: |
           npx -y @ondc/build-tools@latest gen-rag-table -i build.yaml -o generated
 
+      - name: Resolve source branch
+        id: branch
+        env:
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          SOURCE_REF: ${{ github.event_name == 'push' && github.ref_name || inputs.source_ref }}
+        run: |
+          branch=${SOURCE_REF#refs/heads/}
+          case "$branch:$VALUES_FILE" in
+            draft-*:*/values.yaml|release-*:*/values-staging.yaml)
+              git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null
+              echo "name=$branch" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
       - name: Push to DB
         env:
           API_KEY: ${{ secrets.db_api_key }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
+          SOURCE_BRANCH: ${{ steps.branch.outputs.name }}
         run: |
-          npx -y @ondc/build-tools@latest push-to-db -f build.yaml -t generated/raw_table.json -u "$API_BASE_URL" -k "$API_KEY"
+          endpoint="${API_BASE_URL%/}/protocol-specs/specs"
+          if [[ -n "$SOURCE_BRANCH" ]]; then
+            endpoint+="?sourceBranch=$(jq -rn --arg branch "$SOURCE_BRANCH" '$branch | @uri')"
+          fi
+          gzip -c build.yaml > build.yaml.gz
+          gzip -c generated/raw_table.json > raw_table.json.gz
+          curl --silent --show-error --fail-with-body --retry 4 --max-time 120 \
+            -H "x-api-key: $API_KEY" \
+            -F 'spec=@build.yaml.gz;type=application/octet-stream' \
+            -F 'validationTable=@raw_table.json.gz;type=application/octet-stream' "$endpoint"
 
       - name: Clear mock flows
         env:
@@ -293,57 +321,26 @@ jobs:
           path: automation-iac
 
       - name: Update deployment values
+        env:
+          DOMAIN: ${{ steps.spec.outputs.domain }}
+          VERSION: ${{ steps.spec.outputs.version }}
+          NEW_IMAGE: ${{ steps.meta.outputs.image_name }}
+          NEW_TAG: ${{ steps.meta.outputs.image_tag }}
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          SOURCE_BRANCH: ${{ steps.branch.outputs.name }}
         run: |
+          if [[ -n "$SOURCE_BRANCH" ]]; then
+            git ls-remote --exit-code origin "refs/heads/$SOURCE_BRANCH" > /dev/null
+          fi
           cd automation-iac
-
-          DOMAIN="${{ steps.spec.outputs.domain }}"
-          VERSION="${{ steps.spec.outputs.version }}"
-          NEW_IMAGE="${{ steps.meta.outputs.image_name }}"
-          NEW_TAG="${{ steps.meta.outputs.image_tag }}"
-          VALUES_FILE="${{ inputs.deploy_values_file }}"
-
-          python3 - <<EOF
-          import yaml
-
-          with open("${VALUES_FILE}", "r") as f:
-              values = yaml.safe_load(f)
-
-          updated = False
-          for entry in values.get("domains", []):
-              if (entry.get("domain") == "${DOMAIN}" and
-                      str(entry.get("version")) == "${VERSION}"):
-                  entry["api"]["image"]["repository"] = "${NEW_IMAGE}"
-                  entry["api"]["image"]["tag"] = "${NEW_TAG}"
-                  updated = True
-                  print(f"Updated {entry['domain']} {entry['version']} -> ${NEW_TAG}")
-                  break
-
-          if not updated:
-              normalized = ("${DOMAIN}" + "${VERSION}").lower().replace(":", "").replace(".", "-")
-              values.setdefault("domains", []).append({
-                  "domain": "${DOMAIN}",
-                  "version": "${VERSION}",
-                  "enabled": True,
-                  "api": {
-                      "enabled": True,
-                      "image": {"repository": "${NEW_IMAGE}", "tag": "${NEW_TAG}"},
-                      "service": {"type": "ClusterIP", "port": 7039},
-                      "env": {"SERVICE_NAME": f"automation-api-service-dev-{normalized}"}
-                  },
-                  "mock": {"enabled": True, "mode": "playground"}
-              })
-              print("Added new domain entry for ${DOMAIN} ${VERSION}")
-
-          with open("${VALUES_FILE}", "w") as f:
-              yaml.dump(values, f, default_flow_style=False,
-                        allow_unicode=True, sort_keys=False)
-          EOF
-
+          python3 scripts/update-onix-deployment.py "$VALUES_FILE" deploy \
+            --domain "$DOMAIN" --version "$VERSION" --image "$NEW_IMAGE" --tag "$NEW_TAG" \
+            --source-branch "$SOURCE_BRANCH"
           git config user.email "ci-bot@ondc.org"
           git config user.name "CI Bot"
-          git add "${VALUES_FILE}"
-          git diff --staged --quiet && echo "No changes to commit" && exit 0
-          git commit -m "chore(${{ inputs.image_tag_prefix }}): ${{ steps.spec.outputs.domain }} ${{ steps.spec.outputs.version }} -> ${{ steps.meta.outputs.image_tag }}"
+          git add "$VALUES_FILE"
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: deploy ONIX $DOMAIN $VERSION ($NEW_TAG)"
           git push
           echo "Deployment updated; ArgoCD will auto-sync"
 
@@ -545,12 +542,36 @@ jobs:
         run: |
           npx -y @ondc/build-tools@latest gen-rag-table -i build.yaml -o generated
 
+      - name: Resolve source branch
+        id: branch
+        env:
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          SOURCE_REF: ${{ github.event_name == 'push' && github.ref_name || inputs.source_ref }}
+        run: |
+          branch=${SOURCE_REF#refs/heads/}
+          case "$branch:$VALUES_FILE" in
+            draft-*:*/values.yaml|release-*:*/values-staging.yaml)
+              git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null
+              echo "name=$branch" >> "$GITHUB_OUTPUT"
+              ;;
+          esac
+
       - name: Push to DB
         env:
           API_KEY: ${{ secrets.db_api_key }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
+          SOURCE_BRANCH: ${{ steps.branch.outputs.name }}
         run: |
-          npx -y @ondc/build-tools@latest push-to-db -f build.yaml -t generated/raw_table.json -u "$API_BASE_URL" -k "$API_KEY"
+          endpoint="${API_BASE_URL%/}/protocol-specs/specs"
+          if [[ -n "$SOURCE_BRANCH" ]]; then
+            endpoint+="?sourceBranch=$(jq -rn --arg branch "$SOURCE_BRANCH" '$branch | @uri')"
+          fi
+          gzip -c build.yaml > build.yaml.gz
+          gzip -c generated/raw_table.json > raw_table.json.gz
+          curl --silent --show-error --fail-with-body --retry 4 --max-time 120 \
+            -H "x-api-key: $API_KEY" \
+            -F 'spec=@build.yaml.gz;type=application/octet-stream' \
+            -F 'validationTable=@raw_table.json.gz;type=application/octet-stream' "$endpoint"
 
       - name: Clear mock flows
         env:
@@ -592,56 +613,25 @@ jobs:
           path: automation-iac
 
       - name: Update deployment values
+        env:
+          DOMAIN: ${{ steps.spec.outputs.domain }}
+          VERSION: ${{ steps.spec.outputs.version }}
+          NEW_IMAGE: ${{ steps.meta.outputs.image_name }}
+          NEW_TAG: ${{ steps.meta.outputs.image_tag }}
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          SOURCE_BRANCH: ${{ steps.branch.outputs.name }}
         run: |
+          if [[ -n "$SOURCE_BRANCH" ]]; then
+            git ls-remote --exit-code origin "refs/heads/$SOURCE_BRANCH" > /dev/null
+          fi
           cd automation-iac
-
-          DOMAIN="${{ steps.spec.outputs.domain }}"
-          VERSION="${{ steps.spec.outputs.version }}"
-          NEW_IMAGE="${{ steps.meta.outputs.image_name }}"
-          NEW_TAG="${{ steps.meta.outputs.image_tag }}"
-          VALUES_FILE="${{ inputs.deploy_values_file }}"
-
-          python3 - <<EOF
-          import yaml
-
-          with open("${VALUES_FILE}", "r") as f:
-              values = yaml.safe_load(f)
-
-          updated = False
-          for entry in values.get("domains", []):
-              if (entry.get("domain") == "${DOMAIN}" and
-                      str(entry.get("version")) == "${VERSION}"):
-                  entry["api"]["image"]["repository"] = "${NEW_IMAGE}"
-                  entry["api"]["image"]["tag"] = "${NEW_TAG}"
-                  updated = True
-                  print(f"Updated {entry['domain']} {entry['version']} -> ${NEW_TAG}")
-                  break
-
-          if not updated:
-              normalized = ("${DOMAIN}" + "${VERSION}").lower().replace(":", "").replace(".", "-")
-              values.setdefault("domains", []).append({
-                  "domain": "${DOMAIN}",
-                  "version": "${VERSION}",
-                  "enabled": True,
-                  "api": {
-                      "enabled": True,
-                      "image": {"repository": "${NEW_IMAGE}", "tag": "${NEW_TAG}"},
-                      "service": {"type": "ClusterIP", "port": 7039},
-                      "env": {"SERVICE_NAME": f"automation-api-service-dev-{normalized}"}
-                  },
-                  "mock": {"enabled": True, "mode": "playground"}
-              })
-              print("Added new domain entry for ${DOMAIN} ${VERSION}")
-
-          with open("${VALUES_FILE}", "w") as f:
-              yaml.dump(values, f, default_flow_style=False,
-                        allow_unicode=True, sort_keys=False)
-          EOF
-
+          python3 scripts/update-onix-deployment.py "$VALUES_FILE" deploy \
+            --domain "$DOMAIN" --version "$VERSION" --image "$NEW_IMAGE" --tag "$NEW_TAG" \
+            --source-branch "$SOURCE_BRANCH"
           git config user.email "ci-bot@ondc.org"
           git config user.name "CI Bot"
-          git add "${VALUES_FILE}"
-          git diff --staged --quiet && echo "No changes to commit" && exit 0
-          git commit -m "chore(${{ inputs.image_tag_prefix }}): ${{ steps.spec.outputs.domain }} ${{ steps.spec.outputs.version }} -> ${{ steps.meta.outputs.image_tag }}"
+          git add "$VALUES_FILE"
+          git diff --staged --quiet && exit 0
+          git commit -m "chore: deploy ONIX $DOMAIN $VERSION ($NEW_TAG)"
           git push
           echo "Deployment updated; ArgoCD will auto-sync"

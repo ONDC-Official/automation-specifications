@@ -1,0 +1,68 @@
+name: Spec Workflow
+
+on:
+  push:
+    branches: [ "draft-*" ]
+    paths:
+      - 'config/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: spec-branch-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  process-spec:
+    if: ${{ !github.event.deleted }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Parse config
+        id: parse
+        run: |
+          npx -y @ondc/build-tools@latest parse -i config -o build.yaml
+
+      - name: Upload parsed build.yaml artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifact
+          path: build.yaml
+          retention-days: 7
+
+      - name: Validate build.yaml
+        run: |
+          npx -y @ondc/build-tools@latest validate -i build.yaml
+
+      - name: Generate RAG Table
+        run: |
+          npx -y @ondc/build-tools@latest gen-rag-table -i build.yaml -o generated
+
+      - name: Push to DB
+        env:
+          API_KEY: ${{ secrets.DB_API_KEY }}
+          API_BASE_URL: ${{ secrets.DB_BASE_URL_DEV }}
+          SOURCE_BRANCH: ${{ github.ref_type == 'branch' && startsWith(github.ref_name, 'draft-') && github.ref_name || '' }}
+        run: |
+          : "${API_KEY:?DB service API key is required}"
+          : "${API_BASE_URL:?DB service base URL is required}"
+          endpoint="${API_BASE_URL%/}/protocol-specs/specs"
+          if [[ -n "$SOURCE_BRANCH" ]]; then
+            git ls-remote --exit-code origin "refs/heads/$SOURCE_BRANCH" > /dev/null
+            endpoint+="?sourceBranch=$(jq -rn --arg branch "$SOURCE_BRANCH" '$branch | @uri')"
+          fi
+          gzip -c build.yaml > build.yaml.gz
+          gzip -c generated/raw_table.json > raw_table.json.gz
+          curl --silent --show-error --fail-with-body --retry 4 --max-time 120 \
+            -H "x-api-key: $API_KEY" \
+            -F 'spec=@build.yaml.gz;type=application/octet-stream' \
+            -F 'validationTable=@raw_table.json.gz;type=application/octet-stream' "$endpoint"

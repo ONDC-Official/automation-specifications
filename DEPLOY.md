@@ -1,6 +1,8 @@
 # Deploy Workflow Migration
+Created: unknown
+Updated: 2026-12-01 16:59:35 IST (UTC+05:30)
 
-This repository is migrating only the `deploy-eks.yml` flow to a centralized reusable workflow. `spec-workflow.yml` remains unchanged and branch-local for now.
+Branch callers use a centralized ONIX deployment workflow. The standalone `spec-workflow.yml` also ingests draft specifications into its configured development DB.
 
 ## Files
 
@@ -70,6 +72,7 @@ For a release branch push:
 For a draft branch push, the same flow happens, but the branch caller passes draft/dev values.
 
 ## Draft/Dev vs Release/Staging Configuration
+Updated: 2026-12-01 16:08:40 IST (UTC+05:30)
 
 The branch caller must pass the correct DB and IaC values based on deployment type.
 
@@ -113,6 +116,8 @@ jobs:
       packages: write
     with:
       source_ref: ${{ github.sha }}
+      image_tag_prefix: prod
+      target_environment: staging-eks
       db_api_base_url: ${{ vars.STAGING_EKS_DB_SERVICE_BASE_URL }}
       deploy_values_file: k8/aws/helm/domain-layer/values-staging.yaml
     secrets:
@@ -131,3 +136,13 @@ If a branch has a non-standard name but needs release/staging behavior, keep the
 4. Roll out the small caller workflow to the remaining long-lived branches.
 
 The `main` reusable workflow must exist before branch callers that reference `@main` are pushed.
+
+## Deleted branches
+Added: 2026-12-01 16:06:43 IST (UTC+05:30)
+Updated: 2026-12-01 16:59:35 IST (UTC+05:30)
+
+When a `draft-*` branch is deleted, the cleanup workflow deletes its owned builds from the dev DB and removes its entries from `values.yaml`. A deleted `release-*` branch uses the `staging-eks` environment, staging DB and `values-staging.yaml`. Argo CD syncs the router changes and prunes the removed ONIX workloads and services. The standalone spec workflow also cleans its configured draft DB when its credentials are present.
+
+Ownership is recorded during ingestion and in the Helm entry. Each domain and version can belong to one branch per environment. For existing branches, rerun ingestion and ONIX deployment from the branch that owns the domain and version before deleting it. Deployments from a tag or commit SHA, and manual deployments that use a branch outside its matching environment, do not enroll that branch in automatic cleanup.
+
+Roll out the DB API and the automation-iac helper before updating the default-branch workflows. For draft branches that use standalone ingestion, copy `.github/branch-workflows/spec-workflow.yml` into `.github/workflows/spec-workflow.yml` on those branches. Before enabling domain pruning, review the pending prune list in each domain Argo CD Application for stale resources. A failed cleanup can be rerun after fixing the failure. The ONIX cleanup workflow also accepts the deleted branch name through manual dispatch on the default branch.
