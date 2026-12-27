@@ -1,0 +1,114 @@
+code:
+- code: FD-IDENTITY-0011
+  Event: DATA_MISMATCH_WITHIN_APPLICATION
+  Description: A submitted value contradicts the issuer's own record (KYC or customer master). `fieldPath`
+    names the submitted value.
+  From: IDENTITY
+- code: FD-PARTICIPANT-0003
+  Event: SERVICING_ACTION_NOT_DECLARED
+  Description: The action is outside the callee's declared capability.
+  From: PARTICIPANT
+- code: FD-PRODUCT-0007
+  Event: QUOTE_EXPIRED
+  Description: The quote is past `validTill`. Re-quote with `previousQuoteId`; the application is retained.
+  From: PRODUCT
+- code: FD-PRODUCT-0011
+  Event: QUOTE_DIGEST_MISMATCH
+  Description: The echoed `quoteDigest` is not the digest of the application's current quote.
+  From: PRODUCT
+- code: FD-PROTOCOL-0011
+  Event: STALE_APPLICATION_STATE
+  Description: The request's `applicationVersion` is absent or not the current one. Re-read with `application_read`,
+    decide again, send a new `message_id`. `reference` carries the current version.
+  From: PROTOCOL
+- code: FD-PROTOCOL-0012
+  Event: DATA_MISMATCH_WITHIN_APPLICATION
+  Description: A supplied value contradicts a value already established earlier in the same application
+    (see `Application`). `fieldPath` names it.
+  From: PROTOCOL
+- code: FD-PROTOCOL-0013
+  Event: NOMINEE_LIMIT_EXCEEDED
+  Description: More nominees than four, or than the scheme's `capabilities.nomination.maxNominees`. Never
+    truncated; `fieldPath` names the first nominee over the limit.
+  From: PROTOCOL
+- code: FD-PROTOCOL-0014
+  Event: NOMINEE_ALLOCATION_INVALID
+  Description: '`SIMULTANEOUS` shares that do not total exactly 100 or carry more than two decimals, or
+    `SUCCESSIVE` numbering with a gap or a repeat. `fieldPath` names the nominee.'
+  From: PROTOCOL
+- code: FD-PROTOCOL-0015
+  Event: NOMINEE_INVALID
+  Description: A nominee who is not an individual, is the holder, or whose `dateOfBirth` contradicts `INDIVIDUAL_MINOR`.
+    `fieldPath` names the nominee.
+  From: PROTOCOL
+- code: FD-PROTOCOL-0016
+  Event: NOMINATION_MODE_NOT_SUPPORTED
+  Description: A nomination mode outside the scheme's `capabilities.nomination.modesSupported`. `fieldPath`
+    names the mode.
+  From: PROTOCOL
+- code: FD-PROTOCOL-0017
+  Event: APPOINTEE_REQUIRED
+  Description: A minor nominee with no appointee, where the scheme declares `appointeeForMinorNominee`
+    as `REQUIRED`. `fieldPath` names the minor nominee.
+  From: PROTOCOL
+- code: FD-PROTOCOL-0018
+  Event: APPOINTEE_INVALID
+  Description: An appointee who names no minor nominee of the same nomination, is a minor, is the holder,
+    or is the second for one minor. `fieldPath` names the appointee.
+  From: PROTOCOL
+- code: FD-PROTOCOL-0019
+  Event: NOMINATION_AUTHENTICATION_INSUFFICIENT
+  Description: An authentication method outside the scheme's `capabilities.nomination.authenticationMethodsAccepted`.
+    `fieldPath` names the method.
+  From: PROTOCOL
+- code: FD-SERVICING-0001
+  Event: PREVIEW_EXPIRED
+  Description: The withdrawal cites no preview, an unknown one, or one past its `validUntil`. Preview
+    again and cite the new `previewId`.
+  From: SERVICING
+- code: FD-SERVICING-0002
+  Event: PREVIEW_MISMATCH
+  Description: The withdrawal does not match the preview it cites — another amount, date or basis. `fieldPath`
+    names the field that differs.
+  From: SERVICING
+- code: FD-SERVICING-0003
+  Event: PARTIAL_WITHDRAWAL_NOT_PERMITTED
+  Description: The deposit's own terms, or its payout frequency, do not allow a partial withdrawal.
+  From: SERVICING
+- code: FD-SERVICING-0004
+  Event: REQUEST_IN_PROGRESS
+  Description: Another withdrawal request on the deposit is still in flight. `reference` names it. Once
+    it resolves, preview again before sending a new request.
+  From: SERVICING
+- code: FD-SERVICING-0005
+  Event: WITHIN_LOCK_IN
+  Description: Inside the scheme's `lockInPeriod` or the terms' `minimumHoldingPeriod`, outside the emergency
+    route.
+  From: SERVICING
+- code: FD-SERVICING-0006
+  Event: WITHDRAWAL_LIMIT_REACHED
+  Description: Beyond the withdrawals the deposit's terms allow per deposit or per financial year.
+  From: SERVICING
+- code: FD-SERVICING-0007
+  Event: WITHDRAWAL_BELOW_MINIMUM
+  Description: Less principal than `minimumWithdrawal`. `fieldPath` names the amount.
+  From: SERVICING
+- code: FD-SERVICING-0008
+  Event: WITHDRAWAL_ABOVE_MAXIMUM
+  Description: More principal than `maximumWithdrawal`, or than the emergency route allows. `fieldPath`
+    names the amount.
+  From: SERVICING
+- code: FD-SERVICING-0009
+  Event: WITHDRAWAL_NOT_IN_MULTIPLES
+  Description: Principal that is not a whole multiple of `multiples`. `fieldPath` names the amount.
+  From: SERVICING
+- code: FD-SERVICING-0010
+  Event: REMAINDER_BELOW_MINIMUM
+  Description: The withdrawal would leave less than `minimumRemainingBalance`, or the scheme's minimum
+    amount where that is absent. `fieldPath` names the amount.
+  From: SERVICING
+- code: FD-SERVICING-0011
+  Event: SERVICING_NOT_PERMITTED_IN_STATE
+  Description: The request is not permitted in the deposit's current state — a withdrawal on a `MATURED`
+    deposit, or an instruction after the window to change it has closed.
+  From: SERVICING
