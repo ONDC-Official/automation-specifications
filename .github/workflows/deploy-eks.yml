@@ -26,7 +26,7 @@ jobs:
       iac_repo_pat: ${{ secrets.IAC_REPO_PAT }}
 
   deploy-release:
-    if: startsWith(github.ref_name, 'release-')
+    if: startsWith(github.ref_name, 'release-') && !startsWith(github.ref_name, 'release-uat-')
     uses: ONDC-Official/automation-specifications/.github/workflows/_onix-deploy-reusable.yml@main
     permissions:
       contents: read
@@ -40,4 +40,19 @@ jobs:
     secrets:
       db_api_key: ${{ secrets.STAGING_EKS_DB_SERVICE_API_KEY }}
       redis_password: ${{ secrets.REDIS_PASSWORD }}
+      iac_repo_pat: ${{ secrets.IAC_REPO_PAT }}
+
+  deploy-uat:
+    if: startsWith(github.ref_name, 'release-uat-')
+    uses: ONDC-Official/automation-specifications/.github/workflows/_onix-deploy-reusable.yml@main
+    permissions:
+      contents: read
+      packages: write
+    with:
+      source_ref: ${{ github.sha }}
+      image_tag_prefix: uat
+      target_environment: uat-eks
+      db_api_base_url: https://uat-workbench.ondc.tech/db-service
+      deploy_values_file: k8/aws/helm/domain-layer/values-uat.yaml
+    secrets:
       iac_repo_pat: ${{ secrets.IAC_REPO_PAT }}

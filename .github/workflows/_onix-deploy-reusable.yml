@@ -51,7 +51,31 @@ env:
   GENERATOR_VERSION: "1.1.4"
 
 jobs:
+  validate-target:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Keep UAT source and destination together
+        env:
+          SOURCE_REF: ${{ inputs.source_ref || github.sha }}
+          TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
+          IMAGE_TAG_PREFIX: ${{ inputs.image_tag_prefix }}
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          API_BASE_URL: ${{ inputs.db_api_base_url }}
+        run: |
+          uat_values=k8/aws/helm/domain-layer/values-uat.yaml
+          if [[ "$GITHUB_REF_NAME" == release-uat-* || "${SOURCE_REF#refs/heads/}" == release-uat-* ||
+                "$TARGET_ENVIRONMENT" == uat-eks || "$IMAGE_TAG_PREFIX" == uat || "$VALUES_FILE" == "$uat_values" ]]; then
+            if [[ "$GITHUB_REF_NAME" != release-uat-* || "$SOURCE_REF" != "$GITHUB_SHA" ||
+                  "$TARGET_ENVIRONMENT" != uat-eks || "$IMAGE_TAG_PREFIX" != uat ||
+                  "$VALUES_FILE" != "$uat_values" || "$API_BASE_URL" != https://uat-workbench.ondc.tech/db-service ]]; then
+              echo "UAT builds must use the pushed UAT branch commit and the UAT deployment settings."
+              exit 1
+            fi
+          fi
+
   build-and-deploy:
+    needs: validate-target
     if: inputs.target_environment == ''
     runs-on: ubuntu-latest
     permissions:
@@ -348,6 +372,7 @@ jobs:
           echo "Deployment updated; ArgoCD will auto-sync"
 
   build-and-deploy-in-environment:
+    needs: validate-target
     if: inputs.target_environment != ''
     runs-on: ubuntu-latest
     environment: ${{ inputs.target_environment }}
@@ -363,9 +388,9 @@ jobs:
     steps:
       - name: Validate build inputs
         env:
-          API_KEY: ${{ secrets.db_api_key }}
+          API_KEY: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_DB_SERVICE_API_KEY' || 'db_api_key'] }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
-          REDIS_PASSWORD: ${{ secrets.redis_password }}
+          REDIS_PASSWORD: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_REDIS_PASSWORD' || 'redis_password'] }}
         run: |
           test -n "${API_KEY}" || { echo "db_api_key is required"; exit 1; }
           test -n "${API_BASE_URL}" || { echo "db_api_base_url is required"; exit 1; }
@@ -398,9 +423,16 @@ jobs:
 
       - name: Read domain and version from spec
         id: spec
+        env:
+          TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
         run: |
           DOMAIN=$(python3 -c "import yaml; d=yaml.safe_load(open('build.yaml')); print(d['info']['domain'])")
           VERSION=$(python3 -c "import yaml; d=yaml.safe_load(open('build.yaml')); print(d['info']['version'])")
+          if [[ "$TARGET_ENVIRONMENT" == uat-eks && "$GITHUB_REF_NAME" =~ -([0-9]+(\.[0-9]+)+)$ ]] &&
+             [[ "${BASH_REMATCH[1]}" != "$VERSION" ]]; then
+            echo "Branch $GITHUB_REF_NAME declares a different version from spec $VERSION."
+            exit 1
+          fi
           echo "domain=${DOMAIN}" >> "$GITHUB_OUTPUT"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Domain: ${DOMAIN} | Version: ${VERSION}"
@@ -430,6 +462,7 @@ jobs:
           echo "Image: ${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Print resolved workflow inputs
+        if: inputs.target_environment != 'uat-eks'
         env:
           SOURCE_REF: ${{ inputs.source_ref || github.sha }}
           IMAGE_TAG_PREFIX: ${{ inputs.image_tag_prefix }}
@@ -458,6 +491,7 @@ jobs:
           echo "  iac_repo_pat source=secrets.iac_repo_pat value=${IAC_REPO_PAT}"
 
       - name: Print used workflow values
+        if: inputs.target_environment != 'uat-eks'
         env:
           API_KEY: ${{ secrets.db_api_key }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
@@ -485,6 +519,7 @@ jobs:
           echo "  vars.RECORDER_SERVICE_GRPC_URL=${RECORDER_SERVICE_GRPC_URL}"
 
       - name: Print ONIX generator environment
+        if: inputs.target_environment != 'uat-eks'
         env:
           IS_ONIX_ENABLED: "true"
           PORT: ${{ vars.API_SERVICE_PORT }}
@@ -510,19 +545,20 @@ jobs:
       - name: Generate ONIX build output
         env:
           IS_ONIX_ENABLED: "true"
-          PORT: ${{ vars.API_SERVICE_PORT }}
-          REDIS_HOST: ${{ vars.REDIS_HOST }}
-          REDIS_PORT: ${{ vars.REDIS_PORT }}
-          REDIS_PASSWORD: ${{ secrets.redis_password }}
-          CONFIG_SERVICE_URL: ${{ vars.CONFIG_SERVICE_URL }}
-          MOCK_SERVER_URL: ${{ vars.MOCK_SERVER_URL }}
-          RECORDER_SERVICE_HTTP_URL: ${{ vars.RECORDER_SERVICE_HTTP_URL }}
-          RECORDER_SERVICE_GRPC_URL: ${{ vars.RECORDER_SERVICE_GRPC_URL }}
+          PORT: ${{ inputs.target_environment == 'uat-eks' && '7039' || vars.API_SERVICE_PORT }}
+          REDIS_HOST: ${{ inputs.target_environment == 'uat-eks' && 'redis' || vars.REDIS_HOST }}
+          REDIS_PORT: ${{ inputs.target_environment == 'uat-eks' && '6379' || vars.REDIS_PORT }}
+          REDIS_PASSWORD: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_REDIS_PASSWORD' || 'redis_password'] }}
+          CONFIG_SERVICE_URL: ${{ inputs.target_environment == 'uat-eks' && 'http://config-service:5556' || vars.CONFIG_SERVICE_URL }}
+          MOCK_SERVER_URL: ${{ inputs.target_environment == 'uat-eks' && 'http://mock-router:8080/mock' || vars.MOCK_SERVER_URL }}
+          RECORDER_SERVICE_HTTP_URL: ${{ inputs.target_environment == 'uat-eks' && 'http://recorder-service:8090' || vars.RECORDER_SERVICE_HTTP_URL }}
+          RECORDER_SERVICE_GRPC_URL: ${{ inputs.target_environment == 'uat-eks' && 'recorder-service:8089' || vars.RECORDER_SERVICE_GRPC_URL }}
         run: |
           npx -y @ondc/api-service-generator@${{ env.GENERATOR_VERSION }} \
             --config ./build.yaml
 
       - name: Print adapter.yaml if present
+        if: inputs.target_environment != 'uat-eks'
         run: |
           mapfile -t ADAPTER_FILES < <(find . -type f \( -name 'adapter.yaml' -o -name 'adapter.yml' \) | sort)
 
@@ -547,12 +583,13 @@ jobs:
 
       - name: Push to DB
         env:
-          API_KEY: ${{ secrets.db_api_key }}
+          API_KEY: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_DB_SERVICE_API_KEY' || 'db_api_key'] }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
         run: |
           npx -y @ondc/build-tools@latest push-to-db -f build.yaml -t generated/raw_table.json -u "$API_BASE_URL" -k "$API_KEY"
 
       - name: Clear mock flows
+        if: inputs.target_environment != 'uat-eks'
         env:
           DOMAIN: ${{ steps.spec.outputs.domain }}
           VERSION: ${{ steps.spec.outputs.version }}
@@ -592,56 +629,113 @@ jobs:
           path: automation-iac
 
       - name: Update deployment values
+        env:
+          DOMAIN: ${{ steps.spec.outputs.domain }}
+          VERSION: ${{ steps.spec.outputs.version }}
+          NEW_IMAGE: ${{ steps.meta.outputs.image_name }}
+          NEW_TAG: ${{ steps.meta.outputs.image_tag }}
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          IMAGE_TAG_PREFIX: ${{ inputs.image_tag_prefix }}
+          TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
         run: |
           cd automation-iac
+          git config user.email "ci-bot@ondc.org"
+          git config user.name "CI Bot"
 
-          DOMAIN="${{ steps.spec.outputs.domain }}"
-          VERSION="${{ steps.spec.outputs.version }}"
-          NEW_IMAGE="${{ steps.meta.outputs.image_name }}"
-          NEW_TAG="${{ steps.meta.outputs.image_tag }}"
-          VALUES_FILE="${{ inputs.deploy_values_file }}"
+          updater_python=python3
+          attempts=1
+          if [[ "$TARGET_ENVIRONMENT" == uat-eks ]]; then
+            python3 -m venv "$RUNNER_TEMP/uat-deploy-python"
+            updater_python="$RUNNER_TEMP/uat-deploy-python/bin/python"
+            "$updater_python" -m pip install 'ruamel.yaml==0.18.16'
+            attempts=5
+          fi
 
-          python3 - <<EOF
-          import yaml
+          for ((attempt=1; attempt<=attempts; attempt++)); do
+            if [[ "$TARGET_ENVIRONMENT" == uat-eks ]]; then
+              git fetch origin main
+              git switch --detach FETCH_HEAD
+            fi
 
-          with open("${VALUES_FILE}", "r") as f:
-              values = yaml.safe_load(f)
+            "$updater_python" - <<'PYTHON'
+          import os
+          from pathlib import Path
 
-          updated = False
-          for entry in values.get("domains", []):
-              if (entry.get("domain") == "${DOMAIN}" and
-                      str(entry.get("version")) == "${VERSION}"):
-                  entry["api"]["image"]["repository"] = "${NEW_IMAGE}"
-                  entry["api"]["image"]["tag"] = "${NEW_TAG}"
-                  updated = True
-                  print(f"Updated {entry['domain']} {entry['version']} -> ${NEW_TAG}")
+          domain = os.environ["DOMAIN"]
+          version = os.environ["VERSION"]
+          image = {"repository": os.environ["NEW_IMAGE"], "tag": os.environ["NEW_TAG"]}
+          values_file = Path(os.environ["VALUES_FILE"])
+          is_uat = os.environ["TARGET_ENVIRONMENT"] == "uat-eks"
+
+          if is_uat:
+              from ruamel.yaml import YAML
+
+              yaml = YAML()
+              yaml.indent(mapping=2, sequence=4, offset=2)
+              yaml.preserve_quotes = True
+              yaml.width = 4096
+              load = yaml.load
+              dump = yaml.dump
+          else:
+              import yaml
+
+              load = yaml.safe_load
+
+              def dump(values, file):
+                  yaml.dump(values, file, default_flow_style=False,
+                            allow_unicode=True, sort_keys=False)
+
+          with values_file.open() as file:
+              values = load(file)
+
+          domains = values.setdefault("domains", [])
+          for entry in domains:
+              if entry.get("domain") == domain and str(entry.get("version")) == version:
+                  api = entry.setdefault("api", {})
+                  api.setdefault("image", {}).update(image)
+                  if is_uat:
+                      entry["enabled"] = True
+                      api["enabled"] = True
+                  print(f"Updated {domain} {version} -> {image['tag']}")
                   break
-
-          if not updated:
-              normalized = ("${DOMAIN}" + "${VERSION}").lower().replace(":", "").replace(".", "-")
-              values.setdefault("domains", []).append({
-                  "domain": "${DOMAIN}",
-                  "version": "${VERSION}",
+          else:
+              normalized = (domain + version).lower().replace(":", "").replace(".", "-")
+              service_environment = "uat" if is_uat else "dev"
+              domains.append({
+                  "domain": domain,
+                  "version": version,
                   "enabled": True,
                   "api": {
                       "enabled": True,
-                      "image": {"repository": "${NEW_IMAGE}", "tag": "${NEW_TAG}"},
+                      "image": image,
                       "service": {"type": "ClusterIP", "port": 7039},
-                      "env": {"SERVICE_NAME": f"automation-api-service-dev-{normalized}"}
+                      "env": {"SERVICE_NAME": f"automation-api-service-{service_environment}-{normalized}"}
                   },
                   "mock": {"enabled": True, "mode": "playground"}
               })
-              print("Added new domain entry for ${DOMAIN} ${VERSION}")
+              print(f"Added new domain entry for {domain} {version}")
 
-          with open("${VALUES_FILE}", "w") as f:
-              yaml.dump(values, f, default_flow_style=False,
-                        allow_unicode=True, sort_keys=False)
-          EOF
+          with values_file.open("w") as file:
+              dump(values, file)
+          PYTHON
 
-          git config user.email "ci-bot@ondc.org"
-          git config user.name "CI Bot"
-          git add "${VALUES_FILE}"
-          git diff --staged --quiet && echo "No changes to commit" && exit 0
-          git commit -m "chore(${{ inputs.image_tag_prefix }}): ${{ steps.spec.outputs.domain }} ${{ steps.spec.outputs.version }} -> ${{ steps.meta.outputs.image_tag }}"
-          git push
+            git add "$VALUES_FILE"
+            if git diff --staged --quiet; then
+              echo "No changes to commit"
+              exit 0
+            fi
+            git commit -m "chore($IMAGE_TAG_PREFIX): $DOMAIN $VERSION -> $NEW_TAG"
+            if [[ "$TARGET_ENVIRONMENT" != uat-eks ]]; then
+              git push
+              break
+            fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if (( attempt == attempts )); then
+              echo "Could not update the UAT domain image after $attempts attempts."
+              exit 1
+            fi
+            sleep "$((attempt * 2))"
+          done
           echo "Deployment updated; ArgoCD will auto-sync"
