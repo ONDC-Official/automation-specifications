@@ -43,7 +43,7 @@ The caller selects Dev, Staging or UAT. The reusable workflow checks that any UA
 
 `release-uat-<domain>-<version>` uses the `uat-eks` GitHub Actions environment. Set `UAT_EKS_DB_SERVICE_API_KEY` and `UAT_EKS_REDIS_PASSWORD` in that environment before publishing deployment branches. The existing `IAC_REPO_PAT` is used to update `k8/aws/helm/domain-layer/values-uat.yaml` in `automation-iac`.
 
-Publish a UAT branch with its UAT caller in place. Replace the inherited `deploy-eks.yml` in the branch before pushing it to give the branch an explicit UAT destination. Start with one domain already enabled in UAT and verify it before publishing the rest. The workflow updates image references for enrolled domains. Enroll new domains in `automation-iac` first.
+Publish a UAT branch with its UAT caller in place. Replace the inherited `deploy-eks.yml` in the branch before pushing it to give the branch an explicit UAT destination. Start with one domain already enabled in UAT and verify it before publishing the rest. The workflow updates the image for an existing UAT domain or adds the domain to the UAT values file. Deploying a disabled domain enables its UAT API.
 
 ### `.github/workflows/onix-deploy-dispatch.yml`
 

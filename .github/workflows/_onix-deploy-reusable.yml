@@ -423,40 +423,19 @@ jobs:
 
       - name: Read domain and version from spec
         id: spec
+        env:
+          TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
         run: |
           DOMAIN=$(python3 -c "import yaml; d=yaml.safe_load(open('build.yaml')); print(d['info']['domain'])")
           VERSION=$(python3 -c "import yaml; d=yaml.safe_load(open('build.yaml')); print(d['info']['version'])")
+          if [[ "$TARGET_ENVIRONMENT" == uat-eks && "$GITHUB_REF_NAME" =~ -([0-9]+(\.[0-9]+)+)$ ]] &&
+             [[ "${BASH_REMATCH[1]}" != "$VERSION" ]]; then
+            echo "Branch $GITHUB_REF_NAME declares a different version from spec $VERSION."
+            exit 1
+          fi
           echo "domain=${DOMAIN}" >> "$GITHUB_OUTPUT"
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Domain: ${DOMAIN} | Version: ${VERSION}"
-
-      - name: Checkout UAT deployment inventory
-        if: inputs.target_environment == 'uat-eks'
-        uses: actions/checkout@v4
-        with:
-          repository: ondc-official/automation-iac
-          ref: main
-          token: ${{ secrets.iac_repo_pat }}
-          path: automation-iac
-
-      - name: Checkout the UAT deployment helper
-        if: inputs.target_environment == 'uat-eks'
-        uses: actions/checkout@v4
-        with:
-          repository: ondc-official/automation-specifications
-          ref: main
-          path: deploy-tools
-          persist-credentials: false
-
-      - name: Verify the domain is enrolled in UAT
-        if: inputs.target_environment == 'uat-eks'
-        env:
-          DOMAIN: ${{ steps.spec.outputs.domain }}
-          VERSION: ${{ steps.spec.outputs.version }}
-        run: |
-          python3 -m venv "$RUNNER_TEMP/uat-deploy-python"
-          "$RUNNER_TEMP/uat-deploy-python/bin/python" -m pip install 'ruamel.yaml==0.18.16'
-          "$RUNNER_TEMP/uat-deploy-python/bin/python" deploy-tools/.github/scripts/update-uat-domain-image.py --check
 
       - name: Calculate image metadata
         id: meta
@@ -643,7 +622,6 @@ jobs:
           echo "Pushed image: ${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Checkout automation-iac
-        if: inputs.target_environment != 'uat-eks'
         uses: actions/checkout@v4
         with:
           repository: ondc-official/automation-iac
@@ -651,84 +629,113 @@ jobs:
           path: automation-iac
 
       - name: Update deployment values
-        if: inputs.target_environment != 'uat-eks'
-        run: |
-          cd automation-iac
-
-          DOMAIN="${{ steps.spec.outputs.domain }}"
-          VERSION="${{ steps.spec.outputs.version }}"
-          NEW_IMAGE="${{ steps.meta.outputs.image_name }}"
-          NEW_TAG="${{ steps.meta.outputs.image_tag }}"
-          VALUES_FILE="${{ inputs.deploy_values_file }}"
-
-          python3 - <<EOF
-          import yaml
-
-          with open("${VALUES_FILE}", "r") as f:
-              values = yaml.safe_load(f)
-
-          updated = False
-          for entry in values.get("domains", []):
-              if (entry.get("domain") == "${DOMAIN}" and
-                      str(entry.get("version")) == "${VERSION}"):
-                  entry["api"]["image"]["repository"] = "${NEW_IMAGE}"
-                  entry["api"]["image"]["tag"] = "${NEW_TAG}"
-                  updated = True
-                  print(f"Updated {entry['domain']} {entry['version']} -> ${NEW_TAG}")
-                  break
-
-          if not updated:
-              normalized = ("${DOMAIN}" + "${VERSION}").lower().replace(":", "").replace(".", "-")
-              values.setdefault("domains", []).append({
-                  "domain": "${DOMAIN}",
-                  "version": "${VERSION}",
-                  "enabled": True,
-                  "api": {
-                      "enabled": True,
-                      "image": {"repository": "${NEW_IMAGE}", "tag": "${NEW_TAG}"},
-                      "service": {"type": "ClusterIP", "port": 7039},
-                      "env": {"SERVICE_NAME": f"automation-api-service-dev-{normalized}"}
-                  },
-                  "mock": {"enabled": True, "mode": "playground"}
-              })
-              print("Added new domain entry for ${DOMAIN} ${VERSION}")
-
-          with open("${VALUES_FILE}", "w") as f:
-              yaml.dump(values, f, default_flow_style=False,
-                        allow_unicode=True, sort_keys=False)
-          EOF
-
-          git config user.email "ci-bot@ondc.org"
-          git config user.name "CI Bot"
-          git add "${VALUES_FILE}"
-          git diff --staged --quiet && echo "No changes to commit" && exit 0
-          git commit -m "chore(${{ inputs.image_tag_prefix }}): ${{ steps.spec.outputs.domain }} ${{ steps.spec.outputs.version }} -> ${{ steps.meta.outputs.image_tag }}"
-          git push
-          echo "Deployment updated; ArgoCD will auto-sync"
-
-      - name: Update the UAT domain image
-        if: inputs.target_environment == 'uat-eks'
         env:
           DOMAIN: ${{ steps.spec.outputs.domain }}
           VERSION: ${{ steps.spec.outputs.version }}
-          IMAGE: ${{ steps.meta.outputs.image_name }}
-          TAG: ${{ steps.meta.outputs.image_tag }}
+          NEW_IMAGE: ${{ steps.meta.outputs.image_name }}
+          NEW_TAG: ${{ steps.meta.outputs.image_tag }}
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          IMAGE_TAG_PREFIX: ${{ inputs.image_tag_prefix }}
+          TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
         run: |
-          git -C automation-iac config user.email "ci-bot@ondc.org"
-          git -C automation-iac config user.name "CI Bot"
-          for attempt in 1 2 3 4 5; do
-            git -C automation-iac fetch origin main
-            git -C automation-iac switch --detach FETCH_HEAD
-            "$RUNNER_TEMP/uat-deploy-python/bin/python" deploy-tools/.github/scripts/update-uat-domain-image.py
-            git -C automation-iac add k8/aws/helm/domain-layer/values-uat.yaml
-            if git -C automation-iac diff --cached --quiet; then
+          cd automation-iac
+          git config user.email "ci-bot@ondc.org"
+          git config user.name "CI Bot"
+
+          updater_python=python3
+          attempts=1
+          if [[ "$TARGET_ENVIRONMENT" == uat-eks ]]; then
+            python3 -m venv "$RUNNER_TEMP/uat-deploy-python"
+            updater_python="$RUNNER_TEMP/uat-deploy-python/bin/python"
+            "$updater_python" -m pip install 'ruamel.yaml==0.18.16'
+            attempts=5
+          fi
+
+          for ((attempt=1; attempt<=attempts; attempt++)); do
+            if [[ "$TARGET_ENVIRONMENT" == uat-eks ]]; then
+              git fetch origin main
+              git switch --detach FETCH_HEAD
+            fi
+
+            "$updater_python" - <<'PYTHON'
+          import os
+          from pathlib import Path
+
+          domain = os.environ["DOMAIN"]
+          version = os.environ["VERSION"]
+          image = {"repository": os.environ["NEW_IMAGE"], "tag": os.environ["NEW_TAG"]}
+          values_file = Path(os.environ["VALUES_FILE"])
+          is_uat = os.environ["TARGET_ENVIRONMENT"] == "uat-eks"
+
+          if is_uat:
+              from ruamel.yaml import YAML
+
+              yaml = YAML()
+              yaml.indent(mapping=2, sequence=4, offset=2)
+              yaml.preserve_quotes = True
+              yaml.width = 4096
+              load = yaml.load
+              dump = yaml.dump
+          else:
+              import yaml
+
+              load = yaml.safe_load
+
+              def dump(values, file):
+                  yaml.dump(values, file, default_flow_style=False,
+                            allow_unicode=True, sort_keys=False)
+
+          with values_file.open() as file:
+              values = load(file)
+
+          domains = values.setdefault("domains", [])
+          for entry in domains:
+              if entry.get("domain") == domain and str(entry.get("version")) == version:
+                  api = entry.setdefault("api", {})
+                  api.setdefault("image", {}).update(image)
+                  if is_uat:
+                      entry["enabled"] = True
+                      api["enabled"] = True
+                  print(f"Updated {domain} {version} -> {image['tag']}")
+                  break
+          else:
+              normalized = (domain + version).lower().replace(":", "").replace(".", "-")
+              service_environment = "uat" if is_uat else "dev"
+              domains.append({
+                  "domain": domain,
+                  "version": version,
+                  "enabled": True,
+                  "api": {
+                      "enabled": True,
+                      "image": image,
+                      "service": {"type": "ClusterIP", "port": 7039},
+                      "env": {"SERVICE_NAME": f"automation-api-service-{service_environment}-{normalized}"}
+                  },
+                  "mock": {"enabled": True, "mode": "playground"}
+              })
+              print(f"Added new domain entry for {domain} {version}")
+
+          with values_file.open("w") as file:
+              dump(values, file)
+          PYTHON
+
+            git add "$VALUES_FILE"
+            if git diff --staged --quiet; then
+              echo "No changes to commit"
               exit 0
             fi
-            git -C automation-iac commit -m "chore(uat): ${DOMAIN} ${VERSION} -> ${TAG}"
-            if git -C automation-iac push origin HEAD:main; then
-              exit 0
+            git commit -m "chore($IMAGE_TAG_PREFIX): $DOMAIN $VERSION -> $NEW_TAG"
+            if [[ "$TARGET_ENVIRONMENT" != uat-eks ]]; then
+              git push
+              break
+            fi
+            if git push origin HEAD:main; then
+              break
+            fi
+            if (( attempt == attempts )); then
+              echo "Could not update the UAT domain image after $attempts attempts."
+              exit 1
             fi
             sleep "$((attempt * 2))"
           done
-          echo "Could not update the UAT domain image after five attempts."
-          exit 1
+          echo "Deployment updated; ArgoCD will auto-sync"
