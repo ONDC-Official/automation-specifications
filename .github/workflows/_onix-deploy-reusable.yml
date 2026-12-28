@@ -51,7 +51,31 @@ env:
   GENERATOR_VERSION: "1.1.4"
 
 jobs:
+  validate-target:
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Keep UAT source and destination together
+        env:
+          SOURCE_REF: ${{ inputs.source_ref || github.sha }}
+          TARGET_ENVIRONMENT: ${{ inputs.target_environment }}
+          IMAGE_TAG_PREFIX: ${{ inputs.image_tag_prefix }}
+          VALUES_FILE: ${{ inputs.deploy_values_file }}
+          API_BASE_URL: ${{ inputs.db_api_base_url }}
+        run: |
+          uat_values=k8/aws/helm/domain-layer/values-uat.yaml
+          if [[ "$GITHUB_REF_NAME" == release-uat-* || "${SOURCE_REF#refs/heads/}" == release-uat-* ||
+                "$TARGET_ENVIRONMENT" == uat-eks || "$IMAGE_TAG_PREFIX" == uat || "$VALUES_FILE" == "$uat_values" ]]; then
+            if [[ "$GITHUB_REF_NAME" != release-uat-* || "$SOURCE_REF" != "$GITHUB_SHA" ||
+                  "$TARGET_ENVIRONMENT" != uat-eks || "$IMAGE_TAG_PREFIX" != uat ||
+                  "$VALUES_FILE" != "$uat_values" || "$API_BASE_URL" != https://uat-workbench.ondc.tech/db-service ]]; then
+              echo "UAT builds must use the pushed UAT branch commit and the UAT deployment settings."
+              exit 1
+            fi
+          fi
+
   build-and-deploy:
+    needs: validate-target
     if: inputs.target_environment == ''
     runs-on: ubuntu-latest
     permissions:
@@ -348,6 +372,7 @@ jobs:
           echo "Deployment updated; ArgoCD will auto-sync"
 
   build-and-deploy-in-environment:
+    needs: validate-target
     if: inputs.target_environment != ''
     runs-on: ubuntu-latest
     environment: ${{ inputs.target_environment }}
@@ -363,9 +388,9 @@ jobs:
     steps:
       - name: Validate build inputs
         env:
-          API_KEY: ${{ secrets.db_api_key }}
+          API_KEY: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_DB_SERVICE_API_KEY' || 'db_api_key'] }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
-          REDIS_PASSWORD: ${{ secrets.redis_password }}
+          REDIS_PASSWORD: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_REDIS_PASSWORD' || 'redis_password'] }}
         run: |
           test -n "${API_KEY}" || { echo "db_api_key is required"; exit 1; }
           test -n "${API_BASE_URL}" || { echo "db_api_base_url is required"; exit 1; }
@@ -405,6 +430,34 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "Domain: ${DOMAIN} | Version: ${VERSION}"
 
+      - name: Checkout UAT deployment inventory
+        if: inputs.target_environment == 'uat-eks'
+        uses: actions/checkout@v4
+        with:
+          repository: ondc-official/automation-iac
+          ref: main
+          token: ${{ secrets.iac_repo_pat }}
+          path: automation-iac
+
+      - name: Checkout the UAT deployment helper
+        if: inputs.target_environment == 'uat-eks'
+        uses: actions/checkout@v4
+        with:
+          repository: ondc-official/automation-specifications
+          ref: main
+          path: deploy-tools
+          persist-credentials: false
+
+      - name: Verify the domain is enrolled in UAT
+        if: inputs.target_environment == 'uat-eks'
+        env:
+          DOMAIN: ${{ steps.spec.outputs.domain }}
+          VERSION: ${{ steps.spec.outputs.version }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/uat-deploy-python"
+          "$RUNNER_TEMP/uat-deploy-python/bin/python" -m pip install 'ruamel.yaml==0.18.16'
+          "$RUNNER_TEMP/uat-deploy-python/bin/python" deploy-tools/.github/scripts/update-uat-domain-image.py --check
+
       - name: Calculate image metadata
         id: meta
         run: |
@@ -430,6 +483,7 @@ jobs:
           echo "Image: ${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Print resolved workflow inputs
+        if: inputs.target_environment != 'uat-eks'
         env:
           SOURCE_REF: ${{ inputs.source_ref || github.sha }}
           IMAGE_TAG_PREFIX: ${{ inputs.image_tag_prefix }}
@@ -458,6 +512,7 @@ jobs:
           echo "  iac_repo_pat source=secrets.iac_repo_pat value=${IAC_REPO_PAT}"
 
       - name: Print used workflow values
+        if: inputs.target_environment != 'uat-eks'
         env:
           API_KEY: ${{ secrets.db_api_key }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
@@ -485,6 +540,7 @@ jobs:
           echo "  vars.RECORDER_SERVICE_GRPC_URL=${RECORDER_SERVICE_GRPC_URL}"
 
       - name: Print ONIX generator environment
+        if: inputs.target_environment != 'uat-eks'
         env:
           IS_ONIX_ENABLED: "true"
           PORT: ${{ vars.API_SERVICE_PORT }}
@@ -510,19 +566,20 @@ jobs:
       - name: Generate ONIX build output
         env:
           IS_ONIX_ENABLED: "true"
-          PORT: ${{ vars.API_SERVICE_PORT }}
-          REDIS_HOST: ${{ vars.REDIS_HOST }}
-          REDIS_PORT: ${{ vars.REDIS_PORT }}
-          REDIS_PASSWORD: ${{ secrets.redis_password }}
-          CONFIG_SERVICE_URL: ${{ vars.CONFIG_SERVICE_URL }}
-          MOCK_SERVER_URL: ${{ vars.MOCK_SERVER_URL }}
-          RECORDER_SERVICE_HTTP_URL: ${{ vars.RECORDER_SERVICE_HTTP_URL }}
-          RECORDER_SERVICE_GRPC_URL: ${{ vars.RECORDER_SERVICE_GRPC_URL }}
+          PORT: ${{ inputs.target_environment == 'uat-eks' && '7039' || vars.API_SERVICE_PORT }}
+          REDIS_HOST: ${{ inputs.target_environment == 'uat-eks' && 'redis' || vars.REDIS_HOST }}
+          REDIS_PORT: ${{ inputs.target_environment == 'uat-eks' && '6379' || vars.REDIS_PORT }}
+          REDIS_PASSWORD: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_REDIS_PASSWORD' || 'redis_password'] }}
+          CONFIG_SERVICE_URL: ${{ inputs.target_environment == 'uat-eks' && 'http://config-service:5556' || vars.CONFIG_SERVICE_URL }}
+          MOCK_SERVER_URL: ${{ inputs.target_environment == 'uat-eks' && 'http://mock-router:8080/mock' || vars.MOCK_SERVER_URL }}
+          RECORDER_SERVICE_HTTP_URL: ${{ inputs.target_environment == 'uat-eks' && 'http://recorder-service:8090' || vars.RECORDER_SERVICE_HTTP_URL }}
+          RECORDER_SERVICE_GRPC_URL: ${{ inputs.target_environment == 'uat-eks' && 'recorder-service:8089' || vars.RECORDER_SERVICE_GRPC_URL }}
         run: |
           npx -y @ondc/api-service-generator@${{ env.GENERATOR_VERSION }} \
             --config ./build.yaml
 
       - name: Print adapter.yaml if present
+        if: inputs.target_environment != 'uat-eks'
         run: |
           mapfile -t ADAPTER_FILES < <(find . -type f \( -name 'adapter.yaml' -o -name 'adapter.yml' \) | sort)
 
@@ -547,12 +604,13 @@ jobs:
 
       - name: Push to DB
         env:
-          API_KEY: ${{ secrets.db_api_key }}
+          API_KEY: ${{ secrets[inputs.target_environment == 'uat-eks' && 'UAT_EKS_DB_SERVICE_API_KEY' || 'db_api_key'] }}
           API_BASE_URL: ${{ inputs.db_api_base_url || secrets.db_api_base_url }}
         run: |
           npx -y @ondc/build-tools@latest push-to-db -f build.yaml -t generated/raw_table.json -u "$API_BASE_URL" -k "$API_KEY"
 
       - name: Clear mock flows
+        if: inputs.target_environment != 'uat-eks'
         env:
           DOMAIN: ${{ steps.spec.outputs.domain }}
           VERSION: ${{ steps.spec.outputs.version }}
@@ -585,6 +643,7 @@ jobs:
           echo "Pushed image: ${IMAGE_NAME}:${IMAGE_TAG}"
 
       - name: Checkout automation-iac
+        if: inputs.target_environment != 'uat-eks'
         uses: actions/checkout@v4
         with:
           repository: ondc-official/automation-iac
@@ -592,6 +651,7 @@ jobs:
           path: automation-iac
 
       - name: Update deployment values
+        if: inputs.target_environment != 'uat-eks'
         run: |
           cd automation-iac
 
@@ -645,3 +705,30 @@ jobs:
           git commit -m "chore(${{ inputs.image_tag_prefix }}): ${{ steps.spec.outputs.domain }} ${{ steps.spec.outputs.version }} -> ${{ steps.meta.outputs.image_tag }}"
           git push
           echo "Deployment updated; ArgoCD will auto-sync"
+
+      - name: Update the UAT domain image
+        if: inputs.target_environment == 'uat-eks'
+        env:
+          DOMAIN: ${{ steps.spec.outputs.domain }}
+          VERSION: ${{ steps.spec.outputs.version }}
+          IMAGE: ${{ steps.meta.outputs.image_name }}
+          TAG: ${{ steps.meta.outputs.image_tag }}
+        run: |
+          git -C automation-iac config user.email "ci-bot@ondc.org"
+          git -C automation-iac config user.name "CI Bot"
+          for attempt in 1 2 3 4 5; do
+            git -C automation-iac fetch origin main
+            git -C automation-iac switch --detach FETCH_HEAD
+            "$RUNNER_TEMP/uat-deploy-python/bin/python" deploy-tools/.github/scripts/update-uat-domain-image.py
+            git -C automation-iac add k8/aws/helm/domain-layer/values-uat.yaml
+            if git -C automation-iac diff --cached --quiet; then
+              exit 0
+            fi
+            git -C automation-iac commit -m "chore(uat): ${DOMAIN} ${VERSION} -> ${TAG}"
+            if git -C automation-iac push origin HEAD:main; then
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          echo "Could not update the UAT domain image after five attempts."
+          exit 1
