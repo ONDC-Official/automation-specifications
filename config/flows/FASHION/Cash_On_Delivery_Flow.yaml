@@ -580,7 +580,7 @@ steps:
               "@ondc/org/buyer_app_finder_fee_type": percent
               "@ondc/org/buyer_app_finder_fee_amount": "3"
               "@ondc/org/settlement_basis": delivery
-              "@ondc/org/settlement_window": P1D
+              "@ondc/org/settlement_window": PT24H
               "@ondc/org/withholding_amount": "10.00"
               "@ondc/org/settlement_details":
                 - settlement_counterparty: seller-app
@@ -600,7 +600,7 @@ steps:
                   - code: tax_number
                     value: 37ABACA6712B1Z6
                   - code: provider_tax_number
-                    value: USYDS6482D
+                    value: ABACA6712B
       saveData:
         transactionId: $.context.transaction_id
         latestMessage_id: $.context.message_id
@@ -722,7 +722,7 @@ steps:
                 "@ondc/org/buyer_app_finder_fee_type": percent
                 "@ondc/org/buyer_app_finder_fee_amount": "3"
                 "@ondc/org/settlement_basis": delivery
-                "@ondc/org/settlement_window": P1D
+                "@ondc/org/settlement_window": PT24H
                 "@ondc/org/withholding_amount": "10.00"
                 "@ondc/org/settlement_details":
                   - settlement_counterparty: seller-app
@@ -742,7 +742,7 @@ steps:
                     - code: tax_number
                       value: 37ABACA6712B1Z6
                     - code: provider_tax_number
-                      value: USYDS6482D
+                      value: ABACA6712B
   - api: confirm
     action_id: confirm_cod
     owner: BAP
@@ -750,7 +750,7 @@ steps:
     unsolicited: false
     description: The BAP confirms the Cash on Delivery order with the final quote, payment.status NOT-PAID, and the amount the delivery agent must collect in the order-level cod_collection tag.
     mock:
-      generate: YXN5bmMgZnVuY3Rpb24gYmFzZUdlbmVyYXRlKGRlZmF1bHRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIGNvbnN0IHRpbWVJc28gPSBuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCkKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmlkID0gZ2VuZXJhdGVTaXhEaWdpdENvZGUoKQogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIuY3JlYXRlZF9hdCA9IGRlZmF1bHRQYXlsb2FkLmNvbnRleHQudGltZXN0YW1wCiAgZGVmYXVsdFBheWxvYWQubWVzc2FnZS5vcmRlci51cGRhdGVkX2F0ID0gZGVmYXVsdFBheWxvYWQuY29udGV4dC50aW1lc3RhbXAKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnF1b3RlID0gcmVtb3ZlSXRlbVF1YW50aXRpZXNGcm9tUXVvdGUoCiAgICBzZXNzaW9uRGF0YS5xdW90ZVswXQogICkKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmJpbGxpbmcgPSBnZXRVcGRhdGVkQmlsbGluZyhzZXNzaW9uRGF0YS5iaWxsaW5nWzBdKQogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIuaXRlbXMgPSBzZXNzaW9uRGF0YS5pdGVtcwogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIucHJvdmlkZXIgPSBzZXNzaW9uRGF0YS5wcm92aWRlclswXQoKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnBheW1lbnQgPSB7CiAgICAuLi5kZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnBheW1lbnQsCiAgICAuLi5zZXNzaW9uRGF0YS5wYXltZW50CiAgfQogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIucGF5bWVudC5wYXJhbXMuYW1vdW50ID0KICAgIHNlc3Npb25EYXRhLnF1b3RlWzBdPy5wcmljZT8udmFsdWUKICBzZXNzaW9uRGF0YS5mdWxmaWxsbWVudHMgPSBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmZ1bGZpbGxtZW50cwogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIuZnVsZmlsbG1lbnRzID0gY3JlYXRlRnVsZmlsbG1lbnRzKAogICAgImNvbmZpcm0iLAogICAgImNvbmZpcm0iLAogICAgc2Vzc2lvbkRhdGEsCiAgICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmZ1bGZpbGxtZW50cwogICkKICBjb25zdCBleGlzdGluZ1RhZ3MgPSBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnRhZ3MKICBjb25zdCBicHBUZXJtcyA9IGV4aXN0aW5nVGFncy5maW5kKGYgPT4gZi5jb2RlID09PSAiYnBwX3Rlcm1zIikKICBpZiAoYnBwVGVybXMpIHsKICAgIGJwcFRlcm1zLmxpc3QgPSBzZXNzaW9uRGF0YS5icHBfdGVybXMubGlzdAogIH0KICByZXR1cm4gZGVmYXVsdFBheWxvYWQKfQoKZnVuY3Rpb24gZ2VuZXJhdGVTaXhEaWdpdENvZGUoKSB7CiAgcmV0dXJuIE1hdGguZmxvb3IoMTAwMDAwICsgTWF0aC5yYW5kb20oKSAqIDkwMDAwMCkudG9TdHJpbmcoKQp9Cgphc3luYyBmdW5jdGlvbiBnZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpIHsKCWRlZmF1bHRQYXlsb2FkID0gYXdhaXQgYmFzZUdlbmVyYXRlKGRlZmF1bHRQYXlsb2FkLCBzZXNzaW9uRGF0YSk7Cgljb25zdCBvcmRlciA9IGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXI7CgkvLyBOb3RoaW5nIGlzIHBhaWQgeWV0LCBzbyB0aGVyZSBpcyBubyB0cmFuc2FjdGlvbl9pZC4KCW9yZGVyLnBheW1lbnQgPSBjb2RQYXltZW50KG9yZGVyLnBheW1lbnQsIHsKCQlzdGF0dXM6ICJOT1QtUEFJRCIsCgkJcGFyYW1zOiB7IGN1cnJlbmN5OiAiSU5SIiwgYW1vdW50OiBvcmRlci5xdW90ZT8ucHJpY2U/LnZhbHVlIH0sCgl9KTsKCS8vIEFtb3VudCB0aGUgYWdlbnQgbXVzdCBjb2xsZWN0OyBzZW50IGV2ZW4gd2hlbiBpdCBlcXVhbHMgdGhlIHF1b3RlIHRvdGFsLgoJb3JkZXIudGFncyA9IHVwc2VydFRhZyhvcmRlci50YWdzLCBjb2RDb2xsZWN0aW9uVGFnKG9yZGVyLnF1b3RlPy5wcmljZT8udmFsdWUpKTsKCXJldHVybiBkZWZhdWx0UGF5bG9hZDsKfQo=
+      generate: YXN5bmMgZnVuY3Rpb24gYmFzZUdlbmVyYXRlKGRlZmF1bHRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewogIGNvbnN0IHRpbWVJc28gPSBuZXcgRGF0ZSgpLnRvSVNPU3RyaW5nKCkKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmlkID0gZ2VuZXJhdGVTaXhEaWdpdENvZGUoKQogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIuY3JlYXRlZF9hdCA9IGRlZmF1bHRQYXlsb2FkLmNvbnRleHQudGltZXN0YW1wCiAgZGVmYXVsdFBheWxvYWQubWVzc2FnZS5vcmRlci51cGRhdGVkX2F0ID0gZGVmYXVsdFBheWxvYWQuY29udGV4dC50aW1lc3RhbXAKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnF1b3RlID0gcmVtb3ZlSXRlbVF1YW50aXRpZXNGcm9tUXVvdGUoCiAgICBzZXNzaW9uRGF0YS5xdW90ZVswXQogICkKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmJpbGxpbmcgPSBnZXRVcGRhdGVkQmlsbGluZyhzZXNzaW9uRGF0YS5iaWxsaW5nWzBdKQogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIuaXRlbXMgPSBzZXNzaW9uRGF0YS5pdGVtcwogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIucHJvdmlkZXIgPSBzZXNzaW9uRGF0YS5wcm92aWRlclswXQoKICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnBheW1lbnQgPSB7CiAgICAuLi5kZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnBheW1lbnQsCiAgICAuLi5zZXNzaW9uRGF0YS5wYXltZW50CiAgfQogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIucGF5bWVudC5wYXJhbXMuYW1vdW50ID0KICAgIHNlc3Npb25EYXRhLnF1b3RlWzBdPy5wcmljZT8udmFsdWUKICBzZXNzaW9uRGF0YS5mdWxmaWxsbWVudHMgPSBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmZ1bGZpbGxtZW50cwogIGRlZmF1bHRQYXlsb2FkLm1lc3NhZ2Uub3JkZXIuZnVsZmlsbG1lbnRzID0gY3JlYXRlRnVsZmlsbG1lbnRzKAogICAgImNvbmZpcm0iLAogICAgImNvbmZpcm0iLAogICAgc2Vzc2lvbkRhdGEsCiAgICBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLmZ1bGZpbGxtZW50cwogICkKICBjb25zdCBleGlzdGluZ1RhZ3MgPSBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyLnRhZ3MKICBjb25zdCBicHBUZXJtcyA9IGV4aXN0aW5nVGFncy5maW5kKGYgPT4gZi5jb2RlID09PSAiYnBwX3Rlcm1zIikKICBpZiAoYnBwVGVybXMpIHsKICAgIGJwcFRlcm1zLmxpc3QgPSAoc2Vzc2lvbkRhdGEuYnBwX3Rlcm1zPy5bMF0/Lmxpc3QgPz8gYnBwVGVybXMubGlzdCkKICB9CiAgcmV0dXJuIGRlZmF1bHRQYXlsb2FkCn0KCmZ1bmN0aW9uIGdlbmVyYXRlU2l4RGlnaXRDb2RlKCkgewogIHJldHVybiBNYXRoLmZsb29yKDEwMDAwMCArIE1hdGgucmFuZG9tKCkgKiA5MDAwMDApLnRvU3RyaW5nKCkKfQoKYXN5bmMgZnVuY3Rpb24gZ2VuZXJhdGUoZGVmYXVsdFBheWxvYWQsIHNlc3Npb25EYXRhKSB7CglkZWZhdWx0UGF5bG9hZCA9IGF3YWl0IGJhc2VHZW5lcmF0ZShkZWZhdWx0UGF5bG9hZCwgc2Vzc2lvbkRhdGEpOwoJY29uc3Qgb3JkZXIgPSBkZWZhdWx0UGF5bG9hZC5tZXNzYWdlLm9yZGVyOwoJLy8gTm90aGluZyBpcyBwYWlkIHlldCwgc28gdGhlcmUgaXMgbm8gdHJhbnNhY3Rpb25faWQuCglvcmRlci5wYXltZW50ID0gY29kUGF5bWVudChvcmRlci5wYXltZW50LCB7CgkJc3RhdHVzOiAiTk9ULVBBSUQiLAoJCXBhcmFtczogeyBjdXJyZW5jeTogIklOUiIsIGFtb3VudDogb3JkZXIucXVvdGU/LnByaWNlPy52YWx1ZSB9LAoJfSk7CgkvLyBBbW91bnQgdGhlIGFnZW50IG11c3QgY29sbGVjdDsgc2VudCBldmVuIHdoZW4gaXQgZXF1YWxzIHRoZSBxdW90ZSB0b3RhbC4KCW9yZGVyLnRhZ3MgPSB1cHNlcnRUYWcob3JkZXIudGFncywgY29kQ29sbGVjdGlvblRhZyhvcmRlci5xdW90ZT8ucHJpY2U/LnZhbHVlKSk7CglyZXR1cm4gZGVmYXVsdFBheWxvYWQ7Cn0K
       validate: LyoqCiAqIEwyIGNoZWNrcyBmb3IgdGhlIENvRCBlbmhhbmNlZCBmbG93LgogKgogKiBAcGFyYW0ge09iamVjdH0gdGFyZ2V0UGF5bG9hZCAtIFRoZSBpbmNvbWluZyByZXF1ZXN0IHBheWxvYWQgdG8gdmFsaWRhdGUuCiAqIEBwYXJhbSB7T2JqZWN0fSBzZXNzaW9uRGF0YSAtIERhdGEgY29sbGVjdGVkIGZyb20gcHJldmlvdXMgdHJhbnNhY3Rpb24gc3RlcHMuCiAqIEByZXR1cm5zIHtPYmplY3R9IHsgdmFsaWQ6IGJvb2xlYW4sIGNvZGU6IG51bWJlciwgZGVzY3JpcHRpb246IHN0cmluZyB9CiAqLwpmdW5jdGlvbiB2YWxpZGF0ZSh0YXJnZXRQYXlsb2FkLCBzZXNzaW9uRGF0YSkgewoKZnVuY3Rpb24gZmlyc3RPZih2KSB7CglyZXR1cm4gQXJyYXkuaXNBcnJheSh2KSA/IHZbMF0gOiB2Owp9CmZ1bmN0aW9uIHRhZ1ZhbHVlKHRhZ3MsIHRhZ0NvZGUsIGxpc3RDb2RlKSB7CglyZXR1cm4gKHRhZ3MgfHwgW10pCgkJLmZpbmQoKHQpID0+IHQuY29kZSA9PT0gdGFnQ29kZSkKCQk/Lmxpc3Q/LmZpbmQoKGwpID0+IGwuY29kZSA9PT0gbGlzdENvZGUpPy52YWx1ZTsKfQpjb25zdCBBTU9VTlRfUkUgPSAvXlxkKyhcLlxkezEsMn0pPyQvOwoKCWNvbnN0IG9yZGVyID0gdGFyZ2V0UGF5bG9hZD8ubWVzc2FnZT8ub3JkZXIgfHwge307Cgljb25zdCBhbW91bnQgPSB0YWdWYWx1ZShvcmRlci50YWdzLCAiY29kX2NvbGxlY3Rpb24iLCAiYW1vdW50Iik7CglpZiAoYW1vdW50ID09PSB1bmRlZmluZWQpIHsKCQlyZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJjb25maXJtIG11c3Qgc2VuZCB0aGUgYW1vdW50IHRvIGNvbGxlY3QgaW4gdGhlIG9yZGVyLWxldmVsIGNvZF9jb2xsZWN0aW9uIHRhZyAoY29kZTogYW1vdW50KSwgZXZlbiB3aGVuIGl0IGVxdWFscyB0aGUgcXVvdGUgdG90YWwiIH07Cgl9CglpZiAoIUFNT1VOVF9SRS50ZXN0KFN0cmluZyhhbW91bnQpKSB8fCBwYXJzZUZsb2F0KGFtb3VudCkgPD0gMCkgewoJCXJldHVybiB7IHZhbGlkOiBmYWxzZSwgY29kZTogNDAwLCBkZXNjcmlwdGlvbjogImNvZF9jb2xsZWN0aW9uIGFtb3VudCBtdXN0IGJlIGEgcG9zaXRpdmUgZGVjaW1hbCBudW1iZXIsIGZvdW5kICIgKyBhbW91bnQgfTsKCX0KCWlmIChvcmRlci5wYXltZW50Py5zdGF0dXMgIT09ICJOT1QtUEFJRCIpIHsKCQlyZXR1cm4geyB2YWxpZDogZmFsc2UsIGNvZGU6IDQwMCwgZGVzY3JpcHRpb246ICJjb25maXJtIGZvciBhIENPRCBvcmRlciBuZWVkcyBwYXltZW50LnN0YXR1cyBOT1QtUEFJRCwgZm91bmQgIiArIG9yZGVyLnBheW1lbnQ/LnN0YXR1cyB9OwoJfQoJcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJWYWxpZCByZXF1ZXN0IiB9Owp9Cg==
       requirements: LyoqCiAqIENoZWNrcyBpZiB0aGUgcmVxdWlyZW1lbnRzIGZvciBwcm9jZWVkaW5nIHdpdGggdGhlIEFQSSBjYWxsIGFyZSBtZXQuCiAqIAogKiBAcGFyYW0ge09iamVjdH0gc2Vzc2lvbkRhdGEgLSBEYXRhIGNvbGxlY3RlZCBmcm9tIHByZXZpb3VzIHRyYW5zYWN0aW9uIHN0ZXBzLgogKiAKICogQHJldHVybnMge09iamVjdH0geyB2YWxpZDogYm9vbGVhbiwgY29kZTogbnVtYmVyLCBkZXNjcmlwdGlvbjogc3RyaW5nIH0KICovCmZ1bmN0aW9uIG1lZXRzUmVxdWlyZW1lbnRzKHNlc3Npb25EYXRhKSB7CiAgcmV0dXJuIHsgdmFsaWQ6IHRydWUsIGNvZGU6IDIwMCwgZGVzY3JpcHRpb246ICJSZXF1aXJlbWVudHMgbWV0IiB9Owp9
       defaultPayload:
@@ -875,7 +875,7 @@ steps:
                   - code: tax_number
                     value: 37ABACA6712B1Z6
                   - code: provider_tax_number
-                    value: USYDS6482D
+                    value: ABACA6712B
               - code: bap_terms
                 list:
                   - code: accept_bpp_terms
@@ -1197,7 +1197,7 @@ steps:
                   - code: tax_number
                     value: 37ABACA6712B1Z6
                   - code: provider_tax_number
-                    value: USYDS6482D
+                    value: ABACA6712B
                   - code: accept_bap_terms
                     value: Y
               - code: bap_terms
@@ -1378,7 +1378,7 @@ steps:
                     - code: tax_number
                       value: 37ABACA6712B1Z6
                     - code: provider_tax_number
-                      value: USYDS6482D
+                      value: ABACA6712B
                     - code: accept_bap_terms
                       value: Y
                 - code: bap_terms
